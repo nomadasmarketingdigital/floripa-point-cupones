@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="neon_noir">
+  <title>Cuponera Oficial — Floripa Point (@floripa_point)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Sora:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: deep night black & navy blue */
+      --background: #050811;
+      --surface-container-low: #091022;
+      --surface-container: #0d1730;
+      --surface-container-high: #142244;
+
+      /* Text */
+      --on-surface: #eef6ff;
+      --on-surface-variant: #9db4d4;
+      --on-accent-ink: #050811;
+
+      /* Lines */
+      --outline: #38507a;
+      --outline-variant: #1c2c4d;
+
+      /* Floripa Point Neon Palette */
+      --primary: #00e5ff;
+      --on-primary: #050811;
+      --primary-container: #00475a;
+      --on-primary-container: #ccf9ff;
+      --secondary: #22ff88;
+      --on-secondary: #041a0e;
+      --tertiary: #ffe600;
+      --on-tertiary: #141100;
+      --error: #ff4d6d;
+      --on-error: #1a0007;
+
+      /* Data series */
+      --data-1: #00e5ff;
+      --data-2: #22ff88;
+      --data-3: #ffe600;
+      --data-4: #ff8c42;
+      --data-context: #4a628a;
+
+      /* Fonts */
+      --font-headline: 'Sora', sans-serif;
+      --font-script: 'Kaushan Script', cursive;
+      --font-body: 'Sora', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.625rem;
+      --rounded-full: 0.875rem;
+
+      /* Neon Effects */
+      --glow-text-cyan: 0 0 10px color-mix(in srgb, var(--primary) 65%, transparent);
+      --glow-text-green: 0 0 10px color-mix(in srgb, var(--secondary) 65%, transparent);
+      --glow-text-yellow: 0 0 10px color-mix(in srgb, var(--tertiary) 65%, transparent);
+      --glow-primary: 0 0 18px color-mix(in srgb, var(--primary) 36%, transparent);
+      --glow-secondary: 0 0 18px color-mix(in srgb, var(--secondary) 34%, transparent);
+      --glow-tertiary: 0 0 18px color-mix(in srgb, var(--tertiary) 34%, transparent);
+      --glow-tertiary-strong: 0 0 24px color-mix(in srgb, var(--tertiary) 55%, transparent);
+      --glow-emblem: drop-shadow(0 0 8px color-mix(in srgb, var(--primary) 50%, transparent));
+      --neon-border-cyan: 1px solid color-mix(in srgb, var(--primary) 42%, transparent);
+      --neon-border-green: 1px solid color-mix(in srgb, var(--secondary) 42%, transparent);
+      --neon-border-yellow: 1px solid color-mix(in srgb, var(--tertiary) 45%, transparent);
+      --neon-inset-cyan: inset 0 0 16px color-mix(in srgb, var(--primary) 11%, transparent);
+      --neon-inset-green: inset 0 0 16px color-mix(in srgb, var(--secondary) 11%, transparent);
+      --neon-inset-yellow: inset 0 0 16px color-mix(in srgb, var(--tertiary) 11%, transparent);
+      --ambient-backdrop: radial-gradient(circle at 15% 8%, color-mix(in srgb, var(--primary) 13%, transparent), transparent 44%),
+                          radial-gradient(circle at 86% 24%, color-mix(in srgb, var(--secondary) 9%, transparent), transparent 42%),
+                          radial-gradient(circle at 50% 90%, color-mix(in srgb, var(--tertiary) 8%, transparent), transparent 46%);
+      --scanlines: repeating-linear-gradient(to bottom, transparent 0 3px, color-mix(in srgb, var(--on-surface) 2.5%, transparent) 3px 4px);
+      --shell-shadow: 0 0 42px color-mix(in srgb, var(--primary) 15%, transparent);
+
+      /* Semantic & Focus */
+      --positive: var(--secondary);
+      --warning: var(--tertiary);
+      --focus: var(--primary);
+
+      /* Type scale */
+      --display-size: clamp(1.75rem, 1.45rem + 1.2vw, 2.15rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.98rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+      --space-3xl: 5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      background-image: var(--ambient-backdrop), var(--scanlines);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* 9:16 Mobile-first vertical shell */
+    .stage-wrap {
+      display: flex;
+      justify-content: center;
+      padding: var(--space-md) var(--space-sm) var(--space-2xl);
+      min-height: 100vh;
+    }
+
+    .phone-shell {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(180deg, var(--surface-container-low) 0%, var(--background) 38%, var(--surface-container-low) 100%);
+      border: var(--neon-border-cyan);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shell-shadow);
+      padding: var(--space-lg) var(--space-md) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phone-shell * { min-width: 0; }
+
+    /* Brand Header */
+    .fp-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-lg);
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      filter: var(--glow-emblem);
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-xs);
+    }
+
+    .brand-floripa {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+    }
+
+    .brand-point {
+      font-family: var(--font-script);
+      font-size: 1.35rem;
+      color: var(--primary);
+      text-shadow: var(--glow-text-cyan);
+    }
+
+    .brand-handle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+
+    .season-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      border: var(--neon-border-yellow);
+      background: color-mix(in srgb, var(--tertiary) 8%, transparent);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+
+    /* Hero Title with Script + Brush Stroke */
+    .hero-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .hero-kicker {
+      font-family: var(--font-script);
+      font-size: 1.45rem;
+      color: var(--tertiary);
+      text-shadow: var(--glow-text-yellow);
+      line-height: 1.15;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .brush-inline {
+      position: relative;
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      color: var(--on-accent-ink);
+      z-index: 1;
+      margin-top: var(--space-xs);
+    }
+
+    .brush-inline svg.brush-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero-sub {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+      max-width: 60ch;
+    }
+
+    /* Mode Switcher */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xs);
+    }
+
+    .mode-btn {
+      min-height: 44px;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .mode-btn.is-active {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    /* Wallet Summary HUD */
+    .wallet-hud {
+      background: var(--surface-container);
+      border: var(--neon-border-green);
+      box-shadow: var(--neon-inset-green);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .hud-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .hud-stat {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .hud-label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .hud-val {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.35rem;
+      line-height: 1;
+      color: var(--primary);
+      text-shadow: var(--glow-text-cyan);
+    }
+
+    .hud-val.is-green {
+      color: var(--secondary);
+      text-shadow: var(--glow-text-green);
+    }
+
+    .hud-val.is-yellow {
+      color: var(--tertiary);
+      text-shadow: var(--glow-text-yellow);
+    }
+
+    .hud-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Primary & Neon Buttons */
+    .btn-brush-cta {
+      position: relative;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: none;
+      border-radius: var(--rounded);
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.875rem;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      box-shadow: var(--glow-tertiary);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .btn-brush-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--glow-tertiary-strong);
+    }
+
+    .btn-neon {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--neon-border-cyan);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn-neon:hover {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+      background: var(--surface-container-high);
+    }
+
+    .btn-neon.is-green {
+      border: var(--neon-border-green);
+      color: var(--secondary);
+    }
+    .btn-neon.is-green:hover {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .btn-neon.is-yellow {
+      border: var(--neon-border-yellow);
+      color: var(--tertiary);
+    }
+    .btn-neon.is-yellow:hover {
+      border-color: var(--tertiary);
+      box-shadow: var(--glow-tertiary);
+    }
+
+    .btn-neon.is-danger {
+      border: 1px solid color-mix(in srgb, var(--error) 50%, transparent);
+      color: var(--error);
+    }
+
+    /* Inline Status Toast */
+    .inline-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--neon-border-green);
+      background: color-mix(in srgb, var(--secondary) 12%, var(--surface-container-low));
+      color: var(--secondary);
+      display: none;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .inline-feedback.is-visible { display: flex; }
+    .inline-feedback.is-error {
+      border-color: var(--error);
+      color: var(--error);
+      background: color-mix(in srgb, var(--error) 12%, var(--surface-container-low));
+    }
+
+    /* Filter & Search Controls */
+    .filter-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-bottom: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+
+    .field-textarea {
+      min-height: 72px;
+      resize: vertical;
+    }
+
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .filter-chip:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .filter-chip.is-active {
+      background: color-mix(in srgb, var(--primary) 16%, var(--surface-container-high));
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    /* Section Heading */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .section-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    /* Coupon Cards */
+    .coupon-feed {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .coupon-card-wrap {
+      container-type: inline-size;
+    }
+
+    .coupon-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      position: relative;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+
+    .coupon-card.theme-cyan {
+      border: var(--neon-border-cyan);
+      box-shadow: var(--neon-inset-cyan);
+    }
+    .coupon-card.theme-cyan.is-saved {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary), var(--neon-inset-cyan);
+    }
+
+    .coupon-card.theme-green {
+      border: var(--neon-border-green);
+      box-shadow: var(--neon-inset-green);
+    }
+    .coupon-card.theme-green.is-saved {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary), var(--neon-inset-green);
+    }
+
+    .coupon-card.theme-yellow {
+      border: var(--neon-border-yellow);
+      box-shadow: var(--neon-inset-yellow);
+    }
+    .coupon-card.theme-yellow.is-saved {
+      border-color: var(--tertiary);
+      box-shadow: var(--glow-tertiary), var(--neon-inset-yellow);
+    }
+
+    .coupon-card.is-paused {
+      opacity: 0.62;
+      border-style: dashed;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .cat-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+    }
+
+    .status-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .status-badge.is-cyan {
+      color: var(--primary);
+      border: var(--neon-border-cyan);
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+    }
+    .status-badge.is-green {
+      color: var(--secondary);
+      border: var(--neon-border-green);
+      background: color-mix(in srgb, var(--secondary) 10%, transparent);
+    }
+    .status-badge.is-yellow {
+      color: var(--tertiary);
+      border: var(--neon-border-yellow);
+      background: color-mix(in srgb, var(--tertiary) 10%, transparent);
+    }
+
+    .card-header-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+      align-items: start;
+    }
+
+    @container (min-width: 340px) {
+      .card-header-grid {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+    }
+
+    .card-titles {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .card-script-sub {
+      font-family: var(--font-script);
+      font-size: 1.15rem;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .theme-green .card-script-sub { color: var(--secondary); }
+    .theme-yellow .card-script-sub { color: var(--tertiary); }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.15rem;
+      line-height: 1.18;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Brush-stroke Benefit Badge */
+    .benefit-brush {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-accent-ink);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1.1;
+      text-align: center;
+      z-index: 1;
+      min-width: 112px;
+    }
+
+    .benefit-brush svg.brush-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .benefit-sub {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Ticket perforated divider */
+    .ticket-divider {
+      border-top: 2px dashed var(--outline);
+      margin: var(--space-xs) 0;
+      position: relative;
+    }
+
+    /* Mini Calculator Inside Applicable Cards */
+    .card-calc {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .calc-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .calc-result {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .calc-highlight {
+      color: var(--tertiary);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .stepper-box {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .stepper-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .stepper-val {
+      font-family: var(--font-label);
+      font-weight: 700;
+      min-width: 42px;
+      text-align: center;
+    }
+
+    /* Code & Redemption Strip */
+    .code-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    .code-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .code-label {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .code-value {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .details-panel {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .details-panel.is-open { display: flex; }
+
+    /* Admin Card Controls */
+    .admin-card-bar {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .admin-mini-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .admin-mini-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Admin Manager Form */
+    .admin-panel {
+      background: var(--surface-container);
+      border: var(--neon-border-yellow);
+      box-shadow: var(--neon-inset-yellow);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .admin-panel.is-visible { display: flex; }
+
+    .admin-grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    /* Official Contact Footer */
+    .contact-footer {
+      background: var(--surface-container);
+      border: var(--neon-border-cyan);
+      box-shadow: var(--neon-inset-cyan);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .contact-role {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .contact-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    .source-note {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+      margin: 0;
+    }
+
+    .empty-state {
+      background: var(--surface-container);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-md);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 640px) {
+      .stage-wrap { padding: 0; }
+      .phone-shell {
+        max-width: 100%;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+      }
+      .admin-grid-2 { grid-template-columns: 1fr; }
+      .hud-actions { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-wrap">
+    <main class="phone-shell">
+      <!-- HEADER -->
+      <header class="fp-header">
+        <div class="brand-bar">
+          <div class="brand-lockup">
+            <svg class="brand-emblem" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="24" cy="24" r="21" stroke="var(--primary)" stroke-width="2" fill="var(--surface-container)"/>
+              <circle cx="24" cy="18" r="7" fill="var(--tertiary)"/>
+              <path d="M9 28C14 23 19 31 24 26C29 21 34 29 39 25" stroke="var(--primary)" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M12 34C17 30 22 36 27 32C32 28 35 33 37 31" stroke="var(--secondary)" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <div class="brand-wordmark">
+              <div class="brand-title-row">
+                <span class="brand-floripa">FLORIPA</span>
+                <span class="brand-point">Point</span>
+              </div>
+              <span class="brand-handle">@floripa_point</span>
+            </div>
+          </div>
+          <span class="season-pill">Verano 26/27</span>
+        </div>
+
+        <div class="hero-block">
+          <span class="hero-kicker">Nosotros ponemos los ojos en Floripa…</span>
+          <h1 class="hero-title">
+            CUPONERA DE
+            <span class="brush-inline">
+              <svg class="brush-bg" viewBox="0 0 260 46" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M4 11 C45 3, 190 2, 254 8 L249 36 C195 43, 52 42, 8 38 Z" fill="var(--tertiary)"/>
+              </svg>
+              BENEFICIOS
+            </span>
+          </h1>
+          <p class="hero-sub">Descuentos reales, tarifas únicas y reservas directas en Florianópolis y alrededores. Activá tus cupones y coordinalos por WhatsApp.</p>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="Modo de uso">
+          <button type="button" id="btn-mode-tourist" class="mode-btn is-active" onclick="setAppMode('tourist')">
+            <i data-lucide="ticket" width="16" height="16" aria-hidden="true"></i>
+            Vista Turista
+          </button>
+          <button type="button" id="btn-mode-admin" class="mode-btn" onclick="setAppMode('admin')">
+            <i data-lucide="sliders-horizontal" width="16" height="16" aria-hidden="true"></i>
+            Gestionar
+          </button>
+        </div>
+      </header>
+
+      <!-- WALLET SUMMARY HUD -->
+      <section class="wallet-hud" aria-label="Resumen de cuponera">
+        <div class="hud-stats">
+          <div class="hud-stat">
+            <span class="hud-label">Guardados</span>
+            <span class="hud-val" id="stat-saved">0</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">Vigentes</span>
+            <span class="hud-val is-green" id="stat-active">0</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">Canjes</span>
+            <span class="hud-val is-yellow" id="stat-redeems">0</span>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button type="button" class="btn-brush-cta" onclick="copyPackForWhatsapp()">
+            <i data-lucide="message-circle" width="17" height="17" aria-hidden="true"></i>
+            Copiar Pack para WhatsApp
+          </button>
+          <button type="button" class="btn-neon is-green" onclick="downloadWalletVoucher()">
+            <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+            Voucher
+          </button>
+        </div>
+
+        <div id="global-feedback" class="inline-feedback" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- ADMIN MANAGEMENT PANEL (Mobile editing) -->
+      <section id="admin-panel" class="admin-panel" aria-label="Panel de gestión móvil">
+        <div class="section-head">
+          <h2 class="section-title" id="admin-form-title">Nuevo Cupón / Beneficio</h2>
+          <span class="status-badge is-yellow">Modo Celular</span>
+        </div>
+
+        <input type="hidden" id="edit-coupon-id" value="">
+
+        <div class="field-group">
+          <label class="field-label" for="inp-title">Título del beneficio o servicio</label>
+          <input class="field-input" id="inp-title" type="text" placeholder="Ej: Paseo en Lancha Ilha do Francês">
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="inp-provider">Proveedor / Zona</label>
+            <input class="field-input" id="inp-provider" type="text" placeholder="Ej: Norte de la Isla">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inp-category">Categoría</label>
+            <select class="field-select" id="inp-category">
+              <option value="Gastronomía">Gastronomía</option>
+              <option value="Traslados">Traslados</option>
+              <option value="Aventura y Tours">Aventura y Tours</option>
+              <option value="Eventos">Eventos</option>
+              <option value="Alojamiento">Alojamiento</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="inp-benefit">Pincelada destacada</label>
+            <input class="field-input" id="inp-benefit" type="text" placeholder="Ej: 10% OFF">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inp-subbenefit">Detalle corto tarifa</label>
+            <input class="field-input" id="inp-subbenefit" type="text" placeholder="Ej: Desde R$ 150">
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="inp-code">Código de cupón</label>
+            <input class="field-input" id="inp-code" type="text" placeholder="Ej: FP-FRANCES10">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inp-theme">Color Neón</label>
+            <select class="field-select" id="inp-theme">
+              <option value="cyan">Cian Eléctrico</option>
+              <option value="green">Verde Neón</option>
+              <option value="yellow">Amarillo Solar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-desc">Descripción y condiciones</label>
+          <textarea class="field-textarea" id="inp-desc" placeholder="Incluí vigencia, seña requerida y qué incluye el beneficio."></textarea>
+        </div>
+
+        <div id="admin-form-msg" class="inline-feedback" role="status" aria-live="polite"></div>
+
+        <div class="card-actions">
+          <button type="button" class="btn-brush-cta" onclick="saveAdminCoupon()">
+            <i data-lucide="plus-circle" width="16" height="16" aria-hidden="true"></i>
+            Guardar Cupón
+          </button>
+          <button type="button" class="btn-neon" onclick="clearAdminForm()">
+            Limpiar
+          </button>
+        </div>
+
+        <div class="admin-card-bar">
+          <button type="button" class="admin-mini-btn" onclick="exportCatalogTxt()">
+            <i data-lucide="file-text" width="14" height="14" aria-hidden="true"></i>
+            Exportar Lista (.txt)
+          </button>
+          <button type="button" class="admin-mini-btn" id="btn-reset-catalog" onclick="resetCatalogWithConfirm(this)">
+            <i data-lucide="rotate-ccw" width="14" height="14" aria-hidden="true"></i>
+            Restaurar Originales
+          </button>
+        </div>
+      </section>
+
+      <!-- SEARCH & FILTERS -->
+      <section class="filter-panel" aria-label="Filtrar beneficios">
+        <div class="field-group">
+          <label class="field-label" for="search-input">Buscar beneficio, zona o código</label>
+          <input class="field-input" id="search-input" type="search" placeholder="Ej: Shakira, Aeropuerto, Parapente, Rancho…" oninput="onSearchInput(this.value)">
+        </div>
+
+        <div class="chip-row" id="category-chips" role="group" aria-label="Categorías"></div>
+      </section>
+
+      <!-- COUPONS LIST -->
+      <section aria-label="Listado de cupones">
+        <div class="section-head" style="margin-bottom: var(--space-md);">
+          <h2 class="section-title">Beneficios Disponibles</h2>
+          <span class="section-count" id="visible-count">0 cupones</span>
+        </div>
+
+        <div id="coupon-list" class="coupon-feed"></div>
+      </section>
+
+      <!-- OFFICIAL CONTACT FOOTER -->
+      <footer class="contact-footer" aria-label="Contacto oficial Floripa Point">
+        <div class="section-head">
+          <div>
+            <span class="hero-kicker" style="font-size: 1.2rem;">Reservá directo sin vueltas</span>
+            <h2 class="section-title" style="margin-top: var(--space-xs);">Canales Oficiales</h2>
+          </div>
+          <span class="status-badge is-cyan">@floripa_point</span>
+        </div>
+
+        <div class="contact-list">
+          <div class="contact-row">
+            <div class="contact-info">
+              <span class="contact-role">WhatsApp Brasil — Reservas &amp; Eventos</span>
+              <span class="contact-num">+55 48 9 8831 4051</span>
+            </div>
+            <button type="button" class="btn-neon is-green" onclick="copyTextValue('+55 48 9 8831 4051', 'WhatsApp Brasil copiado')">Copiar</button>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-info">
+              <span class="contact-role">WhatsApp Coordinación / Guardia (AR)</span>
+              <span class="contact-num">+54 342 615 7734</span>
+            </div>
+            <button type="button" class="btn-neon" onclick="copyTextValue('+54 342 615 7734', 'WhatsApp +54 342 copiado')">Copiar</button>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-info">
+              <span class="contact-role">WhatsApp Coordinación / Guardia (AR)</span>
+              <span class="contact-num">+54 223 567 8263</span>
+            </div>
+            <button type="button" class="btn-neon" onclick="copyTextValue('+54 223 567 8263', 'WhatsApp +54 223 copiado')">Copiar</button>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-info">
+              <span class="contact-role">Instagram Oficial · Teté y Martín</span>
+              <span class="contact-num">@floripa_point</span>
+            </div>
+            <button type="button" class="btn-neon is-yellow" onclick="copyTextValue('@floripa_point', 'Usuario @floripa_point copiado')">Copiar</button>
+          </div>
+        </div>
+
+        <p class="source-note">
+          Teté y Martín · Florianópolis, Santa Catarina, Brasil. Información basada en acuerdos comerciales vigentes, tarifario oficial de traslados 2026/2027, propuestas de parcería y coordinación operativa de Floripa Point.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const CATEGORIES = [
+      `Todos`,
+      `Gastronomía`,
+      `Traslados`,
+      `Aventura y Tours`,
+      `Eventos`,
+      `Alojamiento`,
+      `Mis Guardados`
+    ];
+
+    const DEFAULT_COUPONS = [
+      {
+        id: `cup-rancho`,
+        title: `Rancho do Pescador`,
+        provider: `Circuito Gastronómico Lagoinha`,
+        category: `Gastronomía`,
+        theme: `yellow`,
+        brushColor: `yellow`,
+        benefit: `10% OFF`,
+        subBenefit: `ó Caipirinha gratis`,
+        code: `FP-RANCHO10`,
+        badge: `Sin reserva previa`,
+        desc: `Restaurante de playa especialista en frutos del mar en el Norte de la Isla (socio de Residencial Corujão). Elegí entre 10% de descuento o una caipirinha de cortesía.`,
+        conditions: `Presentar cupón antes de pedir la cuenta. Válido salón frente al mar en Lagoinha do Norte.`,
+        calcType: `none`,
+        status: `active`,
+        redeems: 0
+      },
+      {
+        id: `cup-shakira`,
+        title: `Show Shakira & Réveillon BC`,
+        provider: `Balneário Camboriú · 31/12/2026`,
+        category: `Eventos`,
+        theme: `cyan`,
+        brushColor: `cyan`,
+        benefit: `R$ 400–550`,
+        subBenefit: `Ida y vuelta c/ espera`,
+        code: `FP-SHAKIRA27`,
+        badge: `Cupos van 15 pax`,
+        desc: `Traslado ejecutivo ida y vuelta en van habilitada (licencia SIE/SC, 048 Turismo) desde Norte da Ilha hasta BC, con espera durante el show y fuegos artificiales.`,
+        conditions: `Reserva con 50% de seña. Saldo obligatorio hasta el 23/12/2026 vía Pix/transferencia. Exige DNI físico o pasaporte original al embarcar. Salida estimada 16:30 hs.`,
+        calcType: `shakira`,
+        unitPrice: 550,
+        minQty: 1,
+        maxQty: 15,
+        qty: 2,
+        status: `active`,
+        redeems: 1
+      },
+      {
+        id: `cup-ovni`,
+        title: `Vuelo en Parapente — O.V.N.I.`,
+        provider: `Norte da Ilha · Desde 1994`,
+        category: `Aventura y Tours`,
+        theme: `green`,
+        brushColor: `yellow`,
+        benefit: `10% SEÑA`,
+        subBenefit: `Desde R$ 530/pax`,
+        code: `FP-OVNI10`,
+        badge: `Seguro ROCA + CBVL`,
+        desc: `Instructores acreditados por CBVL y ANAC con cobertura ROCA Seguros. Acepta Pix, efectivo y tarjeta hasta 3 cuotas sin interés.`,
+        conditions: `Tarifa: R$ 550/pax (1–2 pers.) | R$ 530/pax (3–4 pers.) | 5+ personas: promo especial. Confirmación de horario y despegue la noche anterior según viento.`,
+        calcType: `parapente`,
+        qty: 2,
+        status: `active`,
+        redeems: 0
+      },
+      {
+        id: `cup-playas`,
+        title: `Tour Privado Playas del Norte`,
+        provider: `Chofer Privado · 8 Horas`,
+        category: `Aventura y Tours`,
+        theme: `cyan`,
+        brushColor: `cyan`,
+        benefit: `R$ 550 AUTO`,
+        subBenefit: `Sillas + conservadora`,
+        code: `FP-PLAYAS8H`,
+        badge: `Hasta 15/12`,
+        desc: `Recorrido privado de 8 horas en VW Polo Track (hasta 4 pasajeros) por Lagoinha, Ponta das Canas, Canasvieiras y Jurerê. Incluye sillas de playa y conservadora sin costo.`,
+        conditions: `Precio promocional R$ 550 vigente hasta el 15/12 (luego tarifa de alta temporada). Seña del 10% (R$ 55) para bloquear fecha. Rutas agrupadas por zona por tránsito.`,
+        calcType: `split4`,
+        totalPrice: 550,
+        qty: 4,
+        status: `active`,
+        redeems: 1
+      },
+      {
+        id: `cup-fln-norte`,
+        title: `Transfer Aeropuerto FLN → Norte`,
+        provider: `Tarifa Única Floripa Point`,
+        category: `Traslados`,
+        theme: `green`,
+        brushColor: `green`,
+        benefit: `R$ 150 FIJO`,
+        subBenefit: `Hasta 4 pasajeros`,
+        code: `FP-FLN150`,
+        badge: `Ideal madrugada`,
+        desc: `Traslado directo desde Aeropuerto Hercílio Luz (FLN) a Canasvieiras o Norte da Ilha con vehículos Comfort / Sedán (2 a 4 valijas grandes según móvil asignado).`,
+        conditions: `Reserva previa indicando número de vuelo, horario de arribo y cantidad de valijas. Prioridad para vuelos de madrugada sin embotellamientos.`,
+        calcType: `none`,
+        status: `active`,
+        redeems: 2
+      },
+      {
+        id: `cup-bombas`,
+        title: `Transfer FLN → Bombas / Bombinhas`,
+        provider: `Traslado Intermunicipal`,
+        category: `Traslados`,
+        theme: `yellow`,
+        brushColor: `yellow`,
+        benefit: `R$ 380 FIJO`,
+        subBenefit: `Vehículo exclusivo`,
+        code: `FP-BOMBAS`,
+        badge: `Tarifa cerrada`,
+        desc: `Traslado directo desde Aeropuerto FLN hacia Bombas o Bombinhas sin sorpresas por demoras de tránsito en temporada.`,
+        conditions: `Cotización directa para sedán o van según equipaje. Sujeto a disponibilidad con reserva anticipada.`,
+        calcType: `none`,
+        status: `active`,
+        redeems: 0
+      },
+      {
+        id: `cup-corujao`,
+        title: `Residencial Corujão & Alojamientos`,
+        provider: `Reserva Directa Norte da Ilha`,
+        category: `Alojamiento`,
+        theme: `cyan`,
+        brushColor: `cyan`,
+        benefit: `SIN COMISIÓN`,
+        subBenefit: `Trato directo`,
+        code: `FP-CORUJAO`,
+        badge: `Temporada 26/27`,
+        desc: `Acceso preferencial a departamentos, residenciales, posadas y estacionamientos para autos y motorhomes en Lagoinha, Ponta das Canas y Canasvieiras.`,
+        conditions: `Consultá disponibilidad por WhatsApp indicando fechas, cantidad de personas y presupuesto estimado.`,
+        calcType: `none`,
+        status: `active`,
+        redeems: 0
+      },
+      {
+        id: `cup-nautico`,
+        title: `Náutica & Parques Verano 2027`,
+        provider: `Campeche · Barco Pirata · Beto Carrero`,
+        category: `Aventura y Tours`,
+        theme: `green`,
+        brushColor: `green`,
+        benefit: `PACK VERANO`,
+        subBenefit: `Cupos anticipados`,
+        code: `FP-VERANO27`,
+        badge: `Bajo consulta`,
+        desc: `Paseos a Ilha do Campeche, Ilha do Francês en lancha rápida (snorkel/kayak), Barco Pirata, pasaportes Beto Carrero World (1 o 2 días) y Oceanic Aquarium BC.`,
+        conditions: `Tarifas actualizadas y disponibilidad por WhatsApp según fecha de viaje y condiciones climáticas.`,
+        calcType: `none`,
+        status: `active`,
+        redeems: 0
+      }
+    ];
+
+    let appState = {
+      mode: `tourist`,
+      activeCategory: `Todos`,
+      searchQuery: ``,
+      savedIds: [`cup-rancho`, `cup-shakira`],
+      expandedIds: [],
+      coupons: JSON.parse(JSON.stringify(DEFAULT_COUPONS))
+    };
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Silent fallback if storage quota exceeded
+        }
+      }
+    }
+
+    function showFeedback(text, isError) {
+      const box = document.getElementById(`global-feedback`);
+      if (!box) return;
+      box.textContent = text;
+      box.classList.toggle(`is-error`, Boolean(isError));
+      box.classList.add(`is-visible`);
+      setTimeout(function() {
+        const el = document.getElementById(`global-feedback`);
+        if (el) el.classList.remove(`is-visible`);
+      }, 3200);
+    }
+
+    function showAdminMsg(text, isError) {
+      const box = document.getElementById(`admin-form-msg`);
+      if (!box) return;
+      box.textContent = text;
+      box.classList.toggle(`is-error`, Boolean(isError));
+      box.classList.add(`is-visible`);
+    }
+
+    function setAppMode(mode) {
+      appState.mode = mode === `admin` ? `admin` : `tourist`;
+      const btnT = document.getElementById(`btn-mode-tourist`);
+      const btnA = document.getElementById(`btn-mode-admin`);
+      const panel = document.getElementById(`admin-panel`);
+      if (btnT) btnT.classList.toggle(`is-active`, appState.mode === `tourist`);
+      if (btnA) btnA.classList.toggle(`is-active`, appState.mode === `admin`);
+      if (panel) panel.classList.toggle(`is-visible`, appState.mode === `admin`);
+      renderAll();
+      persistState();
+    }
+
+    function setCategory(cat) {
+      appState.activeCategory = cat;
+      renderCategoryChips();
+      renderCoupons();
+      persistState();
+    }
+
+    function onSearchInput(val) {
+      appState.searchQuery = val || ``;
+      renderCoupons();
+    }
+
+    function toggleSaveCoupon(id) {
+      const idx = appState.savedIds.indexOf(id);
+      if (idx >= 0) {
+        appState.savedIds.splice(idx, 1);
+        showFeedback(`Cupón quitado de tu cuponera.`);
+      } else {
+        appState.savedIds.push(id);
+        showFeedback(`Cupón activado en tu cuponera.`);
+      }
+      renderHudStats();
+      renderCoupons();
+      persistState();
+    }
+
+    function toggleDetails(id) {
+      const idx = appState.expandedIds.indexOf(id);
+      if (idx >= 0) {
+        appState.expandedIds.splice(idx, 1);
+      } else {
+        appState.expandedIds.push(id);
+      }
+      renderCoupons();
+    }
+
+    function updateCalcQty(id, delta) {
+      const c = appState.coupons.find(function(item) { return item.id === id; });
+      if (!c) return;
+      const minQ = c.minQty || 1;
+      const maxQ = c.maxQty || (c.calcType === `split4` ? 4 : c.calcType === `parapente` ? 8 : 15);
+      const next = Math.max(minQ, Math.min(maxQ, (c.qty || 1) + delta));
+      c.qty = next;
+      renderCoupons();
+      persistState();
+    }
+
+    function setShakiraTier(id, price) {
+      const c = appState.coupons.find(function(item) { return item.id === id; });
+      if (!c) return;
+      c.unitPrice = Number(price);
+      renderCoupons();
+      persistState();
+    }
+
+    function getCalcSummaryText(c) {
+      if (c.calcType === `shakira`) {
+        const qty = c.qty || 2;
+        const unit = c.unitPrice || 550;
+        const total = qty * unit;
+        const sena = Math.round(total * 0.5);
+        return `${qty} lugares x R$ ${unit} = R$ ${total} (50% seña: R$ ${sena})`;
+      }
+      if (c.calcType === `parapente`) {
+        const qty = c.qty || 2;
+        if (qty >= 5) {
+          return `${qty} personas — Consultar promo grupo 5+ pax`;
+        }
+        const unit = qty >= 3 ? 530 : 550;
+        const total = qty * unit;
+        const sena = Math.round(total * 0.1);
+        return `${qty} pax x R$ ${unit} = R$ ${total} (10% seña: R$ ${sena})`;
+      }
+      if (c.calcType === `split4`) {
+        const qty = c.qty || 4;
+        const total = c.totalPrice || 550;
+        const perPax = Math.round(total / qty);
+        return `R$ ${total} total / ${qty} pax = R$ ${perPax} c/u (seña 10%: R$ ${Math.round(total * 0.1)})`;
+      }
+      return ``;
+    }
+
+    function copyTextValue(text, message) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(function() {
+          showFeedback(message || `Copiado: ${text}`);
+        }).catch(function() {
+          fallbackCopy(text, message);
+        });
+      } else {
+        fallbackCopy(text, message);
+      }
+    }
+
+    function fallbackCopy(text, message) {
+      const ta = document.createElement(`textarea`);
+      ta.value = text;
+      ta.style.position = `fixed`;
+      ta.style.opacity = `0`;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand(`copy`);
+        showFeedback(message || `Copiado: ${text}`);
+      } catch (e) {
+        showFeedback(`No se pudo copiar automáticamente. Copiá manual: ${text}`, true);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyCouponCode(id) {
+      const c = appState.coupons.find(function(item) { return item.id === id; });
+      if (!c) return;
+      copyTextValue(c.code, `Código ${c.code} copiado`);
+    }
+
+    function copyCouponInquiry(id) {
+      const c = appState.coupons.find(function(item) { return item.id === id; });
+      if (!c) return;
+      const calcInfo = getCalcSummaryText(c);
+      const lines = [
+        `¡Hola Teté y Martín de Floripa Point (@floripa_point)!`,
+        `Quiero activar este cupón de la cuponera:`,
+        `• Beneficio: ${c.title} (${c.benefit})`,
+        `• Código: ${c.code}`
+      ];
+      if (calcInfo) {
+        lines.push(`• Estimación grupo: ${calcInfo}`);
+      }
+      lines.push(`¿Me confirman disponibilidad y cómo avanzamos?`);
+      copyTextValue(lines.join(`\n`), `Mensaje listo para pegar en WhatsApp (+55 48 9 8831 4051).`);
+    }
+
+    function copyPackForWhatsapp() {
+      const saved = appState.coupons.filter(function(c) {
+        return appState.savedIds.indexOf(c.id) >= 0 && c.status === `active`;
+      });
+      if (saved.length === 0) {
+        showFeedback(`Guardá al menos 1 cupón antes de armar tu pack.`, true);
+        return;
+      }
+      const lines = [
+        `¡Hola Floripa Point (@floripa_point)!`,
+        `Armé mi Cuponera de Beneficios Verano 2026/2027 con ${saved.length} opción(es):`,
+        ``
+      ];
+      saved.forEach(function(c, i) {
+        const calcInfo = getCalcSummaryText(c);
+        lines.push(`${i + 1}. ${c.title} | ${c.benefit} | Código: ${c.code}${calcInfo ? ` | ${calcInfo}` : ``}`);
+      });
+      lines.push(``);
+      lines.push(`Contacto oficial: +55 48 9 8831 4051 / +54 342 615 7734 / +54 223 567 8263`);
+      copyTextValue(lines.join(`\n`), `Pack de ${saved.length} cupones copiado para WhatsApp.`);
+    }
+
+    function downloadWalletVoucher() {
+      const saved = appState.coupons.filter(function(c) {
+        return appState.savedIds.indexOf(c.id) >= 0;
+      });
+      const list = saved.length > 0 ? saved : appState.coupons.filter(function(c) { return c.status === `active`; });
+      const lines = [
+        `============================================`,
+        `FLORIPA POINT (@floripa_point) — VOUCHER CUPONERA`,
+        `Temporada Verano 2026/2027 · Florianópolis, Brasil`,
+        `============================================`,
+        ``
+      ];
+      list.forEach(function(c, idx) {
+        lines.push(`${idx + 1}. ${c.title} (${c.provider})`);
+        lines.push(`   Beneficio: ${c.benefit} — ${c.subBenefit}`);
+        lines.push(`   Código: ${c.code}`);
+        const calcInfo = getCalcSummaryText(c);
+        if (calcInfo) lines.push(`   Cálculo: ${calcInfo}`);
+        lines.push(`   Condiciones: ${c.conditions}`);
+        lines.push(``);
+      });
+      lines.push(`Canales Oficiales Floripa Point:`);
+      lines.push(`WhatsApp BR: +55 48 9 8831 4051`);
+      lines.push(`Guardia AR: +54 342 615 7734 / +54 223 567 8263`);
+      lines.push(`Instagram: @floripa_point`);
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `cuponera-floripa-point.txt`
+        });
+        showFeedback(`Voucher descargado como cuponera-floripa-point.txt`);
+      } else {
+        copyTextValue(content, `Voucher copiado al portapapeles.`);
+      }
+    }
+
+    function toggleCouponStatus(id) {
+      const c = appState.coupons.find(function(item) { return item.id === id; });
+      if (!c) return;
+      c.status = c.status === `active` ? `paused` : `active`;
+      renderHudStats();
+      renderCoupons();
+      persistState();
+      showFeedback(c.status === `active` ? `Cupón activado.` : `Cupón pausado.`);
+    }
+
+    function incrementRedeem(id) {
+      const c = appState.coupons.find(function(item) { return item.id === id; });
+      if (!c) return;
+      c.redeems = (c.redeems || 0) + 1;
+      renderHudStats();
+      renderCoupons();
+      persistState();
+      showFeedback(`Canje sumado en ${c.code} (${c.redeems} total).`);
+    }
+
+    function loadCouponIntoEditor(id) {
+      const c = appState.coupons.find(function(item) { return item.id === id; });
+      if (!c) return;
+      const setVal = function(elId, v) {
+        const el = document.getElementById(elId);
+        if (el) el.value = v || ``;
+      };
+      setVal(`edit-coupon-id`, c.id);
+      setVal(`inp-title`, c.title);
+      setVal(`inp-provider`, c.provider);
+      setVal(`inp-category`, c.category);
+      setVal(`inp-benefit`, c.benefit);
+      setVal(`inp-subbenefit`, c.subBenefit);
+      setVal(`inp-code`, c.code);
+      setVal(`inp-theme`, c.theme);
+      setVal(`inp-desc`, c.desc);
+      const formTitle = document.getElementById(`admin-form-title`);
+      if (formTitle) formTitle.textContent = `Editando: ${c.code}`;
+      showAdminMsg(`Editando cupón. Modificá los campos y tocá Guardar Cupón.`);
+      const panel = document.getElementById(`admin-panel`);
+      if (panel) panel.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function clearAdminForm() {
+      [`edit-coupon-id`, `inp-title`, `inp-provider`, `inp-benefit`, `inp-subbenefit`, `inp-code`, `inp-desc`].forEach(function(elId) {
+        const el = document.getElementById(elId);
+        if (el) el.value = ``;
+      });
+      const formTitle = document.getElementById(`admin-form-title`);
+      if (formTitle) formTitle.textContent = `Nuevo Cupón / Beneficio`;
+      const msg = document.getElementById(`admin-form-msg`);
+      if (msg) msg.classList.remove(`is-visible`);
+    }
+
+    function saveAdminCoupon() {
+      const getVal = function(elId) {
+        const el = document.getElementById(elId);
+        return el ? el.value.trim() : ``;
+      };
+      const editId = getVal(`edit-coupon-id`);
+      const title = getVal(`inp-title`);
+      const provider = getVal(`inp-provider`) || `Floripa Point`;
+      const category = getVal(`inp-category`) || `Aventura y Tours`;
+      const benefit = getVal(`inp-benefit`);
+      const subBenefit = getVal(`inp-subbenefit`) || `Beneficio exclusivo`;
+      const code = (getVal(`inp-code`) || `FP-BENEFICIO`).toUpperCase();
+      const theme = getVal(`inp-theme`) || `cyan`;
+      const desc = getVal(`inp-desc`) || `Beneficio gestionado por @floripa_point.`;
+
+      if (!title || !benefit) {
+        showAdminMsg(`Completá al menos el Título y la Pincelada destacada (ej. 10% OFF).`, true);
+        return;
+      }
+
+      if (editId) {
+        const existing = appState.coupons.find(function(item) { return item.id === editId; });
+        if (existing) {
+          existing.title = title;
+          existing.provider = provider;
+          existing.category = category;
+          existing.benefit = benefit;
+          existing.subBenefit = subBenefit;
+          existing.code = code;
+          existing.theme = theme;
+          existing.brushColor = theme;
+          existing.desc = desc;
+          showAdminMsg(`Cupón ${code} actualizado.`);
+        }
+      } else {
+        const newCoupon = {
+          id: `cup-${Date.now()}`,
+          title: title,
+          provider: provider,
+          category: category,
+          theme: theme,
+          brushColor: theme,
+          benefit: benefit,
+          subBenefit: subBenefit,
+          code: code,
+          badge: `Nuevo`,
+          desc: desc,
+          conditions: `Válido presentando este código por WhatsApp oficial de Floripa Point.`,
+          calcType: `none`,
+          status: `active`,
+          redeems: 0
+        };
+        appState.coupons.unshift(newCoupon);
+        showAdminMsg(`Cupón ${code} agregado a la cuponera.`);
+      }
+
+      clearAdminForm();
+      renderAll();
+      persistState();
+    }
+
+    function deleteCouponWithConfirm(id, btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar borrar`;
+        return;
+      }
+      appState.coupons = appState.coupons.filter(function(c) { return c.id !== id; });
+      appState.savedIds = appState.savedIds.filter(function(sid) { return sid !== id; });
+      renderAll();
+      persistState();
+      showFeedback(`Cupón eliminado.`);
+    }
+
+    function resetCatalogWithConfirm(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `¿Confirmar restaurar?`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Restaurar Originales`;
+      appState.coupons = JSON.parse(JSON.stringify(DEFAULT_COUPONS));
+      appState.savedIds = [`cup-rancho`, `cup-shakira`];
+      clearAdminForm();
+      renderAll();
+      persistState();
+      showFeedback(`Catálogo original restaurado.`);
+    }
+
+    function exportCatalogTxt() {
+      downloadWalletVoucher();
+    }
+
+    function renderCategoryChips() {
+      const container = document.getElementById(`category-chips`);
+      if (!container) return;
+      container.innerHTML = CATEGORIES.map(function(cat) {
+        const isActive = appState.activeCategory === cat;
+        return `<button type="button" class="filter-chip ${isActive ? `is-active` : ``}" onclick="setCategory('${cat}')">${escapeHtml(cat)}</button>`;
+      }).join(``);
+    }
+
+    function renderHudStats() {
+      const elSaved = document.getElementById(`stat-saved`);
+      const elActive = document.getElementById(`stat-active`);
+      const elRedeems = document.getElementById(`stat-redeems`);
+      const activeCount = appState.coupons.filter(function(c) { return c.status === `active`; }).length;
+      const totalRedeems = appState.coupons.reduce(function(acc, c) { return acc + (c.redeems || 0); }, 0);
+      if (elSaved) elSaved.textContent = String(appState.savedIds.length);
+      if (elActive) elActive.textContent = String(activeCount);
+      if (elRedeems) elRedeems.textContent = String(totalRedeems);
+    }
+
+    function getBrushFillVar(colorName) {
+      if (colorName === `green`) return `var(--secondary)`;
+      if (colorName === `cyan`) return `var(--primary)`;
+      return `var(--tertiary)`;
+    }
+
+    function buildCalcHtml(c) {
+      if (c.calcType === `shakira`) {
+        const qty = c.qty || 2;
+        const unit = c.unitPrice || 550;
+        const total = qty * unit;
+        const sena = Math.round(total * 0.5);
+        return `
+          <div class="card-calc">
+            <div class="calc-row">
+              <div class="field-group" style="flex: 1;">
+                <label class="field-label" for="tier-${c.id}">Tarifa por lugar</label>
+                <select class="field-select" id="tier-${c.id}" onchange="setShakiraTier('${c.id}', this.value)">
+                  <option value="400" ${unit === 400 ? `selected` : ``}>R$ 400 / pax (Lote Norte)</option>
+                  <option value="550" ${unit === 550 ? `selected` : ``}>R$ 550 / pax (Lanzamiento)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <span class="field-label">Lugares</span>
+                <div class="stepper-box">
+                  <button type="button" class="stepper-btn" onclick="updateCalcQty('${c.id}', -1)" aria-label="Restar lugar">-</button>
+                  <span class="stepper-val">${qty}</span>
+                  <button type="button" class="stepper-btn" onclick="updateCalcQty('${c.id}', 1)" aria-label="Sumar lugar">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="calc-result">
+              <span>Total: <strong class="calc-highlight">R$ ${total}</strong> · Seña 50%: <strong class="calc-highlight">R$ ${sena}</strong></span>
+            </div>
+          </div>
+        `;
+      }
+      if (c.calcType === `parapente`) {
+        const qty = c.qty || 2;
+        const unit = qty >= 3 ? 530 : 550;
+        const total = qty * unit;
+        const sena = Math.round(total * 0.1);
+        const summary = qty >= 5
+          ? `5+ pax: <strong class="calc-highlight">Promo grupal a consultar</strong>`
+          : `R$ ${unit}/pax · Total: <strong class="calc-highlight">R$ ${total}</strong> · Seña 10%: <strong class="calc-highlight">R$ ${sena}</strong>`;
+        return `
+          <div class="card-calc">
+            <div class="calc-row">
+              <div class="calc-result">
+                <span class="field-label">Simulador tarifa por grupo</span>
+                <span>${summary}</span>
+              </div>
+              <div class="stepper-box">
+                <button type="button" class="stepper-btn" onclick="updateCalcQty('${c.id}', -1)" aria-label="Restar pasajero">-</button>
+                <span class="stepper-val">${qty} pax</span>
+                <button type="button" class="stepper-btn" onclick="updateCalcQty('${c.id}', 1)" aria-label="Sumar pasajero">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      if (c.calcType === `split4`) {
+        const qty = c.qty || 4;
+        const total = c.totalPrice || 550;
+        const perPax = Math.round(total / qty);
+        return `
+          <div class="card-calc">
+            <div class="calc-row">
+              <div class="calc-result">
+                <span class="field-label">División por pasajero (máx. 4)</span>
+                <span><strong class="calc-highlight">R$ ${perPax} c/u</strong> (${qty} pax · Seña 10%: R$ ${Math.round(total * 0.1)})</span>
+              </div>
+              <div class="stepper-box">
+                <button type="button" class="stepper-btn" onclick="updateCalcQty('${c.id}', -1)" aria-label="Restar pasajero">-</button>
+                <span class="stepper-val">${qty}</span>
+                <button type="button" class="stepper-btn" onclick="updateCalcQty('${c.id}', 1)" aria-label="Sumar pasajero">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return ``;
+    }
+
+    function renderCoupons() {
+      const listEl = document.getElementById(`coupon-list`);
+      const countEl = document.getElementById(`visible-count`);
+      if (!listEl) return;
+
+      const q = appState.searchQuery.trim().toLowerCase();
+      const filtered = appState.coupons.filter(function(c) {
+        if (appState.mode === `tourist` && c.status !== `active`) return false;
+        if (appState.activeCategory === `Mis Guardados`) {
+          if (appState.savedIds.indexOf(c.id) < 0) return false;
+        } else if (appState.activeCategory !== `Todos` && c.category !== appState.activeCategory) {
+          return false;
+        }
+        if (q) {
+          const hay = `${c.title} ${c.provider} ${c.category} ${c.benefit} ${c.code} ${c.desc}`.toLowerCase();
+          if (hay.indexOf(q) < 0) return false;
+        }
+        return true;
+      });
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? `cupón` : `cupones`}`;
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <i data-lucide="search-x" width="28" height="28" style="color: var(--primary);" aria-hidden="true"></i>
+            <strong>No encontramos cupones con ese filtro</strong>
+            <p class="card-desc">Probá cambiando la categoría o borrando la búsqueda para ver todos los beneficios de @floripa_point.</p>
+            <button type="button" class="btn-neon" onclick="resetFilters()">Ver todos</button>
+          </div>
+        `;
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(function(c) {
+        const isSaved = appState.savedIds.indexOf(c.id) >= 0;
+        const isOpen = appState.expandedIds.indexOf(c.id) >= 0;
+        const themeClass = `theme-${c.theme || `cyan`}`;
+        const badgeColor = c.theme === `green` ? `is-green` : c.theme === `yellow` ? `is-yellow` : `is-cyan`;
+        const brushFill = getBrushFillVar(c.brushColor || c.theme);
+        const statusLabel = c.status === `paused` ? `PAUSADO` : c.badge;
+
+        return `
+          <div class="coupon-card-wrap">
+            <article class="coupon-card ${themeClass} ${isSaved ? `is-saved` : ``} ${c.status === `paused` ? `is-paused` : ``}">
+              <div class="card-top">
+                <span class="cat-tag">${escapeHtml(c.category)}</span>
+                <span class="status-badge ${badgeColor}">${escapeHtml(statusLabel)}</span>
+              </div>
+
+              <div class="card-header-grid">
+                <div class="card-titles">
+                  <span class="card-script-sub">${escapeHtml(c.provider)}</span>
+                  <h3 class="card-title">${escapeHtml(c.title)}</h3>
+                </div>
+                <div class="benefit-brush">
+                  <svg class="brush-svg" viewBox="0 0 140 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M5 10 C32 3, 108 2, 136 8 L131 48 C100 54, 28 53, 8 47 Z" fill="${brushFill}"/>
+                  </svg>
+                  <span>${escapeHtml(c.benefit)}</span>
+                  <span class="benefit-sub">${escapeHtml(c.subBenefit)}</span>
+                </div>
+              </div>
+
+              <p class="card-desc">${escapeHtml(c.desc)}</p>
+
+              ${buildCalcHtml(c)}
+
+              <div class="ticket-divider" aria-hidden="true"></div>
+
+              <div class="code-strip">
+                <div class="code-meta">
+                  <span class="code-label">Código oficial</span>
+                  <span class="code-value">${escapeHtml(c.code)}</span>
+                </div>
+                <button type="button" class="btn-neon" onclick="copyCouponCode('${c.id}')">
+                  <i data-lucide="copy" width="15" height="15" aria-hidden="true"></i>
+                  Copiar
+                </button>
+              </div>
+
+              <div class="card-actions">
+                <button type="button" class="btn-neon ${isSaved ? `is-green` : ``}" onclick="toggleSaveCoupon('${c.id}')">
+                  <i data-lucide="${isSaved ? `check-circle-2` : `bookmark-plus`}" width="16" height="16" aria-hidden="true"></i>
+                  ${isSaved ? `En Mi Pack` : `Guardar Cupón`}
+                </button>
+                <button type="button" class="btn-brush-cta" onclick="copyCouponInquiry('${c.id}')">
+                  <i data-lucide="send" width="15" height="15" aria-hidden="true"></i>
+                  Canjear WA
+                </button>
+              </div>
+
+              <button type="button" class="admin-mini-btn" style="align-self: flex-start;" onclick="toggleDetails('${c.id}')" aria-expanded="${isOpen ? `true` : `false`}">
+                <i data-lucide="${isOpen ? `chevron-up` : `info`}" width="14" height="14" aria-hidden="true"></i>
+                ${isOpen ? `Ocultar condiciones` : `Ver condiciones`}
+              </button>
+
+              <div class="details-panel ${isOpen ? `is-open` : ``}">
+                <strong>Condiciones del beneficio:</strong>
+                <span>${escapeHtml(c.conditions)}</span>
+              </div>
+
+              ${appState.mode === `admin` ? `
+                <div class="admin-card-bar">
+                  <button type="button" class="admin-mini-btn" onclick="toggleCouponStatus('${c.id}')">
+                    ${c.status === `active` ? `Pausar` : `Activar`}
+                  </button>
+                  <button type="button" class="admin-mini-btn" onclick="incrementRedeem('${c.id}')">
+                    +1 Canje (${c.redeems || 0})
+                  </button>
+                  <button type="button" class="admin-mini-btn" onclick="loadCouponIntoEditor('${c.id}')">
+                    Editar
+                  </button>
+                  <button type="button" class="admin-mini-btn" onclick="deleteCouponWithConfirm('${c.id}', this)">
+                    Borrar
+                  </button>
+                </div>
+              ` : ``}
+            </article>
+          </div>
+        `;
+      }).join(``);
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function resetFilters() {
+      appState.activeCategory = `Todos`;
+      appState.searchQuery = ``;
+      const inp = document.getElementById(`search-input`);
+      if (inp) inp.value = ``;
+      renderCategoryChips();
+      renderCoupons();
+    }
+
+    function renderAll() {
+      renderCategoryChips();
+      renderHudStats();
+      renderCoupons();
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && Array.isArray(saved.coupons) && saved.coupons.length > 0) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Use defaults
+        }
+      }
+
+      const inpSearch = document.getElementById(`search-input`);
+      if (inpSearch && appState.searchQuery) {
+        inpSearch.value = appState.searchQuery;
+      }
+
+      setAppMode(appState.mode || `tourist`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
