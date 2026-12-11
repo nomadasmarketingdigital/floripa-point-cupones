@@ -5,259 +5,216 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="dashboard">
   <meta name="design-style" content="neon_noir">
-  <title>Cuponera Digital Floripa Point — Temporada 2026/2027</title>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <script>
-    function fpImgError(img) {
-      if (!img) return;
-      img.style.display = 'none';
-      if (img.parentElement) {
-        img.parentElement.classList.add('is-fallback');
-      }
-    }
-  </script>
+  <title>Floripa Point — Cuponera Digital Verano 2026/2027</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
   <style>
     :root {
       color-scheme: dark;
 
-      /* Nocturnal black & deep marine navy surfaces */
-      --background: #040814;
-      --surface-container-low: #081124;
-      --surface-container: #0c1833;
-      --surface-container-high: #14254a;
+      /* 1. Neon Noir base + User-requested solid black ground */
+      --background: #000000;
+      --surface-container-low: #0b0b12;
+      --surface-container: #12121d;
+      --surface-container-high: #1b1b2c;
 
       /* Text */
-      --on-surface: #f0f6ff;
-      --on-surface-variant: #a6b8d8;
+      --on-surface: #e8e0f0;
+      --on-surface-variant: #a8a0b8;
 
       /* Lines */
-      --outline: #385078;
-      --outline-variant: #1c2e52;
+      --outline: #5a5068;
+      --outline-variant: #2d263d;
 
-      /* Neon accents: electric cyan, neon green, solar yellow + warm sunset brush */
-      --primary: #00e5ff;
-      --on-primary: #03131c;
-      --primary-container: #004757;
-      --on-primary-container: #d9fcff;
+      /* Neon accents */
+      --primary: #ff2d78;
+      --on-primary: #1a0010;
+      --primary-container: #b3004e;
+      --on-primary-container: #ffe0ec;
+      --secondary: #00ffcc;
+      --tertiary: #ffe04a;
+      --error: #ff4444;
+      --on-error: #1a0000;
 
-      --secondary: #2eff7b;
-      --on-secondary: #031a0d;
+      /* Data series */
+      --data-1: #ff2d78;
+      --data-2: #00ffcc;
+      --data-3: #ffe04a;
+      --data-4: #b388ff;
+      --data-context: #6e6680;
 
-      --tertiary: #ffe135;
-      --on-tertiary: #1a1500;
-
-      --accent-warm: #ff7a18;
-      --positive: #2eff7b;
-      --warning: #ffe135;
-      --error: #ff5566;
-      --on-error: #1a0004;
-      --focus: #00e5ff;
-
-      /* Data & category series */
-      --data-1: #00e5ff;
-      --data-2: #2eff7b;
-      --data-3: #ffe135;
-      --data-4: #ff7a18;
-      --data-context: #4a628a;
-
-      /* Typography */
+      /* Fonts */
       --font-headline: 'Sora', sans-serif;
       --font-body: 'Inter', sans-serif;
       --font-label: 'Space Mono', monospace;
 
-      --display-size: clamp(1.65rem, 1.35rem + 1.2vw, 2.05rem);
-      --headline-size: clamp(1.1875rem, 1.08rem + 0.4vw, 1.375rem);
-      --subhead-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-      --body-size: 0.9375rem;
+      /* Shape */
+      --rounded: 0.1875rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --glow-text: 0 0 8px currentColor;
+      --glow-primary: 0 0 16px color-mix(in srgb, var(--primary) 42%, transparent);
+      --glow-secondary: 0 0 16px color-mix(in srgb, var(--secondary) 38%, transparent);
+      --glow-tertiary: 0 0 14px color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --neon-border: 1px solid color-mix(in srgb, var(--primary) 34%, transparent);
+      --neon-border-lit: 1px solid color-mix(in srgb, var(--primary) 62%, transparent);
+      --neon-border-cyan: 1px solid color-mix(in srgb, var(--secondary) 38%, transparent);
+      --neon-border-yellow: 1px solid color-mix(in srgb, var(--tertiary) 52%, transparent);
+      --neon-inset: inset 0 0 12px color-mix(in srgb, var(--primary) 10%, transparent);
+      --neon-inset-cyan: inset 0 0 12px color-mix(in srgb, var(--secondary) 10%, transparent);
+      --scanlines: repeating-linear-gradient(
+        to bottom,
+        transparent 0 3px,
+        color-mix(in srgb, var(--on-surface) 3%, transparent) 3px 4px
+      );
+      --backdrop-scrim: color-mix(in srgb, var(--background) 84%, transparent);
+
+      /* 3. Shared semantic, focus, type scale, spacing, motion */
+      --positive: #00ffcc;
+      --warning: #ffe04a;
+      --focus: #ff2d78;
+
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.2rem, 1.08rem + 0.45vw, 1.4rem);
+      --subhead-size: clamp(1.05rem, 0.98rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
       --label-size: 0.75rem;
 
-      /* Spacing scale (4pt base) */
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
       --space-md: 1rem;
       --space-lg: 1.5rem;
-      --space-xl: 2.25rem;
-      --space-2xl: 3.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
 
-      /* Radii: Neon Noir machined panel corners */
-      --rounded: 0.25rem;
-      --rounded-lg: 0.5rem;
-      --rounded-xl: 0.75rem;
-
-      /* Effects */
-      --glow-text: 0 0 10px currentColor;
-      --glow-primary: 0 0 18px color-mix(in srgb, var(--primary) 38%, transparent);
-      --glow-secondary: 0 0 18px color-mix(in srgb, var(--secondary) 35%, transparent);
-      --glow-tertiary: 0 0 18px color-mix(in srgb, var(--tertiary) 35%, transparent);
-      --neon-border-cyan: 1px solid color-mix(in srgb, var(--primary) 42%, transparent);
-      --neon-border-green: 1px solid color-mix(in srgb, var(--secondary) 42%, transparent);
-      --neon-border-yellow: 1px solid color-mix(in srgb, var(--tertiary) 45%, transparent);
-      --neon-inset-cyan: inset 0 0 14px color-mix(in srgb, var(--primary) 10%, transparent);
-      --neon-inset-green: inset 0 0 14px color-mix(in srgb, var(--secondary) 10%, transparent);
-      --neon-inset-yellow: inset 0 0 14px color-mix(in srgb, var(--tertiary) 10%, transparent);
-      --scrim-card: linear-gradient(180deg, color-mix(in srgb, var(--background) 15%, transparent) 0%, color-mix(in srgb, var(--surface-container) 94%, transparent) 100%);
-      --backdrop-night: radial-gradient(circle at 18% 8%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 46%),
-                        radial-gradient(circle at 86% 24%, color-mix(in srgb, var(--secondary) 8%, transparent), transparent 44%),
-                        radial-gradient(circle at 50% 92%, color-mix(in srgb, var(--tertiary) 6%, transparent), transparent 50%);
-      --scanlines: repeating-linear-gradient(to bottom, transparent 0 3px, color-mix(in srgb, var(--on-surface) 2.5%, transparent) 3px 4px);
-
-      /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
       --dur-micro: 120ms;
       --dur-short: 220ms;
-      --dur-long: 380ms;
+      --dur-long: 420ms;
     }
 
+    /* Base reset */
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       overflow-x: clip;
       margin: 0;
       padding: 0;
       background-color: var(--background);
-      background-image: var(--backdrop-night), var(--scanlines);
       color: var(--on-surface);
       font-family: var(--font-body);
       font-size: var(--body-size);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-
     header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    a:focus-visible,
-    button:focus-visible,
-    input:focus-visible,
-    select:focus-visible {
+    :focus-visible {
       outline: 2px solid var(--focus);
       outline-offset: 2px;
     }
 
-    /* 9:16 Vertical Mobile Shell */
-    .page-grid {
+    /* 9:16 mobile shell centered on solid black desktop background */
+    .mobile-shell {
       width: 100%;
-      max-width: 472px;
+      max-width: 460px;
+      min-height: 100vh;
       margin: 0 auto;
-      padding: var(--space-md);
+      background-color: var(--background);
+      border-left: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr auto;
       gap: var(--space-lg);
-      overflow-x: clip;
-    }
-    .page-grid * { min-width: 0; }
-
-    .mobile-frame {
-      background: color-mix(in srgb, var(--surface-container-low) 78%, var(--background));
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded-xl);
       padding: var(--space-md);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-lg);
-      box-shadow: inset 0 0 32px color-mix(in srgb, var(--primary) 5%, transparent);
     }
+    .mobile-shell * { min-width: 0; }
 
-    /* Hero / Brand Header */
+    /* Hero header (static, subtle scanlines only on opening block) */
     .hero-header {
-      position: relative;
-      padding: var(--space-md) var(--space-sm) var(--space-md);
-      border-bottom: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      background-image: var(--scanlines);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
       display: grid;
       gap: var(--space-md);
     }
 
-    .brand-row {
+    .brand-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
+      flex-wrap: wrap;
     }
 
-    .brand-lockup {
+    .brand-identity {
       display: flex;
       align-items: center;
       gap: var(--space-sm);
     }
 
-    .logo-slot {
-      position: relative;
-      width: 56px;
-      height: 56px;
-      border-radius: var(--rounded-lg);
-      border: var(--neon-border-cyan);
-      background: var(--surface-container);
-      box-shadow: var(--neon-inset-cyan);
-      overflow: hidden;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
+    .brand-logo {
+      max-height: 48px;
+      max-width: 170px;
+      width: auto;
+      height: auto;
+      display: block;
+      object-fit: contain;
     }
 
     .logo-fallback {
+      display: none;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .logo-fallback.is-visible {
+      display: flex;
+    }
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--rounded);
+      border: var(--neon-border-lit);
+      background-color: var(--surface-container);
+      color: var(--primary);
       display: grid;
       place-items: center;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, var(--surface-container) 0%, var(--surface-container-high) 100%);
-      color: var(--primary);
+      box-shadow: var(--neon-inset);
+      flex-shrink: 0;
+    }
+    .logo-wordmark {
       font-family: var(--font-headline);
       font-weight: 800;
-      font-size: 1.1rem;
-      letter-spacing: -0.04em;
-    }
-
-    .logo-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 2;
-    }
-
-    .brand-meta {
-      display: grid;
-      gap: 2px;
-    }
-
-    .brand-name {
-      font-family: var(--font-headline);
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.02em;
       color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .logo-wordmark span {
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
     }
 
-    .brand-handle {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--primary);
-      letter-spacing: 0.04em;
-    }
-
-    .season-tag {
+    .season-badge {
       font-family: var(--font-label);
       font-size: var(--label-size);
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--tertiary);
-      border: var(--neon-border-yellow);
-      background: var(--surface-container);
-      padding: var(--space-xs) var(--space-sm);
+      color: var(--secondary);
+      border: var(--neon-border-cyan);
       border-radius: var(--rounded);
-      white-space: nowrap;
-    }
-
-    .hero-title-wrap {
-      position: relative;
-      display: grid;
-      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container);
     }
 
     .hero-kicker {
@@ -265,509 +222,294 @@
       font-size: var(--label-size);
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--secondary);
+      color: var(--primary);
       text-shadow: var(--glow-text);
+      margin: 0;
     }
 
     .hero-title {
-      margin: 0;
       font-family: var(--font-headline);
       font-weight: 800;
       font-size: var(--display-size);
+      letter-spacing: -0.03em;
       line-height: 1.08;
-      letter-spacing: -0.025em;
-      color: var(--on-surface);
-    }
-
-    .brush-accent {
-      width: 100%;
-      max-width: 240px;
-      height: 14px;
-      display: block;
-      margin-top: 2px;
-    }
-
-    .motto-box {
-      background: var(--surface-container);
-      border-left: 3px solid var(--secondary);
-      border-top: 1px solid var(--outline-variant);
-      border-right: 1px solid var(--outline-variant);
-      border-bottom: 1px solid var(--outline-variant);
-      border-radius: var(--rounded);
-      padding: var(--space-sm) var(--space-md);
-      box-shadow: var(--neon-inset-green);
-    }
-
-    .motto-text {
       margin: 0;
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: var(--subhead-size);
-      line-height: 1.3;
-      letter-spacing: -0.01em;
       color: var(--on-surface);
     }
 
-    .motto-highlight {
-      color: var(--primary);
+    .hero-slogan {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.4;
+      border-left: 2px solid var(--secondary);
+      padding-left: var(--space-md);
     }
 
-    .wa-strip {
+    .kpi-strip {
       display: grid;
-      gap: var(--space-xs);
-    }
-
-    .wa-strip-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--on-surface-variant);
-    }
-
-    .wa-numbers-row {
-      display: flex;
-      flex-wrap: wrap;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--space-sm);
     }
 
-    .wa-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 0 var(--space-sm);
-      background: var(--surface-container);
-      border: var(--neon-border-green);
+    .kpi-tile {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
       border-radius: var(--rounded);
-      color: var(--secondary);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-decoration: none;
-      transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      padding: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
     }
-
-    .wa-chip:hover {
+    .kpi-tile:hover {
       border-color: var(--secondary);
       box-shadow: var(--glow-secondary);
-      background: var(--surface-container-high);
+    }
+    .kpi-tile.is-active {
+      border-color: var(--primary);
+      box-shadow: var(--neon-inset);
     }
 
-    /* Controls / Explorer Filter Bar */
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.05;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+    }
+    .kpi-tile.is-pink .kpi-value {
+      color: var(--primary);
+    }
+    .kpi-tile.is-yellow .kpi-value {
+      color: var(--tertiary);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      line-height: 1.25;
+    }
+
+    /* Search & filter controls */
     .controls-panel {
-      background: var(--surface-container);
-      border: var(--neon-border-cyan);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
       border-radius: var(--rounded-lg);
       padding: var(--space-md);
-      box-shadow: var(--neon-inset-cyan);
       display: grid;
       gap: var(--space-md);
     }
 
-    .search-field {
+    .field-group {
       display: grid;
       gap: var(--space-xs);
     }
-
     .field-label {
       font-family: var(--font-label);
       font-size: var(--label-size);
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--on-surface-variant);
+      display: block;
     }
 
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
     .search-input {
       width: 100%;
       min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--surface-container-low);
-      border: 1px solid var(--outline);
-      border-bottom: 2px solid var(--primary);
-      border-radius: var(--rounded);
+      background-color: var(--surface-container);
       color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
       font-size: var(--body-size);
-      transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
     }
-
     .search-input::placeholder {
       color: var(--on-surface-variant);
-      opacity: 0.78;
     }
-
     .search-input:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: var(--glow-primary);
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
     }
 
-    .filter-chips {
+    .chips-row {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-sm);
     }
 
-    .filter-btn {
+    .filter-chip {
       min-height: 44px;
-      padding: var(--space-xs) var(--space-sm);
-      background: var(--surface-container-low);
-      border: 1px solid var(--outline);
-      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container);
       color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
       font-family: var(--font-label);
       font-size: var(--label-size);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       cursor: pointer;
-      transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
     }
-
-    .filter-btn:hover {
-      border-color: var(--primary);
+    .filter-chip:hover {
+      border-color: var(--secondary);
       color: var(--on-surface);
     }
-
-    .filter-btn.is-active {
-      background: var(--surface-container-high);
+    .filter-chip.is-active {
+      background-color: var(--surface-container-high);
       border-color: var(--primary);
       color: var(--primary);
+      text-shadow: var(--glow-text);
       box-shadow: var(--glow-primary);
-      font-weight: 700;
     }
 
-    .status-strip {
+    .results-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
       padding-top: var(--space-xs);
       border-top: 1px solid var(--outline-variant);
+    }
+    .results-count {
       font-family: var(--font-label);
       font-size: var(--label-size);
       color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
-
-    .status-count strong {
-      color: var(--tertiary);
-    }
-
-    /* Saved Trip Bar */
-    .trip-bar {
-      background: var(--surface-container);
-      border: var(--neon-border-yellow);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md);
-      box-shadow: var(--neon-inset-yellow);
-      display: grid;
-      gap: var(--space-sm);
-    }
-
-    .trip-bar-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-    }
-
-    .trip-bar-title {
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: var(--subhead-size);
-      color: var(--tertiary);
-      margin: 0;
-    }
-
-    .trip-clear-btn {
-      min-height: 44px;
-      padding: 0 var(--space-sm);
-      background: transparent;
-      border: 1px solid var(--outline);
+    .btn-clear {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: transparent;
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
       border-radius: var(--rounded);
-      color: var(--on-surface-variant);
       font-family: var(--font-label);
       font-size: var(--label-size);
       text-transform: uppercase;
       cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
     }
-
-    .trip-clear-btn:hover {
-      border-color: var(--error);
-      color: var(--error);
-    }
-
-    .trip-empty-msg {
-      margin: 0;
-      font-size: var(--body-size);
-      color: var(--on-surface-variant);
-    }
-
-    .trip-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-    }
-
-    .trip-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 8px;
-      background: var(--surface-container-high);
-      border: 1px solid var(--tertiary);
-      border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--on-surface);
-    }
-
-    .trip-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-
-    /* Coupon Cards Grid */
-    .coupon-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-lg);
-    }
-
-    .coupon-card {
-      background: var(--surface-container);
-      border: var(--neon-border-cyan);
-      border-radius: var(--rounded-lg);
-      box-shadow: var(--neon-inset-cyan);
-      overflow: hidden;
-      display: grid;
-      grid-template-rows: auto auto 1fr;
-      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
-    }
-
-    .coupon-card[data-accent="green"] {
-      border: var(--neon-border-green);
-      box-shadow: var(--neon-inset-green);
-    }
-
-    .coupon-card[data-accent="yellow"] {
-      border: var(--neon-border-yellow);
-      box-shadow: var(--neon-inset-yellow);
-    }
-
-    .coupon-card:hover {
-      transform: translateY(-2px);
-    }
-
-    .coupon-card[data-accent="cyan"]:hover {
-      border-color: var(--primary);
-      box-shadow: var(--glow-primary);
-    }
-
-    .coupon-card[data-accent="green"]:hover {
+    .btn-clear:hover {
       border-color: var(--secondary);
       box-shadow: var(--glow-secondary);
     }
 
-    .coupon-card[data-accent="yellow"]:hover {
-      border-color: var(--tertiary);
-      box-shadow: var(--glow-tertiary);
+    /* Coupon Grid & Cards */
+    .coupon-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-content: start;
     }
 
-    /* Card Media + Clean Fallback */
-    .card-media {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      width: 100%;
-      background: var(--surface-container-low);
+    .coupon-card-wrap {
+      container-type: inline-size;
+    }
+
+    .coupon-card {
+      background-color: var(--surface-container);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
       overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .coupon-card:hover {
+      border-color: var(--primary);
+    }
+    .coupon-card.is-cyan {
+      border: var(--neon-border-cyan);
+      box-shadow: var(--neon-inset-cyan);
+    }
+    .coupon-card.is-cyan:hover {
+      border-color: var(--secondary);
+    }
+    .coupon-card.is-vr-featured {
+      border: var(--neon-border-yellow);
     }
 
-    .card-fallback {
-      position: absolute;
-      inset: 0;
-      display: grid;
+    /* Image frame: ZERO overlays, ZERO gradients, ZERO opacity reduction */
+    .coupon-media {
+      width: 100%;
+      background-color: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+      display: block;
+    }
+    .coupon-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      opacity: 1;
+    }
+    .coupon-img.is-hidden {
+      display: none;
+    }
+
+    .media-fallback {
+      display: none;
+      padding: var(--space-xl) var(--space-lg);
+      min-height: 200px;
+      background-color: var(--surface-container-low);
       place-items: center;
-      padding: var(--space-md);
-      background: linear-gradient(145deg, var(--surface-container-low) 0%, var(--surface-container-high) 100%);
-    }
-
-    .fallback-art {
-      display: grid;
-      justify-items: center;
-      gap: var(--space-xs);
       text-align: center;
-      opacity: 0.92;
+      gap: var(--space-sm);
     }
-
+    .media-fallback.is-visible {
+      display: grid;
+    }
     .fallback-icon {
       width: 52px;
       height: 52px;
-      color: var(--primary);
-    }
-
-    .coupon-card[data-accent="green"] .fallback-icon { color: var(--secondary); }
-    .coupon-card[data-accent="yellow"] .fallback-icon { color: var(--tertiary); }
-
-    .fallback-caption {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--on-surface-variant);
-    }
-
-    .card-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 1;
-    }
-
-    .card-scrim {
-      position: absolute;
-      inset: 0;
-      background: var(--scrim-card);
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .card-badges {
-      position: absolute;
-      top: var(--space-sm);
-      left: var(--space-sm);
-      right: var(--space-sm);
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-xs);
-      pointer-events: none;
-    }
-
-    .badge-cat,
-    .badge-code {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 3px 8px;
       border-radius: var(--rounded);
-      background: color-mix(in srgb, var(--background) 86%, transparent);
-      border: 1px solid var(--outline);
-      color: var(--on-surface);
-    }
-
-    .badge-code {
-      color: var(--tertiary);
-      border-color: var(--tertiary);
-    }
-
-    .coupon-card[data-accent="cyan"] .badge-cat { color: var(--primary); border-color: var(--primary); }
-    .coupon-card[data-accent="green"] .badge-cat { color: var(--secondary); border-color: var(--secondary); }
-    .coupon-card[data-accent="yellow"] .badge-cat { color: var(--tertiary); border-color: var(--tertiary); }
-
-    /* Ticket Perforation Divider */
-    .ticket-divider {
-      position: relative;
-      height: 16px;
-      display: flex;
-      align-items: center;
-      background: var(--surface-container);
-    }
-
-    .ticket-divider::before,
-    .ticket-divider::after {
-      content: "";
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-radius: 999px;
-      background: var(--surface-container-low);
-      border: 1px solid var(--outline-variant);
-      top: 1px;
-    }
-
-    .ticket-divider::before { left: -8px; }
-    .ticket-divider::after { right: -8px; }
-
-    .ticket-rule {
-      width: 100%;
-      margin: 0 var(--space-md);
-      border-top: 1px dashed var(--outline);
-    }
-
-    /* Card Content */
-    .card-body {
-      padding: var(--space-sm) var(--space-md) var(--space-md);
+      border: var(--neon-border-cyan);
+      background-color: var(--surface-container);
+      color: var(--secondary);
       display: grid;
-      gap: var(--space-sm);
+      place-items: center;
     }
-
-    .card-title-group {
-      display: grid;
-      gap: 4px;
-    }
-
-    .card-title {
-      margin: 0;
+    .fallback-title {
       font-family: var(--font-headline);
-      font-weight: 800;
-      font-size: var(--headline-size);
-      line-height: 1.2;
-      letter-spacing: -0.015em;
+      font-weight: 700;
+      font-size: var(--subhead-size);
       color: var(--on-surface);
-    }
-
-    .card-brush {
-      width: 88px;
-      height: 8px;
-      display: block;
-    }
-
-    .card-desc {
       margin: 0;
+    }
+    .fallback-file {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
       color: var(--on-surface-variant);
-      font-size: var(--body-size);
-      line-height: 1.5;
-    }
-
-    .card-highlights {
       margin: 0;
-      padding: 0;
-      list-style: none;
+    }
+
+    .coupon-body {
+      padding: var(--space-lg);
       display: grid;
-      gap: 6px;
+      gap: var(--space-md);
     }
 
-    .card-highlights li {
-      position: relative;
-      padding-left: 16px;
-      font-size: var(--body-size);
-      color: var(--on-surface);
-    }
-
-    .card-highlights li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.55em;
-      width: 7px;
-      height: 7px;
-      border-radius: 1px;
-      background: var(--primary);
-    }
-
-    .coupon-card[data-accent="green"] .card-highlights li::before { background: var(--secondary); }
-    .coupon-card[data-accent="yellow"] .card-highlights li::before { background: var(--tertiary); }
-
-    /* VR Promo Box / Special Callout */
-    .promo-callout {
-      background: var(--surface-container-low);
-      border: 1px solid var(--primary);
-      border-radius: var(--rounded);
-      padding: var(--space-sm);
+    .coupon-meta-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -775,315 +517,379 @@
       flex-wrap: wrap;
     }
 
-    .promo-callout-text {
+    .meta-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .coupon-num {
       font-family: var(--font-label);
       font-size: var(--label-size);
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .promo-price {
-      font-family: var(--font-headline);
-      font-weight: 800;
-      font-size: 1rem;
-      color: var(--tertiary);
-    }
-
-    /* Sub-option selector (for Traslados routes) */
-    .route-picker {
-      display: grid;
-      gap: var(--space-xs);
-      background: var(--surface-container-low);
-      padding: var(--space-sm);
-      border-radius: var(--rounded);
-      border: 1px solid var(--outline-variant);
-    }
-
-    .route-select {
-      width: 100%;
-      min-height: 44px;
-      padding: var(--space-xs) 2.25rem var(--space-xs) var(--space-sm);
-      background: var(--surface-container);
-      border: 1px solid var(--outline);
-      border-bottom: 2px solid var(--primary);
-      border-radius: var(--rounded);
-      color: var(--on-surface);
-      font-size: var(--body-size);
-      cursor: pointer;
-    }
-
-    /* Action Buttons */
-    .card-actions {
-      display: grid;
-      gap: var(--space-sm);
-      padding-top: var(--space-xs);
-    }
-
-    .btn-wa-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-sm);
-      min-height: 46px;
-      width: 100%;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--surface-container-low);
-      border: 1.5px solid var(--secondary);
-      border-radius: var(--rounded);
-      color: var(--secondary);
-      font-family: var(--font-label);
       font-weight: 700;
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+    }
+
+    .cat-tag {
+      font-family: var(--font-label);
       font-size: var(--label-size);
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      text-decoration: none;
+      color: var(--secondary);
+      border: var(--neon-border-cyan);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .btn-save {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
       cursor: pointer;
-      transition: box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
-    }
-
-    .btn-wa-primary:hover {
-      background: var(--secondary);
-      color: var(--on-secondary);
-      box-shadow: var(--glow-secondary);
-    }
-
-    .card-secondary-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: var(--space-sm);
-    }
-
-    .btn-secondary-outline {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-sm);
-      background: var(--surface-container-low);
-      border: 1px solid var(--outline);
-      border-radius: var(--rounded);
+      gap: var(--space-xs);
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-save:hover {
+      border-color: var(--tertiary);
       color: var(--on-surface);
+    }
+    .btn-save.is-saved {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      box-shadow: var(--glow-tertiary);
+    }
+
+    .coupon-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .coupon-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      line-height: 1.55;
+    }
+
+    .zone-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .zone-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .promo-callout {
+      background-color: var(--surface-container-low);
+      border: var(--neon-border-yellow);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .promo-code-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+    .promo-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Dual WhatsApp buttons */
+    .wa-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    @container (min-width: 360px) {
+      .wa-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .btn-wa {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
       font-family: var(--font-label);
       font-size: var(--label-size);
       text-transform: uppercase;
       letter-spacing: 0.04em;
       cursor: pointer;
-      transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      text-align: center;
+      line-height: 1.3;
+      transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
     }
 
-    .btn-secondary-outline:hover {
-      border-color: var(--primary);
+    .btn-wa-primary {
       color: var(--primary);
+      border: var(--neon-border-lit);
+    }
+    .btn-wa-primary:hover {
+      border-color: var(--primary);
       box-shadow: var(--glow-primary);
+      text-shadow: var(--glow-text);
     }
 
-    .btn-secondary-outline.is-saved {
-      border-color: var(--tertiary);
-      color: var(--tertiary);
-      background: var(--surface-container-high);
-      box-shadow: var(--glow-tertiary);
+    .btn-wa-secondary {
+      color: var(--secondary);
+      border: var(--neon-border-cyan);
+    }
+    .btn-wa-secondary:hover {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+      text-shadow: var(--glow-text);
     }
 
-    /* Empty State */
+    /* Empty state */
     .empty-state {
-      background: var(--surface-container);
-      border: var(--neon-border-yellow);
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
       border-radius: var(--rounded-lg);
-      padding: var(--space-xl) var(--space-md);
+      padding: var(--space-xl);
       text-align: center;
       display: grid;
       gap: var(--space-md);
       justify-items: center;
     }
-
-    .empty-state h3 {
-      margin: 0;
+    .empty-state h2 {
       font-family: var(--font-headline);
       font-size: var(--headline-size);
-      color: var(--tertiary);
+      margin: 0;
+      color: var(--on-surface);
     }
-
     .empty-state p {
       margin: 0;
       color: var(--on-surface-variant);
-      max-width: 34ch;
+      max-width: 36ch;
     }
 
-    .btn-reset-filters {
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-lg);
-      background: var(--surface-container-low);
-      border: 1px solid var(--primary);
-      border-radius: var(--rounded);
-      color: var(--primary);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    /* WhatsApp Composer Sheet (Inline Drawer/Modal) */
-    .sheet-backdrop {
+    /* Interactive WhatsApp Drawer */
+    .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: color-mix(in srgb, var(--background) 82%, transparent);
-      z-index: 40;
+      background-color: var(--backdrop-scrim);
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: var(--space-md);
+      padding: var(--space-sm);
+      z-index: 50;
     }
-
-    .sheet-backdrop.is-open {
+    .drawer-backdrop.is-open {
       display: flex;
     }
 
-    .wa-sheet {
+    .drawer-panel {
       width: 100%;
-      max-width: 452px;
-      max-height: 88vh;
+      max-width: 440px;
+      max-height: 90vh;
       overflow-y: auto;
-      background: var(--surface-container);
-      border: 1.5px solid var(--primary);
-      border-radius: var(--rounded-xl);
-      padding: var(--space-lg);
+      background-color: var(--surface-container);
+      border: var(--neon-border-lit);
       box-shadow: var(--glow-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
       display: grid;
       gap: var(--space-md);
     }
 
-    .sheet-header {
+    .drawer-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: var(--space-sm);
     }
-
-    .sheet-kicker {
+    .drawer-kicker {
       font-family: var(--font-label);
       font-size: var(--label-size);
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
     }
-
-    .sheet-title {
-      margin: 2px 0 0;
+    .drawer-title {
       font-family: var(--font-headline);
-      font-weight: 800;
+      font-weight: 700;
       font-size: var(--headline-size);
+      margin: 0;
       color: var(--on-surface);
+      line-height: 1.2;
     }
-
-    .sheet-close {
+    .btn-close {
       min-width: 44px;
       min-height: 44px;
-      background: var(--surface-container-low);
-      border: 1px solid var(--outline);
-      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
       color: var(--on-surface);
-      font-family: var(--font-label);
-      font-size: 1rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
       cursor: pointer;
+      display: grid;
+      place-items: center;
     }
-
-    .sheet-close:hover {
+    .btn-close:hover {
       border-color: var(--primary);
       color: var(--primary);
     }
 
-    .sheet-inputs-grid {
+    .advisor-switch {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .advisor-btn {
+      min-height: 44px;
+      padding: var(--space-sm);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      text-align: left;
+    }
+    .advisor-btn.is-active {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--on-surface);
+      box-shadow: var(--neon-inset);
+    }
+    .advisor-btn.is-active.is-cyan {
+      border-color: var(--secondary);
+      box-shadow: var(--neon-inset-cyan);
+    }
+    .advisor-name {
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .drawer-form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 120px;
       gap: var(--space-sm);
       align-items: end;
     }
 
-    .sheet-field {
-      display: grid;
-      gap: 4px;
-    }
-
-    .sheet-input {
+    .text-input {
       width: 100%;
       min-height: 44px;
-      padding: var(--space-xs) var(--space-sm);
-      background: var(--surface-container-low);
-      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
       border-bottom: 2px solid var(--primary);
       border-radius: var(--rounded);
-      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
       font-size: var(--body-size);
     }
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
 
-    .msg-preview {
-      background: var(--surface-container-low);
+    .message-preview {
+      background-color: var(--surface-container-low);
       border: 1px solid var(--outline-variant);
       border-radius: var(--rounded);
-      padding: var(--space-sm);
+      padding: var(--space-md);
       font-size: var(--body-size);
       color: var(--on-surface);
       white-space: pre-wrap;
-      line-height: 1.45;
+      word-break: break-word;
+      line-height: 1.5;
     }
 
-    .wa-line-list {
-      display: grid;
-      gap: var(--space-sm);
-    }
-
-    .wa-line-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      min-height: 46px;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--surface-container-low);
-      border: 1.5px solid var(--secondary);
+    .wa-endpoint-box {
+      background-color: var(--surface-container-low);
+      border: var(--neon-border-cyan);
       border-radius: var(--rounded);
-      color: var(--secondary);
-      text-decoration: none;
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .wa-endpoint-text {
       font-family: var(--font-label);
-      font-weight: 700;
       font-size: var(--label-size);
-      text-transform: uppercase;
-      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      color: var(--secondary);
+      word-break: break-all;
+      user-select: all;
     }
 
-    .wa-line-link:hover {
-      background: var(--secondary);
-      color: var(--on-secondary);
-      box-shadow: var(--glow-secondary);
+    .drawer-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
     }
 
     .copy-feedback {
       font-family: var(--font-label);
       font-size: var(--label-size);
-      color: var(--tertiary);
-      min-height: 1.2em;
-    }
-
-    /* Footer */
-    .page-footer {
-      border-top: 1px solid var(--outline-variant);
-      padding: var(--space-md) var(--space-xs) var(--space-sm);
-      display: grid;
-      gap: var(--space-sm);
-      text-align: center;
-    }
-
-    .footer-brand {
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: var(--subhead-size);
-      color: var(--on-surface);
+      color: var(--positive);
+      min-height: 1.25rem;
       margin: 0;
     }
 
-    .footer-info {
+    /* Footer */
+    .site-footer {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .footer-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .footer-meta {
       margin: 0;
       font-size: var(--label-size);
       font-family: var(--font-label);
@@ -1091,21 +897,20 @@
       line-height: 1.6;
     }
 
-    .footer-note {
-      margin: 0;
-      font-size: 0.8125rem;
-      color: var(--on-surface-variant);
-    }
-
     @media (max-width: 640px) {
-      .page-grid {
-        padding: var(--space-xs);
-      }
-      .mobile-frame {
+      .mobile-shell {
+        border-left: none;
+        border-right: none;
         padding: var(--space-sm);
-        border-radius: var(--rounded-lg);
+        gap: var(--space-md);
       }
-      .sheet-inputs-grid {
+      .hero-header {
+        padding: var(--space-md);
+      }
+      .drawer-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .drawer-actions {
         grid-template-columns: minmax(0, 1fr);
       }
     }
@@ -1120,610 +925,577 @@
   </style>
 </head>
 <body>
-  <div class="page-grid">
-    <main class="mobile-frame">
-      <header class="hero-header">
-        <div class="brand-row">
-          <div class="brand-lockup">
-            <div class="logo-slot">
-              <div class="logo-fallback" aria-hidden="true">FP</div>
-              <img class="logo-img" src="logo.png" alt="Logo Floripa Point" onerror="fpImgError(this)">
+  <div class="mobile-shell">
+    <header class="hero-header">
+      <div class="brand-bar">
+        <div class="brand-identity">
+          <img
+            src="logo.png"
+            alt="Logotipo Floripa Point"
+            class="brand-logo"
+            id="brand-logo-img"
+            onerror="handleLogoError(this)"
+          >
+          <div class="logo-fallback" id="logo-fallback" aria-label="Floripa Point">
+            <div class="logo-mark" aria-hidden="true">
+              <i data-lucide="compass"></i>
             </div>
-            <div class="brand-meta">
-              <span class="brand-name">Floripa Point</span>
-              <span class="brand-handle">Instagram @floripa_point</span>
-            </div>
-          </div>
-          <span class="season-tag">Verano 26/27</span>
-        </div>
-
-        <div class="hero-title-wrap">
-          <span class="hero-kicker">Cuponera Digital Turística · Florianópolis</span>
-          <h1 class="hero-title">Beneficios y Experiencias en Floripa</h1>
-          <svg class="brush-accent" viewBox="0 0 240 14" fill="none" aria-hidden="true">
-            <path d="M3 9C52 3 114 2 186 6C207 7 224 8 237 5" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
-            <path d="M18 12C76 9 138 10 212 11" stroke="var(--secondary)" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M150 4C182 3 210 4 233 3" stroke="var(--tertiary)" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <div class="motto-box">
-          <p class="motto-text">
-            <span class="motto-highlight">Nosotros ponemos los ojos en Floripa.</span> Vos elegís cómo vivirla.
-          </p>
-        </div>
-
-        <div class="wa-strip">
-          <span class="wa-strip-label">Atención directa por WhatsApp (Teté y Martín):</span>
-          <div class="wa-numbers-row">
-            <a class="wa-chip" href="whatsapp://send?phone=554888314051&text=Hola%20Floripa%20Point!%20Vi%20la%20Cuponera%20Digital%20y%20quiero%20consultar%20tarifas%20y%20disponibilidad.">+55 48 8831 4051</a>
-            <a class="wa-chip" href="whatsapp://send?phone=542235678263&text=Hola%20Floripa%20Point!%20Vi%20la%20Cuponera%20Digital%20y%20quiero%20consultar%20tarifas%20y%20disponibilidad.">+54 223 567 8263</a>
-            <a class="wa-chip" href="whatsapp://send?phone=543426157734&text=Hola%20Floripa%20Point!%20Vi%20la%20Cuponera%20Digital%20y%20quiero%20consultar%20tarifas%20y%20disponibilidad.">+54 342 615 7734</a>
+            <div class="logo-wordmark">FLORIPA <span>POINT</span></div>
           </div>
         </div>
-      </header>
-
-      <section class="controls-panel" aria-label="Filtros del catálogo">
-        <div class="search-field">
-          <label class="field-label" for="search-input">Buscar experiencia, playa o parque</label>
-          <input id="search-input" class="search-input" type="search" placeholder="Ej.: Canasvieiras, Kayak, VR Parque, Beto Carrero..." oninput="onSearchInput(this.value)">
-        </div>
-
-        <div class="search-field">
-          <span class="field-label">Categorías de la cuponera</span>
-          <div class="filter-chips" id="filter-chips" role="group" aria-label="Filtrar por categoría">
-            <button type="button" class="filter-btn is-active" data-cat="todos" onclick="setCategory('todos')">Todos (15)</button>
-            <button type="button" class="filter-btn" data-cat="traslados" onclick="setCategory('traslados')">Traslados (1)</button>
-            <button type="button" class="filter-btn" data-cat="aventura" onclick="setCategory('aventura')">Aventura &amp; Aire (4)</button>
-            <button type="button" class="filter-btn" data-cat="nautica" onclick="setCategory('nautica')">Náutica &amp; Mar (6)</button>
-            <button type="button" class="filter-btn" data-cat="parques" onclick="setCategory('parques')">Parques &amp; Gastro (4)</button>
-          </div>
-        </div>
-
-        <div class="status-strip">
-          <span class="status-count">Mostrando <strong id="visible-count">15</strong> de 15 cupones</span>
-          <span id="active-cat-label">Vista completa</span>
-        </div>
-      </section>
-
-      <section class="trip-bar" aria-label="Mi selección de viaje">
-        <div class="trip-bar-top">
-          <h2 class="trip-bar-title">Mi Ruta Floripa (<span id="saved-count">0</span>)</h2>
-          <button type="button" class="trip-clear-btn" id="trip-clear-btn" onclick="clearSaved(this)" hidden>Limpiar</button>
-        </div>
-        <div id="trip-content">
-          <p class="trip-empty-msg">Sumá experiencias con "+ Mi viaje" para enviar una consulta combinada por WhatsApp.</p>
-        </div>
-      </section>
-
-      <section id="coupon-list" class="coupon-grid" aria-label="Cupones y experiencias"></section>
-
-      <div id="empty-state" class="empty-state" hidden>
-        <h3>Sin coincidencias</h3>
-        <p>No encontramos experiencias con esa búsqueda. Probá limpiar los filtros para ver los 15 beneficios disponibles.</p>
-        <button type="button" class="btn-reset-filters" onclick="resetFilters()">Ver los 15 cupones</button>
+        <span class="season-badge">Verano 2026 / 2027</span>
       </div>
 
-      <footer class="page-footer">
-        <p class="footer-brand">FLORIPA POINT — Florianópolis, Santa Catarina</p>
-        <p class="footer-info">
-          Instagram: @floripa_point<br>
-          WhatsApp: +54 223 567 8263 · +55 48 8831 4051 · +54 342 615 7734
-        </p>
-        <p class="footer-note">
-          Consultá disponibilidad, tarifas vigentes y condiciones de reserva directamente con nuestro equipo por WhatsApp.
-        </p>
-      </footer>
-    </main>
+      <div>
+        <p class="hero-kicker">Florianópolis · Santa Catarina · Brasil</p>
+        <h1 class="hero-title">Cuponera Digital</h1>
+      </div>
+
+      <p class="hero-slogan">Conectamos viajeros con lo mejor de Florianópolis.</p>
+
+      <div class="kpi-strip">
+        <button type="button" class="kpi-tile is-pink is-active" id="kpi-all" onclick="filterByCategory('Todas')">
+          <span class="kpi-value">18</span>
+          <span class="kpi-label">Cupones Activos</span>
+        </button>
+        <button type="button" class="kpi-tile" id="kpi-guides" onclick="openGeneralInquiry()">
+          <span class="kpi-value">2</span>
+          <span class="kpi-label">Canales WhatsApp</span>
+        </button>
+        <button type="button" class="kpi-tile is-yellow" id="kpi-saved" onclick="filterByCategory('Guardados')">
+          <span class="kpi-value" id="saved-count">0</span>
+          <span class="kpi-label">Mis Guardados</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="controls-panel" aria-label="Buscador y categorías">
+      <div class="field-group">
+        <label for="search-input" class="field-label">Buscar experiencia, playa o actividad</label>
+        <div class="search-box">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Ej. Canasvieiras, barco, parapente, Beto Carrero..."
+            oninput="handleSearchInput(this.value)"
+          >
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Categorías</span>
+        <div class="chips-row" id="category-chips"></div>
+      </div>
+
+      <div class="results-bar">
+        <span class="results-count" id="results-count">Mostrando 18 de 18 experiencias</span>
+        <button type="button" class="btn-clear" id="btn-clear-filters" onclick="resetFilters()">Ver todas</button>
+      </div>
+    </section>
+
+    <main id="coupon-list" class="coupon-grid" aria-live="polite"></main>
+
+    <footer class="site-footer">
+      <h2 class="footer-title">Floripa Point · Atención al Turista</h2>
+      <p class="footer-meta">
+        Organizá traslados, paseos náuticos, aventura y parques directamente con Teté y Martín en Florianópolis.<br>
+        WhatsApp Teté: +54 9 223 567 8263 · wa.me/5492235678263<br>
+        WhatsApp Martín: +54 9 342 615 7734 · wa.me/5493426157734<br>
+        Instagram: @floripa_point
+      </p>
+    </footer>
   </div>
 
-  <!-- WhatsApp Consultation Sheet -->
-  <div id="wa-sheet-backdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheet-title" onclick="onBackdropClick(event)">
-    <div class="wa-sheet">
-      <div class="sheet-header">
+  <!-- Interactive WhatsApp Booking Composer Drawer -->
+  <div class="drawer-backdrop" id="wa-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-head">
         <div>
-          <span class="sheet-kicker" id="sheet-kicker">CUPÓN FLORIPA POINT</span>
-          <h2 class="sheet-title" id="sheet-title">Consultar por WhatsApp</h2>
+          <p class="drawer-kicker" id="drawer-kicker">Consulta directa por WhatsApp</p>
+          <h2 class="drawer-title" id="drawer-title">Experiencia seleccionada</h2>
         </div>
-        <button type="button" class="sheet-close" aria-label="Cerrar ventana" onclick="closeWaSheet()">✕</button>
+        <button type="button" class="btn-close" onclick="closeDrawer()" aria-label="Cerrar panel de consulta">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
       </div>
 
-      <div class="sheet-inputs-grid">
-        <div class="sheet-field">
-          <label class="field-label" for="sheet-pax">Cantidad de personas</label>
-          <input id="sheet-pax" class="sheet-input" type="number" min="1" max="60" value="2" oninput="updateSheetMessage()">
-        </div>
-        <div class="sheet-field">
-          <label class="field-label" for="sheet-date">Fecha estimada</label>
-          <input id="sheet-date" class="sheet-input" type="text" placeholder="Ej.: Enero / 15-01" oninput="updateSheetMessage()">
+      <div class="field-group">
+        <span class="field-label">Elegí el WhatsApp de atención</span>
+        <div class="advisor-switch">
+          <button type="button" class="advisor-btn is-active" id="advisor-btn-1" onclick="selectAdvisor(1)">
+            <span class="advisor-name">WhatsApp Teté</span>
+            <span>+54 9 223 567 8263</span>
+          </button>
+          <button type="button" class="advisor-btn is-cyan" id="advisor-btn-2" onclick="selectAdvisor(2)">
+            <span class="advisor-name">WhatsApp Martín</span>
+            <span>+54 9 342 615 7734</span>
+          </button>
         </div>
       </div>
 
-      <div class="sheet-field">
-        <span class="field-label">Mensaje listo para WhatsApp</span>
-        <div id="sheet-msg-preview" class="msg-preview"></div>
+      <div class="drawer-form-grid">
+        <div class="field-group">
+          <label for="pax-name" class="field-label">Tu nombre</label>
+          <input type="text" id="pax-name" class="text-input" placeholder="Ej. Sofía" oninput="updateComposerPreview()">
+        </div>
+        <div class="field-group">
+          <label for="pax-count" class="field-label">Personas</label>
+          <input type="number" id="pax-count" class="text-input" min="1" max="60" value="2" oninput="updateComposerPreview()">
+        </div>
       </div>
 
-      <div class="wa-line-list" id="sheet-wa-lines"></div>
+      <div class="field-group">
+        <label for="pax-notes" class="field-label">Fecha estimada y zona de alojamiento</label>
+        <input type="text" id="pax-notes" class="text-input" placeholder="Ej. 15 de enero · Canasvieiras" oninput="updateComposerPreview()">
+      </div>
 
-      <button type="button" class="btn-secondary-outline" onclick="copySheetMessage()">Copiar mensaje para pegar</button>
-      <div id="copy-feedback" class="copy-feedback" aria-live="polite"></div>
+      <div class="field-group">
+        <span class="field-label">Mensaje prellenado</span>
+        <div class="message-preview" id="wa-message-preview"></div>
+      </div>
+
+      <div class="wa-endpoint-box">
+        <span class="field-label">Destino directo WhatsApp (PC y celular)</span>
+        <span class="wa-endpoint-text" id="wa-endpoint-text">wa.me/5492235678263</span>
+      </div>
+
+      <div class="drawer-actions">
+        <button type="button" class="btn-wa btn-wa-primary" onclick="copyWhatsAppMessage()">
+          <i data-lucide="copy" aria-hidden="true"></i>
+          <span>Copiar mensaje</span>
+        </button>
+        <button type="button" class="btn-wa btn-wa-secondary" onclick="copyWhatsAppNumber()">
+          <i data-lucide="phone" aria-hidden="true"></i>
+          <span>Copiar número</span>
+        </button>
+      </div>
+
+      <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
     </div>
   </div>
 
   <api-shim></api-shim>
 
   <script>
-    const WA_LINES = [
-      { label: `WhatsApp Brasil · +55 48 8831 4051`, phone: `554888314051`, display: `+55 48 8831 4051` },
-      { label: `WhatsApp AR · +54 223 567 8263`, phone: `542235678263`, display: `+54 223 567 8263` },
-      { label: `WhatsApp AR · +54 342 615 7734`, phone: `543426157734`, display: `+54 342 615 7734` }
-    ];
-
-    const TRASLADO_OPTIONS = [
-      `Aeropuerto FLN → Balneário Camboriú`,
-      `Aeropuerto FLN → Canasvieiras`,
-      `Aeropuerto FLN → Ingleses`,
-      `Aeropuerto FLN → Ponta das Canas`,
-      `Aeropuerto FLN → Lagoa da Conceição`,
-      `Aeropuerto FLN → Barra da Lagoa`,
-      `Aeropuerto FLN → Joaquina`,
-      `Aeropuerto FLN → Campeche`,
-      `Traslado Playas Tour 8 hs`,
-      `Traslado Día de Shopping en Floripa`,
-      `Traslados City Tour Centro Histórico y Mercado Público`
-    ];
+    const ADVISORS = {
+      1: {
+        name: `Teté`,
+        displayPhone: `+54 9 223 567 8263`,
+        waNumber: `5492235678263`,
+        waPath: `wa.me/5492235678263`
+      },
+      2: {
+        name: `Martín`,
+        displayPhone: `+54 9 342 615 7734`,
+        waNumber: `5493426157734`,
+        waPath: `wa.me/5493426157734`
+      }
+    };
 
     const COUPONS = [
       {
-        id: `traslados`,
-        num: `01`,
+        id: `01`,
+        title: `Traslados Aeropuerto / Terminal`,
+        category: `Traslados`,
         image: `Traslados.jpg`,
-        category: `traslados`,
-        categoryLabel: `Traslados`,
+        icon: `car`,
+        accent: `pink`,
+        description: `Traslados privados desde el Aeropuerto Internacional Hercílio Luz (FLN) y la Terminal Rita Maria hacia tu hospedaje o regreso programado, incluyendo salidas de madrugada sin demoras de tránsito.`,
+        zones: [`Aeropuerto FLN`, `Balneário Camboriú`, `Canasvieiras`, `Ingleses`, `Ponta das Canas`, `Lagoa da Conceição`, `Barra da Lagoa`, `Joaquina`, `Campeche`],
+        code: null,
+        messageTopic: `Traslados Aeropuerto / Terminal`
+      },
+      {
+        id: `02`,
+        title: `Traslado Playas Tour 8 hs`,
+        category: `Tours y Gastronomía`,
+        image: `playastour.jpg`,
+        icon: `sun`,
         accent: `cyan`,
-        code: `FP-TRANSFER`,
-        title: `Traslados y Tours Privados`,
-        desc: `Movilidad privada puerta a puerta desde el Aeropuerto Hercílio Luz y paseos exclusivos por la isla.`,
-        highlights: [
-          `Aeropuerto a Balneário Camboriú, Canasvieiras, Ingleses, Ponta das Canas, Lagoa da Conceição, Barra da Lagoa, Joaquina y Campeche`,
-          `Traslado Playas Tour 8 hs (recorrido por playas con tiempo libre)`,
-          `Traslado Día de Shopping en Floripa (Floripa Shopping, Villa Romana y Continente)`,
-          `Traslados City Tour Centro Histórico y Mercado Público`
-        ],
-        hasRoutePicker: true,
-        iconType: `car`,
-        keywords: `traslados transfer aeropuerto balneario camboriu canasvieiras ingleses ponta das canas lagoa barra joaquina campeche playas tour 8 hs shopping city tour centro historico mercado publico`
+        description: `Jornada privada de 8 horas recorriendo playas seleccionadas por zona (Norte o Este) con sillas y conservadora incluidas para disfrutar el día sin preocuparte por el estacionamiento.`,
+        zones: [`Hasta 4 pasajeros`, `8 horas`, `Norte o Este`],
+        code: null,
+        messageTopic: `Traslado Playas Tour 8 hs`
       },
       {
-        id: `buggy`,
-        num: `02`,
-        image: `buggy.jpg`,
-        category: `aventura`,
-        categoryLabel: `Aventura & Aire`,
-        accent: `yellow`,
-        code: `FP-BUGGY`,
-        title: `Paseos en Buggy`,
-        desc: `Recorridos llenos de adrenalina por playas, caminos costeros y miradores panorámicos de Florianópolis.`,
-        highlights: [
-          `Paradas estratégicas en miradores para fotos`,
-          `Ideal para parejas, amigos y familias`,
-          `Coordinación de horarios según clima y zona`
-        ],
-        iconType: `buggy`,
-        keywords: `buggy paseos aventura playas dunas miradores`
+        id: `03`,
+        title: `Traslado Día de Shopping en Floripa`,
+        category: `Traslados`,
+        image: `shopping.jpg`,
+        icon: `shopping-bag`,
+        accent: `pink`,
+        description: `Traslado coordinado puerta a puerta para recorrer los principales centros comerciales de la isla y el continente: Floripa Shopping, Villa Romana y Continente Shopping.`,
+        zones: [`Floripa Shopping`, `Villa Romana`, `Continente`],
+        code: null,
+        messageTopic: `Traslado Día de Shopping en Floripa`
       },
       {
-        id: `kayak`,
-        num: `03`,
-        image: `kayak.jpg`,
-        category: `nautica`,
-        categoryLabel: `Náutica & Mar`,
+        id: `04`,
+        title: `Traslados City Tour Centro Histórico y Mercado Público`,
+        category: `Tours y Gastronomía`,
+        image: `citytour.jpg`,
+        icon: `landmark`,
         accent: `cyan`,
-        code: `FP-KAYAK`,
-        title: `Travesía en Kayak a Ilha do Francês`,
-        desc: `Remada escénica sobre aguas turquesas desde la costa norte hacia la paradisíaca Ilha do Francês.`,
-        highlights: [
-          `Aguas calmas ideales para principiantes y familias`,
-          `Tiempo en la isla para disfrutar la playa y snorkel`,
-          `Equipamiento completo incluido con el prestador`
-        ],
-        iconType: `kayak`,
-        keywords: `kayak travesia ilha do frances isla canasvieiras remo snorkel`
+        description: `Paseo guiado por el corazón cultural de Florianópolis: Mercado Público, arquitectura histórica, Catedral, miradores y el emblemático Puente Hercílio Luz.`,
+        zones: [`Centro Histórico`, `Mercado Público`, `Puente Hercílio Luz`],
+        code: null,
+        messageTopic: `Traslados City Tour Centro Histórico y Mercado Público`
       },
       {
-        id: `parapente`,
-        num: `04`,
-        image: `parapente.jpg`,
-        category: `aventura`,
-        categoryLabel: `Aventura & Aire`,
-        accent: `green`,
-        code: `FP-PARAPENTE`,
-        title: `Vuelos en Parapente por los morros y playas`,
-        desc: `Vuelo doble con instructores habilitados sobre Praia Brava o Santinho, con opción de filmación GoPro.`,
-        highlights: [
-          `Despegues por la tarde (desde las 13:00 hs) sujetos al viento`,
-          `10 a 15 minutos en el aire (~2 hs de experiencia completa)`,
-          `Pilotos credenciados CBVL/ANAC y Seguro Aventura incluido`
-        ],
-        iconType: `parapente`,
-        keywords: `parapente vuelo morros playas brava santinho gopro aventura`
-      },
-      {
-        id: `helicoptero`,
-        num: `05`,
-        image: `helicoptero.jpg`,
-        category: `aventura`,
-        categoryLabel: `Aventura & Aire`,
-        accent: `yellow`,
-        code: `FP-HELI`,
-        title: `Vuelos en Helicóptero`,
-        desc: `Sobrevuelo panorámico de alto impacto por las playas, lagunas, morros y puentes icónicos de la isla.`,
-        highlights: [
-          `Rutas aéreas sobre el norte, centro o costa este`,
-          `Vista privilegiada de toda la Ilha da Magia`,
-          `Consultá cupos por vuelo y horarios disponibles`
-        ],
-        iconType: `heli`,
-        keywords: `helicoptero vuelo panoramico aire isla`
-      },
-      {
-        id: `cabalgata`,
-        num: `06`,
-        image: `cabalgata.jpg`,
-        category: `aventura`,
-        categoryLabel: `Aventura & Aire`,
-        accent: `green`,
-        code: `FP-CABALGATA`,
-        title: `Cabalgata en Praia de Moçambique`,
-        desc: `Paseo guiado a caballo entre senderos ecológicos y la extensa costa preservada de Moçambique.`,
-        highlights: [
-          `Travesía por bosque nativo y orilla del mar`,
-          `Apto para distintos niveles de experiencia`,
-          `Turnos de mañana y tarde con reserva previa`
-        ],
-        iconType: `horse`,
-        keywords: `cabalgata caballo praia mocambique rio vermelho naturaleza`
-      },
-      {
-        id: `barco`,
-        num: `07`,
-        image: `barco.jpg`,
-        category: `nautica`,
-        categoryLabel: `Náutica & Mar`,
-        accent: `yellow`,
-        code: `FP-PIRATA`,
-        title: `Barco Pirata`,
-        desc: `Clásico paseo temático navegando por la bahía norte hacia la histórica Ilha de Anhatomirim.`,
-        highlights: [
-          `Salidas desde Canasvieiras o Centro`,
-          `Música, animación a bordo y parada para baño`,
-          `Ideal para ir en familia o con grupos`
-        ],
-        iconType: `ship`,
-        keywords: `barco pirata canasvieiras centro anhatomirim familia paseo nautico`
-      },
-      {
-        id: `velero`,
-        num: `08`,
-        image: `velero.jpg`,
-        category: `nautica`,
-        categoryLabel: `Náutica & Mar`,
-        accent: `cyan`,
-        code: `FP-VELERO`,
-        title: `1 semana en velero por Florianópolis`,
-        desc: `Travesía exclusiva de 7 días navegando a vela por bahías, islas y playas escondidas de la región.`,
-        highlights: [
-          `Experiencia náutica privada de semana completa`,
-          `Itinerario flexible según vientos y preferencias`,
-          `Consultá disponibilidad de fechas y tripulación`
-        ],
-        iconType: `sail`,
-        keywords: `velero semana navegacion privada islas florianopolis`
-      },
-      {
-        id: `pesca`,
-        num: `09`,
-        image: `pesca.jpg`,
-        category: `nautica`,
-        categoryLabel: `Náutica & Mar`,
-        accent: `green`,
-        code: `FP-PESCA`,
-        title: `Pesca en barco`,
-        desc: `Jornada de pesca embarcada en mar abierto o cercanías de islas con salida coordinada según marea.`,
-        highlights: [
-          `Salidas grupales o embarcación exclusiva`,
-          `Puntos pesqueros de la costa de Florianópolis`,
-          `Consultá equipamiento incluido y horarios`
-        ],
-        iconType: `fish`,
-        keywords: `pesca barco embarcada mar deportiva`
-      },
-      {
-        id: `motoagua`,
-        num: `10`,
-        image: `motoagua.jpg`,
-        category: `nautica`,
-        categoryLabel: `Náutica & Mar`,
-        accent: `cyan`,
-        code: `FP-JETSKI`,
-        title: `Alquiler de Moto de Agua`,
-        desc: `Sentí la velocidad sobre el agua con alquiler de jet ski por turnos en zonas náuticas habilitadas.`,
-        highlights: [
-          `Turnos flexibles para disfrutar el mar`,
-          `Chalecos salvavidas e instrucciones previas`,
-          `Consultá zonas de salida y requisitos`
-        ],
-        iconType: `jetski`,
-        keywords: `moto de agua jet ski alquiler nautica mar`
-      },
-      {
-        id: `lanchas`,
-        num: `11`,
-        image: `lanchas.jpg`,
-        category: `nautica`,
-        categoryLabel: `Náutica & Mar`,
-        accent: `yellow`,
-        code: `FP-LANCHA`,
-        title: `Alquiler de Lanchas`,
-        desc: `Lanchas privadas de 4 u 8 horas saliendo desde Jurerê, Canasvieiras o Barra da Lagoa.`,
-        highlights: [
-          `Rutas por Ilha do Francês, Tinguá o Lagoa da Conceição`,
-          `Espacio ideal para grupos, cumpleaños y despedidas`,
-          `Consultá capacidades y tarifas por embarcación`
-        ],
-        iconType: `boat`,
-        keywords: `lanchas privadas alquiler jurere canasvieiras barra da lagoa barco`
-      },
-      {
-        id: `betocarrero`,
-        num: `12`,
-        image: `betocarrero.jpg`,
-        category: `parques`,
-        categoryLabel: `Parques & Gastro`,
-        accent: `yellow`,
-        code: `FP-BETO`,
-        title: `Beto Carrero World`,
-        desc: `Pasaportes de 1 o 2 días para el mayor parque temático de América Latina en Penha, con opción de traslado.`,
-        highlights: [
-          `Entradas para 1 o 2 días de diversión total`,
-          `Opción de sumar traslado ida y vuelta desde Floripa`,
-          `Consultá tarifas de temporada y promos familiares`
-        ],
-        iconType: `park`,
-        keywords: `beto carrero world penha parque entradas traslado familia`
-      },
-      {
-        id: `vr`,
-        num: `13`,
-        image: `vr.jpg`,
-        category: `parques`,
-        categoryLabel: `Parques & Gastro`,
-        accent: `cyan`,
-        code: `REF: FLORIPAPOINT`,
-        title: `VR Parque Floripa`,
-        desc: `Viví la realidad virtual inmersiva en VR Arena y VR Zone. Acompañantes no pagan entrada.`,
-        highlights: [
-          `VR Arena y VR Zone con experiencias multijugador`,
-          `Todos los días de 13:00 a 22:00 hs en Santa Mônica`,
-          `Desde 8 años · Acompañantes no pagan`,
-          `Reservá vía WhatsApp para aplicar referencia floripapoint`
-        ],
-        promoBanner: {
-          label: `Aplicá ref: floripapoint`,
-          price: `Oficial desde R$ 55`
-        },
-        iconType: `vr`,
-        keywords: `vr parque floripa arena zone santa monica 13:00 22:00 8 anos acompanantes r$ 55 floripapoint realidad virtual`
-      },
-      {
-        id: `voapark`,
-        num: `14`,
-        image: `voapark.jpg`,
-        category: `parques`,
-        categoryLabel: `Parques & Gastro`,
-        accent: `green`,
-        code: `FP-VOAPARK`,
-        title: `Voa Park - Arena de Trampolines`,
-        desc: `Arena gigante de camas elásticas, parkour y saltos libres para chicos, adolescentes y adultos.`,
-        highlights: [
-          `Plan ideal para tardes activas o días nublados`,
-          `Turnos por hora con zonas de salto seguras`,
-          `Consultá horarios y requisitos de medias antideslizantes`
-        ],
-        iconType: `jump`,
-        keywords: `voa park arena trampolines camas elasticas parque ninos familia`
-      },
-      {
-        id: `santoantonio`,
-        num: `15`,
+        id: `05`,
+        title: `Circuito Gastronómico y Atardecer en Santo Antônio de Lisboa`,
+        category: `Tours y Gastronomía`,
         image: `santoantonio.jpg`,
-        category: `parques`,
-        categoryLabel: `Parques & Gastro`,
+        icon: `utensils`,
+        accent: `pink`,
+        description: `Escapada por la ruta oeste hacia la villa azoriana de Santo Antônio de Lisboa, famosa por su paseo frente al mar, gastronomía local, ostras y los mejores atardeceres de la isla.`,
+        zones: [`Ruta Oeste`, `Gastronomía`, `Atardecer`],
+        code: null,
+        messageTopic: `Circuito Gastronómico y Atardecer en Santo Antônio de Lisboa`
+      },
+      {
+        id: `06`,
+        title: `Paseos en Buggy`,
+        category: `Aventura`,
+        image: `buggy.jpg`,
+        icon: `compass`,
+        accent: `cyan`,
+        description: `Recorrido panorámico al aire libre por dunas, miradores costeros y senderos de playa con chofer habilitado.`,
+        zones: [`Panorámico`, `Aventura costera`],
+        code: null,
+        messageTopic: `Paseos en Buggy`
+      },
+      {
+        id: `07`,
+        title: `Travesía en Kayak a Ilha do Francês`,
+        category: `Náutica`,
+        image: `kayak.jpg`,
+        icon: `waves`,
+        accent: `pink`,
+        description: `Remada en kayak por aguas tranquilas rumbo a la Ilha do Francês, con tiempo de descanso en playa y entorno natural ideal para snorkel.`,
+        zones: [`Canasvieiras / Norte`, `Ilha do Francês`],
+        code: null,
+        messageTopic: `Travesía en Kayak a Ilha do Francês`
+      },
+      {
+        id: `08`,
+        title: `Vuelos en Parapente por los morros y playas`,
+        category: `Aventura`,
+        image: `parapente.jpg`,
+        icon: `wind`,
+        accent: `cyan`,
+        description: `Vuelo doble en parapente junto a instructores habilitados sobre los morros y bahías de Florianópolis, sujeto a condiciones favorables de viento.`,
+        zones: [`Vuelo biplaza`, `Instructores habilitados`],
+        code: null,
+        messageTopic: `Vuelos en Parapente por los morros y playas`
+      },
+      {
+        id: `09`,
+        title: `Vuelos en Helicóptero`,
+        category: `Aventura`,
+        image: `helicoptero.jpg`,
+        icon: `navigation`,
+        accent: `pink`,
+        description: `Sobrevolá las playas, lagunas y puentes de Florianópolis desde el aire con salidas panorámicas coordinadas con reserva previa.`,
+        zones: [`Vista aérea`, `Reserva previa`],
+        code: null,
+        messageTopic: `Vuelos en Helicóptero`
+      },
+      {
+        id: `10`,
+        title: `Cabalgata en Praia de Moçambique`,
+        category: `Aventura`,
+        image: `cabalgata.jpg`,
+        icon: `trees`,
+        accent: `cyan`,
+        description: `Paseo a caballo entre senderos de pinos y la extensa costa preservada del Parque Estadual do Rio Vermelho en Praia de Moçambique.`,
+        zones: [`Praia de Moçambique`, `Reserva natural`],
+        code: null,
+        messageTopic: `Cabalgata en Praia de Moçambique`
+      },
+      {
+        id: `11`,
+        title: `Barco Pirata`,
+        category: `Náutica`,
+        image: `barco.jpg`,
+        icon: `anchor`,
+        accent: `pink`,
+        description: `Navegación temática clásica por las aguas del norte o centro de la isla con paradas para baño, música a bordo y recorrido hacia Ilha de Anhatomirim.`,
+        zones: [`Canasvieiras / Centro`, `Ilha de Anhatomirim`],
+        code: null,
+        messageTopic: `Barco Pirata`
+      },
+      {
+        id: `12`,
+        title: `1 semana en velero por Florianópolis`,
+        category: `Náutica`,
+        image: `velero.jpg`,
+        icon: `sailboat`,
+        accent: `cyan`,
+        description: `Travesía náutica de 7 días navegando por bahías, ensenadas e islas de Santa Catarina con itinerario a medida y pernocte a bordo.`,
+        zones: [`7 días`, `Itinerario a medida`],
+        code: null,
+        messageTopic: `1 semana en velero por Florianópolis`
+      },
+      {
+        id: `13`,
+        title: `Pesca en barco`,
+        category: `Náutica`,
+        image: `pesca.jpg`,
+        icon: `fish`,
+        accent: `pink`,
+        description: `Salidas embarcado para jornada de pesca costera o de altura en puntos estratégicos de la isla con coordinación previa.`,
+        zones: [`Salida embarcada`, `Jornada de pesca`],
+        code: null,
+        messageTopic: `Pesca en barco`
+      },
+      {
+        id: `14`,
+        title: `Alquiler de Moto de Agua`,
+        category: `Náutica`,
+        image: `motoagua.jpg`,
+        icon: `gauge`,
+        accent: `cyan`,
+        description: `Alquiler de moto de agua por turnos para recorrer las bahías más buscadas de la isla con asistencia e indicaciones de seguridad.`,
+        zones: [`Turnos coordinados`, `Asistencia en agua`],
+        code: null,
+        messageTopic: `Alquiler de Moto de Agua`
+      },
+      {
+        id: `15`,
+        title: `Alquiler de Lanchas`,
+        category: `Náutica`,
+        image: `lanchas.jpg`,
+        icon: `ship`,
+        accent: `pink`,
+        description: `Lanchas privadas de 4 u 8 horas con salida desde Jurerê, Canasvieiras o Barra da Lagoa para armar tu propio día en el mar en grupo.`,
+        zones: [`Jurerê`, `Canasvieiras`, `Barra da Lagoa`, `4 u 8 horas`],
+        code: null,
+        messageTopic: `Alquiler de Lanchas`
+      },
+      {
+        id: `16`,
+        title: `Beto Carrero World`,
+        category: `Parques`,
+        image: `betocarrero.jpg`,
+        icon: `ticket`,
+        accent: `cyan`,
+        description: `Pasaportes de 1 o 2 días para el parque temático más grande de Latinoamérica en Penha, con opción de coordinar traslado ida y vuelta con espera.`,
+        zones: [`Penha · SC`, `Entradas 1 o 2 días`, `Opción traslado`],
+        code: null,
+        messageTopic: `Beto Carrero World`
+      },
+      {
+        id: `17`,
+        title: `VR Parque Floripa`,
+        category: `Parques`,
+        image: `vr.jpg`,
+        icon: `gamepad-2`,
         accent: `yellow`,
-        code: `FP-GASTRO`,
-        title: `Atardecer en Santo Antônio de Lisboa y Tour Gastronómico`,
-        desc: `Paseo por la arquitectura azoriana frente al mar para vivir el mejor atardecer de la isla y su ruta de sabores.`,
-        highlights: [
-          `Caminata por el casco histórico y feria artesanal`,
-          `Degustación gastronómica de ostras y frutos de mar`,
-          `Atardecer panorámico sobre la bahía norte`
-        ],
-        iconType: `sunset`,
-        keywords: `atardecer santo antonio de lisboa tour gastronomico ostras frutos de mar paseo`
+        description: `Experiencia inmersiva de realidad virtual para disfrutar en familia o con amigos. Gestionamos tu reserva directamente por el WhatsApp de Floripa Point aplicando el código exclusivo.`,
+        zones: [`Realidad Virtual`, `Reserva por WhatsApp FP`],
+        code: `floripapoint`,
+        messageTopic: `VR Parque Floripa (código floripapoint)`
+      },
+      {
+        id: `18`,
+        title: `Voa Park - Arena de Trampolins`,
+        category: `Parques`,
+        image: `voapark.jpg`,
+        icon: `sparkles`,
+        accent: `pink`,
+        description: `Arena cubierta de trampolines y desafíos de salto ideal para tardes en familia, grupos o días nublados en Florianópolis.`,
+        zones: [`Arena indoor`, `Ideal días nublados`],
+        code: null,
+        messageTopic: `Voa Park - Arena de Trampolins`
       }
     ];
 
-    const CATEGORY_LABELS = {
-      todos: `Vista completa`,
-      traslados: `Traslados`,
-      aventura: `Aventura & Aire`,
-      nautica: `Náutica & Mar`,
-      parques: `Parques & Gastro`
+    const CATEGORIES = [
+      `Todas`,
+      `Traslados`,
+      `Tours y Gastronomía`,
+      `Náutica`,
+      `Aventura`,
+      `Parques`,
+      `Guardados`
+    ];
+
+    const state = {
+      category: `Todas`,
+      search: ``,
+      savedIds: [],
+      selectedCouponId: `01`,
+      selectedAdvisor: 1,
+      paxName: ``,
+      paxCount: `2`,
+      paxNotes: ``
     };
 
-    let currentCategory = `todos`;
-    let currentSearch = ``;
-    let selectedTraslado = TRASLADO_OPTIONS[0];
-    let savedIds = [];
-    let activeSheetMode = `single`;
-    let activeCouponId = `traslados`;
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, `&amp;`)
-        .replace(/</g, `&lt;`)
-        .replace(/>/g, `&gt;`)
-        .replace(/"/g, `&quot;`);
+    function handleLogoError(img) {
+      if (!img) return;
+      img.style.display = `none`;
+      const fallback = document.getElementById(`logo-fallback`);
+      if (fallback) fallback.classList.add(`is-visible`);
     }
 
-    function getFallbackSvg(iconType) {
-      const icons = {
-        car: `<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/><path d="M5 12h14"/></svg>`,
-        buggy: `<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M4 14l3-6h6l4 4h3"/></svg>`,
-        kayak: `<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 16c4-3 14-3 18 0"/><path d="M6 12l12-6"/><path d="M2 19c2 1 4 1 6 0s4-1 6 0 4 1 6 0"/></svg>`,
-        parapente: `<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9c3-5 15-5 18 0-3-1-15-1-18 0z"/><path d="M6 9l6 9 6-9"/><circle cx="12" cy="19" r="1.5"/></svg>`,
-        heli: `<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18"/><path d="M12 6v4"/><path d="M6 13h10a3 3 0 013 3v1H8l-2-4z"/><path d="M6 20h12"/></svg>`,
-        horse: `<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19v-5l4-3 3-6 4 2-1 4 3 3v5"/><path d="M4 19h16"/></svg>`,
-        ship: `<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12"/><path d="M12 4l6 5-6 3"/><path d="M4 15h16l-2 4H6l-2-4z"/></svg>`,
-        sail: `<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v13"/><path d="M12 3l7 11h-7"/><path d="M5 17h14l-2 3H7l-2-3z"/></svg>`,
-        fish: `<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12c3-4 9-5 14-1-5 4-11 3-14-1z"/><path d="M18 11l3-3v8l-3-3"/><circle cx="8" cy="11" r="1"/></svg>`,
-        jetski: `<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 15l4-5h7l4 3 3 2H3z"/><path d="M2 19c3 1 5-1 8 0s5 1 8 0 3-1 4 0"/></svg>`,
-        boat: `<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 15l3-6h10l3 6H4z"/><path d="M9 9V6h6v3"/><path d="M2 19c3 1 5-1 8 0s5 1 8 0"/></svg>`,
-        park: `<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="11" r="7"/><path d="M12 4v14"/><path d="M5 11h14"/><path d="M7 20l5-3 5 3"/></svg>`,
-        vr: `<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M9 17l3-3 3 3"/><circle cx="8.5" cy="12" r="1.5"/><circle cx="15.5" cy="12" r="1.5"/></svg>`,
-        jump: `<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M8 12l4-3 4 3"/><path d="M4 18h16"/><path d="M6 18v3M18 18v3"/></svg>`,
-        sunset: `<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16h16"/><path d="M7 16a5 5 0 0110 0"/><path d="M12 4v3M5 9l2 2M19 9l-2 2"/><path d="M3 20h18"/></svg>`
-      };
-      return icons[iconType] || icons.car;
+    function handleImageError(img) {
+      if (!img) return;
+      img.classList.add(`is-hidden`);
+      const parent = img.parentElement;
+      if (!parent) return;
+      const fallback = parent.querySelector(`.media-fallback`);
+      if (fallback) fallback.classList.add(`is-visible`);
     }
 
-    function buildDirectMessage(coupon, pax, dateText) {
-      const pCount = pax ? `${pax} personas` : `2 personas`;
-      const dLabel = dateText && dateText.trim() ? ` para ${dateText.trim()}` : ``;
-      let detail = coupon.title;
-      if (coupon.id === `traslados`) {
-        detail = `${coupon.title} (${selectedTraslado})`;
-      }
-      if (coupon.id === `vr`) {
-        return `Hola Floripa Point! Quiero reservar en VR Parque Floripa (VR Arena / VR Zone) para ${pCount}${dLabel} y aplicar la referencia floripapoint. ¿Me confirman disponibilidad?`;
-      }
-      return `Hola Floripa Point! Vi la Cuponera Digital y quiero consultar disponibilidad y tarifas para: ${detail} (${pCount}${dLabel}). Cupón: ${coupon.code}.`;
+    function getCategoryCount(cat) {
+      if (cat === `Todas`) return COUPONS.length;
+      if (cat === `Guardados`) return state.savedIds.length;
+      return COUPONS.filter(function(item) { return item.category === cat; }).length;
     }
 
-    function buildWaHref(phone, message) {
-      return `whatsapp://send?phone=${phone}&text=${encodeURIComponent(message)}`;
+    function renderCategoryChips() {
+      const container = document.getElementById(`category-chips`);
+      if (!container) return;
+      container.innerHTML = CATEGORIES.map(function(cat) {
+        const count = getCategoryCount(cat);
+        const activeClass = state.category === cat ? ` is-active` : ``;
+        return `<button type="button" class="filter-chip${activeClass}" onclick="filterByCategory('${cat}')">${cat} (${count})</button>`;
+      }).join(``);
     }
 
-    function getBrushColorVar(accent) {
-      if (accent === `green`) return `var(--secondary)`;
-      if (accent === `yellow`) return `var(--tertiary)`;
-      return `var(--primary)`;
+    function getFilteredCoupons() {
+      const q = state.search.trim().toLowerCase();
+      return COUPONS.filter(function(item) {
+        if (state.category === `Guardados`) {
+          if (state.savedIds.indexOf(item.id) === -1) return false;
+        } else if (state.category !== `Todas`) {
+          if (item.category !== state.category) return false;
+        }
+        if (!q) return true;
+        const haystack = [
+          item.title,
+          item.category,
+          item.description,
+          item.zones.join(` `),
+          item.code || ``
+        ].join(` `).toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      });
+    }
+
+    function updateKPIState() {
+      const savedCountEl = document.getElementById(`saved-count`);
+      if (savedCountEl) savedCountEl.textContent = String(state.savedIds.length);
+
+      const kpiAll = document.getElementById(`kpi-all`);
+      const kpiSaved = document.getElementById(`kpi-saved`);
+      if (kpiAll) kpiAll.classList.toggle(`is-active`, state.category === `Todas`);
+      if (kpiSaved) kpiSaved.classList.toggle(`is-active`, state.category === `Guardados`);
     }
 
     function renderCoupons() {
-      const listEl = document.getElementById(`coupon-list`);
-      const emptyEl = document.getElementById(`empty-state`);
-      const countEl = document.getElementById(`visible-count`);
-      const catLabelEl = document.getElementById(`active-cat-label`);
-      if (!listEl || !emptyEl || !countEl || !catLabelEl) return;
+      const list = document.getElementById(`coupon-list`);
+      const countEl = document.getElementById(`results-count`);
+      const clearBtn = document.getElementById(`btn-clear-filters`);
+      if (!list) return;
 
-      const q = currentSearch.trim().toLowerCase();
-      const filtered = COUPONS.filter(function (c) {
-        const catOk = currentCategory === `todos` || c.category === currentCategory;
-        if (!catOk) return false;
-        if (!q) return true;
-        const haystack = `${c.title} ${c.desc} ${c.highlights.join(` `)} ${c.keywords}`.toLowerCase();
-        return haystack.indexOf(q) !== -1;
-      });
-
-      countEl.textContent = String(filtered.length);
-      catLabelEl.textContent = CATEGORY_LABELS[currentCategory] || `Vista completa`;
+      const filtered = getFilteredCoupons();
+      if (countEl) {
+        countEl.textContent = `Mostrando ${filtered.length} de ${COUPONS.length} experiencias`;
+      }
+      if (clearBtn) {
+        const isFiltered = state.category !== `Todas` || state.search.trim() !== ``;
+        clearBtn.style.display = isFiltered ? `inline-block` : `none`;
+      }
 
       if (filtered.length === 0) {
-        listEl.innerHTML = ``;
-        emptyEl.hidden = false;
+        const emptyHeading = state.category === `Guardados`
+          ? `Todavía no guardaste cupones`
+          : `Sin resultados para tu búsqueda`;
+        const emptyMsg = state.category === `Guardados`
+          ? `Tocá "Guardar" en tus experiencias favoritas para armar tu lista del viaje.`
+          : `Probá con otra palabra clave o volvé a ver el catálogo completo.`;
+        list.innerHTML = `
+          <div class="empty-state">
+            <h2>${emptyHeading}</h2>
+            <p>${emptyMsg}</p>
+            <button type="button" class="btn-wa btn-wa-secondary" onclick="resetFilters()">Ver los 18 cupones</button>
+          </div>
+        `;
         return;
       }
 
-      emptyEl.hidden = true;
-      listEl.innerHTML = filtered.map(function (c) {
-        const isSaved = savedIds.indexOf(c.id) !== -1;
-        const brushStroke = getBrushColorVar(c.accent);
-        const directMsg = buildDirectMessage(c, 2, ``);
-        const directHref = buildWaHref(WA_LINES[0].phone, directMsg);
+      list.innerHTML = filtered.map(function(item) {
+        const isSaved = state.savedIds.indexOf(item.id) !== -1;
+        const cardAccentClass = item.code
+          ? ` is-vr-featured`
+          : (item.accent === `cyan` ? ` is-cyan` : ``);
 
-        const highlightsHtml = c.highlights.map(function (h) {
-          return `<li>${escapeHtml(h)}</li>`;
-        }).join(``);
+        const zonesHtml = item.zones.length
+          ? `<ul class="zone-list">${item.zones.map(function(z) {
+              return `<li class="zone-pill">${z}</li>`;
+            }).join(``)}</ul>`
+          : ``;
 
-        const promoHtml = c.promoBanner ? `
-          <div class="promo-callout">
-            <span class="promo-callout-text">${escapeHtml(c.promoBanner.label)}</span>
-            <span class="promo-price">${escapeHtml(c.promoBanner.price)}</span>
-          </div>
-        ` : ``;
-
-        const routePickerHtml = c.hasRoutePicker ? `
-          <div class="route-picker">
-            <label class="field-label" for="traslado-route-select">Elegí tu traslado o tour privado</label>
-            <select id="traslado-route-select" class="route-select" onchange="onTrasladoRouteChange(this.value)">
-              ${TRASLADO_OPTIONS.map(function (opt) {
-                const sel = opt === selectedTraslado ? ` selected` : ``;
-                return `<option value="${escapeHtml(opt)}"${sel}>${escapeHtml(opt)}</option>`;
-              }).join(``)}
-            </select>
-          </div>
-        ` : ``;
+        const codeCalloutHtml = item.code
+          ? `<div class="promo-callout">
+               <span class="promo-code-label">Código: ${item.code}</span>
+               <span class="promo-note">Reserva gestionada vía WhatsApp Floripa Point</span>
+             </div>`
+          : ``;
 
         return `
-          <article class="coupon-card" data-accent="${c.accent}" id="card-${c.id}">
-            <div class="card-media">
-              <div class="card-fallback" aria-hidden="true">
-                <div class="fallback-art">
-                  ${getFallbackSvg(c.iconType)}
-                  <span class="fallback-caption">${escapeHtml(c.image)}</span>
+          <article class="coupon-card-wrap">
+            <div class="coupon-card${cardAccentClass}">
+              <div class="coupon-media">
+                <img
+                  src="${item.image}"
+                  alt="${item.title}"
+                  class="coupon-img"
+                  loading="lazy"
+                  onerror="handleImageError(this)"
+                >
+                <div class="media-fallback">
+                  <div class="fallback-icon" aria-hidden="true">
+                    <i data-lucide="${item.icon}"></i>
+                  </div>
+                  <p class="fallback-title">${item.title}</p>
+                  <p class="fallback-file">Gráfica local: ${item.image}</p>
                 </div>
               </div>
-              <img class="card-img" src="${escapeHtml(c.image)}" alt="${escapeHtml(c.title)}" loading="lazy" onerror="fpImgError(this)">
-              <div class="card-scrim" aria-hidden="true"></div>
-              <div class="card-badges">
-                <span class="badge-cat">${escapeHtml(c.categoryLabel)}</span>
-                <span class="badge-code">#${escapeHtml(c.num)} · ${escapeHtml(c.code)}</span>
-              </div>
-            </div>
 
-            <div class="ticket-divider" aria-hidden="true">
-              <div class="ticket-rule"></div>
-            </div>
-
-            <div class="card-body">
-              <div class="card-title-group">
-                <h2 class="card-title">${escapeHtml(c.title)}</h2>
-                <svg class="card-brush" viewBox="0 0 88 8" fill="none" aria-hidden="true">
-                  <path d="M2 5C26 2 58 2 86 5" stroke="${brushStroke}" stroke-width="3" stroke-linecap="round"/>
-                </svg>
-              </div>
-
-              <p class="card-desc">${escapeHtml(c.desc)}</p>
-
-              <ul class="card-highlights">
-                ${highlightsHtml}
-              </ul>
-
-              ${promoHtml}
-              ${routePickerHtml}
-
-              <div class="card-actions">
-                <a class="btn-wa-primary" id="wa-direct-${c.id}" href="${directHref}">
-                  Consultar / Reservar por WhatsApp
-                </a>
-                <div class="card-secondary-row">
-                  <button type="button" class="btn-secondary-outline" onclick="openWaSheet('${c.id}')">
-                    Elegir línea (3)
+              <div class="coupon-body">
+                <div class="coupon-meta-row">
+                  <div class="meta-left">
+                    <span class="coupon-num">CUPÓN #${item.id}</span>
+                    <span class="cat-tag">${item.category}</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn-save${isSaved ? ` is-saved` : ``}"
+                    onclick="toggleSave('${item.id}')"
+                    aria-pressed="${isSaved ? `true` : `false`}"
+                  >
+                    <i data-lucide="bookmark" aria-hidden="true"></i>
+                    <span>${isSaved ? `Guardado` : `Guardar`}</span>
                   </button>
-                  <button type="button" class="btn-secondary-outline${isSaved ? ` is-saved` : ``}" onclick="toggleSaved('${c.id}')">
-                    ${isSaved ? `✓ En mi viaje` : `+ Mi viaje`}
+                </div>
+
+                <h2 class="coupon-title">${item.title}</h2>
+                <p class="coupon-desc">${item.description}</p>
+                ${zonesHtml}
+                ${codeCalloutHtml}
+
+                <div class="wa-actions">
+                  <button type="button" class="btn-wa btn-wa-primary" onclick="openComposer('${item.id}', 1)">
+                    <i data-lucide="message-circle" aria-hidden="true"></i>
+                    <span>Teté · +54 9 223 567 8263</span>
+                  </button>
+                  <button type="button" class="btn-wa btn-wa-secondary" onclick="openComposer('${item.id}', 2)">
+                    <i data-lucide="message-circle" aria-hidden="true"></i>
+                    <span>Martín · +54 9 342 615 7734</span>
                   </button>
                 </div>
               </div>
@@ -1731,252 +1503,233 @@
           </article>
         `;
       }).join(``);
-    }
 
-    function renderTripBar() {
-      const countEl = document.getElementById(`saved-count`);
-      const contentEl = document.getElementById(`trip-content`);
-      const clearBtn = document.getElementById(`trip-clear-btn`);
-      if (!countEl || !contentEl || !clearBtn) return;
-
-      countEl.textContent = String(savedIds.length);
-      if (savedIds.length === 0) {
-        clearBtn.hidden = true;
-        clearBtn.dataset.armed = `false`;
-        clearBtn.textContent = `Limpiar`;
-        contentEl.innerHTML = `<p class="trip-empty-msg">Sumá experiencias con "+ Mi viaje" para enviar una consulta combinada por WhatsApp.</p>`;
-        return;
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
       }
-
-      clearBtn.hidden = false;
-      const items = savedIds.map(function (id) {
-        return COUPONS.find(function (c) { return c.id === id; });
-      }).filter(Boolean);
-
-      const tagsHtml = items.map(function (c) {
-        return `<span class="trip-tag">${escapeHtml(c.title)}</span>`;
-      }).join(``);
-
-      const combinedMsg = buildCombinedMessage(items, 2, ``);
-      const combinedHref = buildWaHref(WA_LINES[0].phone, combinedMsg);
-
-      contentEl.innerHTML = `
-        <div class="trip-tags">${tagsHtml}</div>
-        <div class="trip-actions" style="margin-top: var(--space-sm);">
-          <a class="btn-wa-primary" href="${combinedHref}">Enviar mi ruta (${items.length}) por WhatsApp</a>
-          <button type="button" class="btn-secondary-outline" style="width: 100%;" onclick="openCombinedWaSheet()">Personalizar y elegir línea WhatsApp</button>
-        </div>
-      `;
     }
 
-    function buildCombinedMessage(items, pax, dateText) {
-      const pCount = pax ? `${pax} personas` : `2 personas`;
-      const dLabel = dateText && dateText.trim() ? ` para ${dateText.trim()}` : ``;
-      const names = items.map(function (c) {
-        if (c.id === `traslados`) return `- ${c.title} (${selectedTraslado})`;
-        if (c.id === `vr`) return `- ${c.title} (aplicar ref: floripapoint)`;
-        return `- ${c.title}`;
-      }).join(`\n`);
-      return `Hola Floripa Point! Armé mi ruta en la Cuponera Digital para ${pCount}${dLabel}. Quiero consultar tarifas y disponibilidad de:\n${names}`;
-    }
-
-    function setCategory(cat) {
-      currentCategory = cat;
-      const buttons = document.querySelectorAll(`#filter-chips .filter-btn`);
-      buttons.forEach(function (btn) {
-        btn.classList.toggle(`is-active`, btn.dataset.cat === cat);
-      });
+    function filterByCategory(cat) {
+      state.category = cat;
+      renderCategoryChips();
+      updateKPIState();
       renderCoupons();
     }
 
-    function onSearchInput(val) {
-      currentSearch = val;
+    function handleSearchInput(val) {
+      state.search = val || ``;
       renderCoupons();
     }
 
     function resetFilters() {
-      currentCategory = `todos`;
-      currentSearch = ``;
+      state.category = `Todas`;
+      state.search = ``;
       const searchEl = document.getElementById(`search-input`);
       if (searchEl) searchEl.value = ``;
-      setCategory(`todos`);
+      renderCategoryChips();
+      updateKPIState();
+      renderCoupons();
     }
 
-    function onTrasladoRouteChange(val) {
-      selectedTraslado = val;
-      const linkEl = document.getElementById(`wa-direct-traslados`);
-      const coupon = COUPONS.find(function (c) { return c.id === `traslados`; });
-      if (linkEl && coupon) {
-        linkEl.setAttribute(`href`, buildWaHref(WA_LINES[0].phone, buildDirectMessage(coupon, 2, ``)));
-      }
-      renderTripBar();
-      persistState();
-    }
-
-    function toggleSaved(id) {
-      const idx = savedIds.indexOf(id);
+    function toggleSave(couponId) {
+      const idx = state.savedIds.indexOf(couponId);
       if (idx === -1) {
-        savedIds.push(id);
+        state.savedIds.push(couponId);
       } else {
-        savedIds.splice(idx, 1);
+        state.savedIds.splice(idx, 1);
       }
+      renderCategoryChips();
+      updateKPIState();
       renderCoupons();
-      renderTripBar();
       persistState();
     }
 
-    function clearSaved(btn) {
-      if (!btn) return;
-      if (btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        btn.textContent = `Confirmar`;
-        return;
-      }
-      btn.dataset.armed = `false`;
-      btn.textContent = `Limpiar`;
-      savedIds = [];
-      renderCoupons();
-      renderTripBar();
-      persistState();
+    function buildWhatsAppMessage() {
+      const coupon = COUPONS.find(function(c) { return c.id === state.selectedCouponId; });
+      const advisor = ADVISORS[state.selectedAdvisor] || ADVISORS[1];
+      const paxName = state.paxName.trim();
+      const paxCount = state.paxCount.trim();
+      const paxNotes = state.paxNotes.trim();
+
+      const greeting = paxName
+        ? `¡Hola ${advisor.name} de Floripa Point! Soy ${paxName}.`
+        : `¡Hola ${advisor.name} de Floripa Point!`;
+
+      const expLine = coupon
+        ? `Vi la cuponera digital y quiero consultar/reservar: *${coupon.title}*.`
+        : `Vi la cuponera digital y quiero consultar por experiencias en Florianópolis.`;
+
+      const codeLine = coupon && coupon.code
+        ? `Código aplicado: *${coupon.code}*.`
+        : ``;
+
+      const details = [];
+      if (paxCount) details.push(`Cantidad de personas: ${paxCount}`);
+      if (paxNotes) details.push(`Fecha / Zona: ${paxNotes}`);
+
+      return [greeting, expLine, codeLine].concat(details).filter(Boolean).join(`\n`);
     }
 
-    function openWaSheet(couponId) {
-      activeSheetMode = `single`;
-      activeCouponId = couponId;
-      const coupon = COUPONS.find(function (c) { return c.id === couponId; });
-      if (!coupon) return;
+    function updateComposerPreview() {
+      const nameEl = document.getElementById(`pax-name`);
+      const countEl = document.getElementById(`pax-count`);
+      const notesEl = document.getElementById(`pax-notes`);
 
-      const kickerEl = document.getElementById(`sheet-kicker`);
-      const titleEl = document.getElementById(`sheet-title`);
-      const feedbackEl = document.getElementById(`copy-feedback`);
-      const backdropEl = document.getElementById(`wa-sheet-backdrop`);
-      if (kickerEl) kickerEl.textContent = `CUPÓN #${coupon.num} · ${coupon.code}`;
-      if (titleEl) titleEl.textContent = coupon.title;
-      if (feedbackEl) feedbackEl.textContent = ``;
-      updateSheetMessage();
-      if (backdropEl) backdropEl.classList.add(`is-open`);
-    }
+      if (nameEl) state.paxName = nameEl.value;
+      if (countEl) state.paxCount = countEl.value;
+      if (notesEl) state.paxNotes = notesEl.value;
 
-    function openCombinedWaSheet() {
-      activeSheetMode = `combined`;
-      const kickerEl = document.getElementById(`sheet-kicker`);
-      const titleEl = document.getElementById(`sheet-title`);
-      const feedbackEl = document.getElementById(`copy-feedback`);
-      const backdropEl = document.getElementById(`wa-sheet-backdrop`);
-      if (kickerEl) kickerEl.textContent = `MI RUTA FLORIPA (${savedIds.length} CUPONES)`;
-      if (titleEl) titleEl.textContent = `Consulta Combinada por WhatsApp`;
-      if (feedbackEl) feedbackEl.textContent = ``;
-      updateSheetMessage();
-      if (backdropEl) backdropEl.classList.add(`is-open`);
-    }
-
-    function closeWaSheet() {
-      const backdropEl = document.getElementById(`wa-sheet-backdrop`);
-      if (backdropEl) backdropEl.classList.remove(`is-open`);
-    }
-
-    function onBackdropClick(e) {
-      if (e && e.target && e.target.id === `wa-sheet-backdrop`) {
-        closeWaSheet();
-      }
-    }
-
-    function getCurrentSheetMessage() {
-      const paxEl = document.getElementById(`sheet-pax`);
-      const dateEl = document.getElementById(`sheet-date`);
-      const pax = paxEl ? paxEl.value : `2`;
-      const dateText = dateEl ? dateEl.value : ``;
-
-      if (activeSheetMode === `combined`) {
-        const items = savedIds.map(function (id) {
-          return COUPONS.find(function (c) { return c.id === id; });
-        }).filter(Boolean);
-        return buildCombinedMessage(items, pax, dateText);
-      }
-      const coupon = COUPONS.find(function (c) { return c.id === activeCouponId; }) || COUPONS[0];
-      return buildDirectMessage(coupon, pax, dateText);
-    }
-
-    function updateSheetMessage() {
-      const msg = getCurrentSheetMessage();
-      const previewEl = document.getElementById(`sheet-msg-preview`);
-      const linesEl = document.getElementById(`sheet-wa-lines`);
+      const msg = buildWhatsAppMessage();
+      const previewEl = document.getElementById(`wa-message-preview`);
       if (previewEl) previewEl.textContent = msg;
-      if (linesEl) {
-        linesEl.innerHTML = WA_LINES.map(function (line) {
-          return `
-            <a class="wa-line-link" href="${buildWaHref(line.phone, msg)}">
-              <span>${escapeHtml(line.label)}</span>
-              <span>Enviar →</span>
-            </a>
-          `;
-        }).join(``);
+
+      const advisor = ADVISORS[state.selectedAdvisor] || ADVISORS[1];
+      const endpointEl = document.getElementById(`wa-endpoint-text`);
+      if (endpointEl) {
+        endpointEl.textContent = `${advisor.waPath}?text=${encodeURIComponent(msg)}`;
+      }
+      persistState();
+    }
+
+    function selectAdvisor(advisorNum) {
+      state.selectedAdvisor = advisorNum === 2 ? 2 : 1;
+      const btn1 = document.getElementById(`advisor-btn-1`);
+      const btn2 = document.getElementById(`advisor-btn-2`);
+      if (btn1) btn1.classList.toggle(`is-active`, state.selectedAdvisor === 1);
+      if (btn2) btn2.classList.toggle(`is-active`, state.selectedAdvisor === 2);
+      updateComposerPreview();
+    }
+
+    function openComposer(couponId, advisorNum) {
+      state.selectedCouponId = couponId;
+      state.selectedAdvisor = advisorNum === 2 ? 2 : 1;
+
+      const coupon = COUPONS.find(function(c) { return c.id === couponId; });
+      const titleEl = document.getElementById(`drawer-title`);
+      const kickerEl = document.getElementById(`drawer-kicker`);
+      if (titleEl) titleEl.textContent = coupon ? coupon.title : `Consulta general`;
+      if (kickerEl) {
+        kickerEl.textContent = coupon && coupon.code
+          ? `Reserva directa · Código: ${coupon.code}`
+          : `Cupón #${couponId} · Consulta por WhatsApp`;
+      }
+
+      const feedbackEl = document.getElementById(`copy-feedback`);
+      if (feedbackEl) feedbackEl.textContent = ``;
+
+      selectAdvisor(state.selectedAdvisor);
+      const drawer = document.getElementById(`wa-drawer`);
+      if (drawer) drawer.classList.add(`is-open`);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
       }
     }
 
-    function copySheetMessage() {
-      const msg = getCurrentSheetMessage();
+    function openGeneralInquiry() {
+      openComposer(`01`, 1);
+    }
+
+    function closeDrawer() {
+      const drawer = document.getElementById(`wa-drawer`);
+      if (drawer) drawer.classList.remove(`is-open`);
+    }
+
+    function copyTextFallback(text, successMsg) {
       const feedbackEl = document.getElementById(`copy-feedback`);
       if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
-        navigator.clipboard.writeText(msg).then(function () {
-          if (feedbackEl) feedbackEl.textContent = `Mensaje copiado. Pegalo en WhatsApp al +55 48 8831 4051, +54 223 567 8263 o +54 342 615 7734.`;
-        }).catch(function () {
-          if (feedbackEl) feedbackEl.textContent = `Seleccioná el mensaje de arriba para copiarlo manualmente.`;
+        navigator.clipboard.writeText(text).then(function() {
+          if (feedbackEl) feedbackEl.textContent = successMsg;
+        }).catch(function() {
+          legacyCopy(text, successMsg);
         });
       } else {
-        if (feedbackEl) feedbackEl.textContent = `Seleccioná el mensaje de arriba para copiarlo y enviarlo por WhatsApp.`;
+        legacyCopy(text, successMsg);
       }
+    }
+
+    function legacyCopy(text, successMsg) {
+      const feedbackEl = document.getElementById(`copy-feedback`);
+      const ta = document.createElement(`textarea`);
+      ta.value = text;
+      ta.style.position = `fixed`;
+      ta.style.opacity = `0`;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand(`copy`);
+        if (feedbackEl) feedbackEl.textContent = successMsg;
+      } catch (e) {
+        if (feedbackEl) feedbackEl.textContent = `Seleccioná y copiá el texto manualmente desde el recuadro.`;
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyWhatsAppMessage() {
+      const advisor = ADVISORS[state.selectedAdvisor] || ADVISORS[1];
+      const msg = buildWhatsAppMessage();
+      copyTextFallback(msg, `Mensaje copiado. Envialo por WhatsApp a ${advisor.name} (${advisor.displayPhone}).`);
+    }
+
+    function copyWhatsAppNumber() {
+      const advisor = ADVISORS[state.selectedAdvisor] || ADVISORS[1];
+      copyTextFallback(advisor.displayPhone, `Número ${advisor.displayPhone} (${advisor.name}) copiado.`);
     }
 
     async function persistState() {
-      try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
           await window.notebookAppApi.setAppState({
-            savedIds: savedIds,
-            selectedTraslado: selectedTraslado
+            savedIds: state.savedIds,
+            selectedAdvisor: state.selectedAdvisor,
+            paxName: state.paxName,
+            paxCount: state.paxCount,
+            paxNotes: state.paxNotes
           });
+        } catch (e) {
+          // Ignore persistence errors outside host
         }
-      } catch (_err) {
-        // Ignore persistence errors outside host sandbox
       }
     }
 
-    async function initApp() {
-      try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-          const state = await window.notebookAppApi.getAppState();
-          if (state) {
-            if (Array.isArray(state.savedIds)) {
-              savedIds = state.savedIds.filter(function (id) {
-                return COUPONS.some(function (c) { return c.id === id; });
-              });
+    async function restoreState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.savedIds)) state.savedIds = saved.savedIds;
+            if (saved.selectedAdvisor === 1 || saved.selectedAdvisor === 2) {
+              state.selectedAdvisor = saved.selectedAdvisor;
             }
-            if (typeof state.selectedTraslado === `string` && TRASLADO_OPTIONS.indexOf(state.selectedTraslado) !== -1) {
-              selectedTraslado = state.selectedTraslado;
-            }
+            if (typeof saved.paxName === `string`) state.paxName = saved.paxName;
+            if (typeof saved.paxCount === `string`) state.paxCount = saved.paxCount;
+            if (typeof saved.paxNotes === `string`) state.paxNotes = saved.paxNotes;
+
+            const nameEl = document.getElementById(`pax-name`);
+            const countEl = document.getElementById(`pax-count`);
+            const notesEl = document.getElementById(`pax-notes`);
+            if (nameEl) nameEl.value = state.paxName;
+            if (countEl) countEl.value = state.paxCount;
+            if (notesEl) notesEl.value = state.paxNotes;
           }
+        } catch (e) {
+          // Ignore restore errors outside host
         }
-      } catch (_err) {
-        // Ignore load errors outside host sandbox
       }
-
+      renderCategoryChips();
+      updateKPIState();
       renderCoupons();
-      renderTripBar();
-
-      try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
-          window.notebookAppApi.notifyAppReady();
-        }
-      } catch (_err) {
-        // Ignore outside host sandbox
-      }
     }
 
-    document.addEventListener(`keydown`, function (e) {
-      if (e.key === `Escape`) closeWaSheet();
-    });
+    // Immediate synchronous render on load
+    renderCategoryChips();
+    updateKPIState();
+    renderCoupons();
+    restoreState();
 
-    initApp();
+    if (window.lucide && typeof window.lucide.createIcons === `function`) {
+      window.lucide.createIcons();
+    }
   </script>
 </body>
 </html>
