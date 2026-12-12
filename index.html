@@ -1,1879 +1,1477 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="artifact-type" content="tool">
-  <meta name="design-style" content="neon_noir">
-  <title>Floripa Point — Cuponera Digital 2026/2027</title>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
-  <style>
-    :root {
-      color-scheme: dark;
-
-      /* 1. Neon Noir base adapted to Floripa Point (#000000 + Cian Eléctrico + Verde Neón) */
-      --background: #000000;
-      --surface-container-low: #060b0d;
-      --surface-container: #0b1316;
-      --surface-container-high: #111c21;
-
-      --on-surface: #eef7f9;
-      --on-surface-variant: #95adb5;
-
-      --outline: #2b454e;
-      --outline-variant: #16262c;
-
-      /* 2. User-requested accents: únicamente cian eléctrico y verde neón (sin líneas rosas) */
-      --primary: #00e5ff;
-      --on-primary: #00181c;
-      --primary-container: #004652;
-      --on-primary-container: #ccf9ff;
-      --secondary: #39ff14;
-      --on-secondary: #031a00;
-      --tertiary: #00e5ff;
-      --error: #ff5252;
-      --on-error: #1a0000;
-
-      --data-1: #00e5ff;
-      --data-2: #39ff14;
-      --data-3: #70f3ff;
-      --data-4: #8cff75;
-      --data-context: #4b656e;
-
-      --font-headline: 'Sora', sans-serif;
-      --font-body: 'Inter', sans-serif;
-      --font-label: 'Space Mono', monospace;
-
-      --rounded: 0.125rem;
-      --rounded-lg: 0.25rem;
-      --rounded-full: 0.25rem;
-
-      --glow-text: 0 0 8px currentColor;
-      --glow-primary: 0 0 16px color-mix(in srgb, var(--primary) 40%, transparent);
-      --glow-secondary: 0 0 16px color-mix(in srgb, var(--secondary) 35%, transparent);
-      --neon-border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
-      --neon-border-lit: 1px solid color-mix(in srgb, var(--primary) 70%, transparent);
-      --neon-border-green: 1px solid color-mix(in srgb, var(--secondary) 40%, transparent);
-      --neon-border-green-lit: 1px solid color-mix(in srgb, var(--secondary) 80%, transparent);
-      --neon-inset: inset 0 0 12px color-mix(in srgb, var(--primary) 10%, transparent);
-      --neon-inset-green: inset 0 0 12px color-mix(in srgb, var(--secondary) 10%, transparent);
-      --glow-line: drop-shadow(0 0 4px currentColor);
-      --scanlines: repeating-linear-gradient(
-        to bottom,
-        transparent 0 3px,
-        color-mix(in srgb, var(--on-surface) 2.5%, transparent) 3px 4px
-      );
-
-      /* 3. Shared tokens */
-      --positive: #39ff14;
-      --warning: #00e5ff;
-      --focus: #00e5ff;
-
-      /* Type scale (Focused Tool) */
-      --display-size: clamp(1.5rem, 1.3rem + 1vw, 1.875rem);
-      --headline-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
-      --subhead-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
-      --body-size: 0.9375rem;
-      --label-size: 0.75rem;
-
-      /* Spacing scale (4pt base) */
-      --space-xs: 0.25rem;
-      --space-sm: 0.5rem;
-      --space-md: 1rem;
-      --space-lg: 1.5rem;
-      --space-xl: 2.5rem;
-      --space-2xl: 4rem;
-      --space-3xl: 6rem;
-
-      /* Motion */
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-      --dur-micro: 120ms;
-      --dur-short: 220ms;
-      --dur-long: 420ms;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      overflow-x: clip;
-      margin: 0;
-      padding: 0;
-      background-color: var(--background);
-      color: var(--on-surface);
-      font-family: var(--font-body);
-      font-size: var(--body-size);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    header {
-      position: static !important;
-    }
-
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
-    }
-
-    .page-canvas {
-      min-height: 100vh;
-      background-color: var(--background);
-      background-image: var(--scanlines);
-      padding: var(--space-md) var(--space-sm) var(--space-2xl);
-    }
-
-    /* 9:16 mobile coupon book shell */
-    .mobile-shell {
-      width: 100%;
-      max-width: 440px;
-      margin: 0 auto;
-      background-color: var(--background);
-      border: var(--neon-border);
-      box-shadow: var(--neon-inset);
-      border-radius: var(--rounded-lg);
-      overflow: hidden;
-    }
-
-    .mobile-shell * {
-      min-width: 0;
-    }
-
-    /* Header */
-    .brand-header {
-      padding: var(--space-lg) var(--space-md) var(--space-md);
-      background-color: var(--background);
-      border-bottom: var(--neon-border);
-    }
-
-    .brand-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      margin-bottom: var(--space-md);
-    }
-
-    .brand-logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    .brand-logo {
-      display: block;
-      max-height: 52px;
-      width: auto;
-      max-width: 170px;
-      object-fit: contain;
-      opacity: 1;
-      filter: none;
-    }
-
-    .brand-logo-fallback {
-      display: none;
-      align-items: center;
-      gap: var(--space-xs);
-      font-family: var(--font-headline);
-      font-weight: 800;
-      font-size: var(--subhead-size);
-      letter-spacing: 0.04em;
-      color: var(--primary);
-      text-shadow: var(--glow-text);
-    }
-
-    .kicker {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--secondary);
-      text-shadow: var(--glow-text);
-      margin: 0 0 var(--space-xs) 0;
-    }
-
-    .brand-title {
-      font-family: var(--font-headline);
-      font-size: var(--display-size);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      margin: 0 0 var(--space-xs) 0;
-      color: var(--on-surface);
-    }
-
-    .brand-slogan {
-      margin: 0 0 var(--space-md) 0;
-      color: var(--on-surface-variant);
-      font-size: var(--body-size);
-      max-width: 40ch;
-    }
-
-    .hud-strip {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-sm);
-    }
-
-    .hud-tile {
-      background: var(--surface-container);
-      border: var(--neon-border);
-      border-radius: var(--rounded);
-      padding: var(--space-sm);
-    }
-
-    .hud-tile.is-green {
-      border: var(--neon-border-green);
-    }
-
-    .hud-label {
-      display: block;
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--on-surface-variant);
-      margin-bottom: var(--space-xs);
-    }
-
-    .hud-value {
-      display: block;
-      font-family: var(--font-label);
-      font-size: 0.8125rem;
-      font-weight: 700;
-      color: var(--primary);
-      text-shadow: var(--glow-text);
-    }
-
-    .hud-tile.is-green .hud-value {
-      color: var(--secondary);
-    }
-
-    /* Filter Bar */
-    .filter-section {
-      padding: var(--space-md);
-      background-color: var(--surface-container-low);
-      border-bottom: 1px solid var(--outline-variant);
-    }
-
-    .filter-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-sm);
-    }
-
-    .filter-count {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--primary);
-    }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-
-    .filter-btn {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-sm);
-      background: var(--surface-container);
-      border: var(--neon-border);
-      border-radius: var(--rounded);
-      color: var(--on-surface-variant);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      transition: border-color var(--dur-short) var(--ease-out),
-                  box-shadow var(--dur-short) var(--ease-out),
-                  color var(--dur-short) var(--ease-out),
-                  background-color var(--dur-short) var(--ease-out);
-    }
-
-    .filter-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      box-shadow: var(--glow-primary);
-    }
-
-    .filter-btn[aria-pressed="true"] {
-      background: var(--surface-container-high);
-      border-color: var(--secondary);
-      color: var(--secondary);
-      box-shadow: var(--glow-secondary);
-      text-shadow: var(--glow-text);
-    }
-
-    /* Coupon Stack */
-    .coupon-list {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-md);
-      padding: var(--space-md);
-    }
-
-    .coupon-card {
-      container-type: inline-size;
-      background: var(--surface-container);
-      border: var(--neon-border);
-      box-shadow: var(--neon-inset);
-      border-radius: var(--rounded-lg);
-      overflow: hidden;
-      transition: border-color var(--dur-short) var(--ease-out),
-                  box-shadow var(--dur-short) var(--ease-out);
-    }
-
-    .coupon-card.is-open {
-      border-color: var(--secondary);
-      box-shadow: var(--neon-inset-green);
-    }
-
-    /* Strict sharp image rule: zero overlays, zero opacity, zero gradients */
-    .service-media {
-      width: 100%;
-      background: var(--surface-container-low);
-      border-bottom: var(--neon-border);
-    }
-
-    .service-media img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      opacity: 1;
-      filter: none;
-    }
-
-    .service-media-fallback {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-sm);
-      padding: var(--space-lg) var(--space-md);
-      background: var(--surface-container-low);
-      color: var(--primary);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .service-icon-band {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--surface-container-low);
-      border-bottom: 1px solid var(--outline-variant);
-      color: var(--primary);
-    }
-
-    .service-icon-left {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-sm);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .coupon-body {
-      padding: var(--space-md);
-      display: grid;
-      gap: var(--space-sm);
-    }
-
-    .coupon-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-    }
-
-    .service-kicker {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--primary);
-    }
-
-    .price-tag {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--secondary);
-      border: var(--neon-border-green);
-      border-radius: var(--rounded);
-      padding: var(--space-xs) var(--space-sm);
-      background: var(--surface-container-low);
-    }
-
-    .service-title {
-      margin: 0;
-      font-family: var(--font-headline);
-      font-size: var(--headline-size);
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-      color: var(--on-surface);
-    }
-
-    .service-desc {
-      margin: 0;
-      color: var(--on-surface-variant);
-      font-size: var(--body-size);
-      line-height: 1.5;
-    }
-
-    .service-highlights {
-      margin: 0;
-      padding-left: var(--space-md);
-      color: var(--on-surface-variant);
-      font-size: 0.875rem;
-      display: grid;
-      gap: var(--space-xs);
-    }
-
-    .toggle-btn {
-      width: 100%;
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--surface-container-low);
-      color: var(--primary);
-      border: var(--neon-border-lit);
-      border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-sm);
-      transition: border-color var(--dur-short) var(--ease-out),
-                  box-shadow var(--dur-short) var(--ease-out),
-                  color var(--dur-short) var(--ease-out);
-    }
-
-    .toggle-btn:hover {
-      border-color: var(--primary);
-      box-shadow: var(--glow-primary);
-      text-shadow: var(--glow-text);
-    }
-
-    .coupon-card.is-open .toggle-btn {
-      border-color: var(--secondary);
-      color: var(--secondary);
-    }
-
-    /* Interactive Booking Drawer inside Card */
-    .booking-drawer {
-      display: none;
-      margin-top: var(--space-sm);
-      padding-top: var(--space-md);
-      border-top: 1px dashed var(--outline);
-      gap: var(--space-md);
-    }
-
-    .coupon-card.is-open .booking-drawer {
-      display: grid;
-    }
-
-    .controls-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-sm);
-    }
-
-    @container (min-width: 340px) {
-      .controls-grid.has-two {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .controls-grid .span-full {
-        grid-column: 1 / -1;
-      }
-    }
-
-    .field-group {
-      display: grid;
-      gap: var(--space-xs);
-      align-content: start;
-    }
-
-    .field-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--primary);
-    }
-
-    .field-control {
-      width: 100%;
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-      border: 1px solid var(--outline);
-      border-bottom: 2px solid var(--primary);
-      border-radius: var(--rounded);
-      transition: border-color var(--dur-micro) var(--ease-out),
-                  box-shadow var(--dur-micro) var(--ease-out);
-    }
-
-    select.field-control {
-      padding-right: var(--space-lg);
-    }
-
-    .field-control:focus {
-      border-color: var(--primary);
-      box-shadow: var(--glow-primary);
-      outline: none;
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      min-height: 44px;
-      padding: var(--space-sm);
-      background: var(--surface-container-low);
-      border: var(--neon-border-green);
-      border-radius: var(--rounded);
-      cursor: pointer;
-    }
-
-    .checkbox-row input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--secondary);
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-
-    .checkbox-text {
-      font-size: 0.875rem;
-      color: var(--on-surface);
-    }
-
-    .estimate-readout {
-      padding: var(--space-sm) var(--space-md);
-      background: var(--surface-container-low);
-      border: var(--neon-border-green);
-      border-radius: var(--rounded);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-    }
-
-    .estimate-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--on-surface-variant);
-    }
-
-    .estimate-value {
-      font-family: var(--font-label);
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: var(--secondary);
-      text-shadow: var(--glow-text);
-    }
-
-    .message-textarea {
-      width: 100%;
-      min-height: 132px;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-      border: 1px solid var(--outline);
-      border-bottom: 2px solid var(--secondary);
-      border-radius: var(--rounded);
-      resize: vertical;
-      line-height: 1.45;
-      font-size: 0.875rem;
-    }
-
-    .message-textarea:focus {
-      border-color: var(--secondary);
-      box-shadow: var(--glow-secondary);
-      outline: none;
-    }
-
-    .advisor-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-xs);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
-    }
-
-    .advisor-phone {
-      color: var(--primary);
-    }
-
-    .action-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-sm);
-    }
-
-    .btn-wa {
-      min-height: 48px;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--surface-container-high);
-      color: var(--secondary);
-      border: var(--neon-border-green-lit);
-      border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: 0.8125rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-sm);
-      box-shadow: var(--neon-inset-green);
-      transition: box-shadow var(--dur-short) var(--ease-out),
-                  border-color var(--dur-short) var(--ease-out);
-    }
-
-    .btn-wa:hover {
-      border-color: var(--secondary);
-      box-shadow: var(--glow-secondary);
-      text-shadow: var(--glow-text);
-    }
-
-    .secondary-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-    }
-
-    .btn-subtle {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-sm);
-      background: var(--surface-container-low);
-      color: var(--primary);
-      border: var(--neon-border);
-      border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      transition: border-color var(--dur-short) var(--ease-out),
-                  box-shadow var(--dur-short) var(--ease-out);
-    }
-
-    .btn-subtle:hover {
-      border-color: var(--primary);
-      box-shadow: var(--glow-primary);
-    }
-
-    .inline-feedback {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--secondary);
-      min-height: 1.2em;
-    }
-
-    .empty-state {
-      padding: var(--space-xl) var(--space-md);
-      text-align: center;
-      background: var(--surface-container);
-      border: var(--neon-border);
-      border-radius: var(--rounded-lg);
-      display: grid;
-      gap: var(--space-md);
-      justify-items: center;
-    }
-
-    /* Footer */
-    .brand-footer {
-      padding: var(--space-lg) var(--space-md);
-      border-top: var(--neon-border);
-      background: var(--surface-container-low);
-      display: grid;
-      gap: var(--space-sm);
-    }
-
-    .footer-title {
-      margin: 0;
-      font-family: var(--font-headline);
-      font-size: var(--subhead-size);
-      color: var(--primary);
-    }
-
-    .footer-note {
-      margin: 0;
-      font-size: 0.8125rem;
-      color: var(--on-surface-variant);
-      line-height: 1.5;
-    }
-
-    .footer-mono {
-      margin: 0;
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--secondary);
-    }
-
-    .icon-svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
-
-    @media (max-width: 640px) {
-      .page-canvas {
-        padding: 0;
-      }
-      .mobile-shell {
-        max-width: 100%;
-        border-left: none;
-        border-right: none;
-        border-radius: 0;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="aurora">
+<title>Floripa Point — Cuponera Digital Verano 2026/2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+
+  /* 1. Aurora base tokens adapted to user's black + celeste + green identity (no pink) */
+  --background: #000000;
+  --surface-container-low: #070b0d;
+  --surface-container: #0c1215;
+  --surface-container-high: #121c21;
+
+  --on-surface: #f1f6f8;
+  --on-surface-variant: #9ab0b9;
+
+  --outline: #2a4a54;
+  --outline-variant: #15282e;
+
+  --primary: #26c6e8;
+  --on-primary: #021418;
+  --primary-container: #0a2f38;
+  --on-primary-container: #bdf2fd;
+  --secondary: #51737d;
+  --tertiary: #22d37a;
+  --on-tertiary: #031a0e;
+  --tertiary-container: #0a2e1d;
+  --on-tertiary-container: #b9f7d6;
+  --error: #ef4444;
+  --on-error: #1f0505;
+
+  --data-1: #26c6e8;
+  --data-2: #22d37a;
+  --data-3: #eab308;
+  --data-context: #3b535c;
+
+  --font-headline: 'Instrument Sans', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', monospace;
+
+  --rounded: 0.5rem;
+  --rounded-lg: 0.75rem;
+  --rounded-full: 9999px;
+
+  --hairline: 1px solid var(--outline-variant);
+  --hairline-strong: 1px solid var(--outline);
+  --panel-gradient: linear-gradient(180deg, #0e161a 0%, #070b0d 100%);
+  --accent-bar: linear-gradient(90deg, var(--primary) 0%, var(--tertiary) 100%);
+  --heading-tracking: -0.025em;
+  --label-tracking: 0.06em;
+  --sage-tint: color-mix(in srgb, var(--tertiary) 14%, transparent);
+  --cyan-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+  --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+  /* 3. Shared tokens */
+  --positive: #22d37a;
+  --warning: #eab308;
+  --focus: var(--primary);
+
+  --display-size: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+  --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+  --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* 9:16 vertical mobile shell centered on wide viewports */
+.page-shell {
+  width: 100%;
+  max-width: 450px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--background);
+  border-inline: var(--hairline);
+  display: flex;
+  flex-direction: column;
+}
+
+.top-accent-line {
+  width: 100%;
+  height: 4px;
+  background: var(--accent-bar);
+  flex-shrink: 0;
+}
+
+/* Header with 80% centered solid logo */
+.hero-header {
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  border-bottom: var(--hairline);
+  background-color: var(--background);
+  text-align: center;
+}
+
+.logo-frame {
+  width: 80%;
+  margin: 0 auto var(--space-md);
+  background-color: var(--background);
+}
+
+.logo-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 1;
+  background-color: var(--background);
+}
+
+.hero-slogan {
+  margin: 0 auto var(--space-sm);
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.3;
+  color: var(--on-surface);
+  max-width: 34ch;
+}
+
+.hero-title {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 700;
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.12;
+  color: var(--primary);
+}
+
+.hero-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: var(--hairline);
+}
+
+.meta-mono {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background-color: var(--tertiary-container);
+  color: var(--tertiary);
+  border: 1px solid var(--tertiary);
+  border-radius: var(--rounded-full);
+  padding: 2px var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-reset-mini {
+  background-color: transparent;
+  border: var(--hairline-strong);
+  border-radius: var(--rounded);
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  min-height: 32px;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.btn-reset-mini:hover {
+  background-color: var(--surface-container-high);
+  color: var(--on-surface);
+}
+.btn-reset-mini[data-armed="true"] {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+/* Category filter strip */
+.filter-section {
+  padding: var(--space-md) var(--space-md) var(--space-sm);
+  background-color: var(--surface-container-low);
+  border-bottom: var(--hairline);
+}
+
+.filter-label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.filter-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: var(--hairline-strong);
+  background-color: var(--surface-container);
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.filter-btn:hover {
+  background-color: var(--surface-container-high);
+  color: var(--on-surface);
+}
+
+.filter-btn.is-active {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+/* Main cards feed */
+.coupons-feed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding: var(--space-md);
+}
+
+.coupon-card {
+  background: var(--panel-gradient);
+  border: var(--hairline-strong);
+  border-top: 3px solid var(--primary);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.coupon-card[data-accent="green"] {
+  border-top-color: var(--tertiary);
+}
+
+/* Solid image without transparency or overlays */
+.card-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--background);
+  border-bottom: var(--hairline);
+  overflow: hidden;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 1;
+  background-color: var(--background);
+}
+
+.card-body {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.cat-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px var(--space-sm);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  border: 1px solid var(--primary);
+}
+
+.coupon-card[data-accent="green"] .cat-badge {
+  background-color: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  border-color: var(--tertiary);
+}
+
+.price-tag {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--tertiary);
+  background-color: var(--surface-container-low);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: 3px var(--space-sm);
+}
+
+.card-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.18;
+  color: var(--on-surface);
+}
+
+.card-desc {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: var(--body-size);
+  line-height: 1.5;
+}
+
+.card-divider {
+  height: 1px;
+  background: var(--accent-bar);
+  border: 0;
+  margin: 0;
+}
+
+/* Form controls */
+.controls-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: end;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.field-group.is-full {
+  grid-column: 1 / -1;
+}
+
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.field-control {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--background);
+  border: var(--hairline-strong);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+  transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+
+select.field-control {
+  padding-right: var(--space-xl);
+}
+
+.field-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--cyan-tint);
+  outline: none;
+}
+
+.checkbox-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--background);
+  border: var(--hairline-strong);
+  border-radius: var(--rounded);
+  cursor: pointer;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--tertiary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.checkbox-text {
+  font-size: var(--body-size);
+  color: var(--on-surface);
+}
+
+/* Live estimate box */
+.estimate-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--background);
+  border: 1px solid var(--tertiary);
+  border-left: 4px solid var(--tertiary);
+  border-radius: var(--rounded);
+}
+
+.estimate-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.estimate-value {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--tertiary);
+}
+
+/* Editable preview box */
+.preview-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.btn-sync-msg {
+  background-color: transparent;
+  border: none;
+  padding: 2px var(--space-xs);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--primary);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.preview-textarea {
+  width: 100%;
+  min-height: 112px;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--background);
+  border: var(--hairline-strong);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.preview-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--cyan-tint);
+  outline: none;
+}
+
+/* Single WhatsApp action button */
+.btn-whatsapp {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--tertiary);
+  border-radius: var(--rounded);
+  background-color: var(--tertiary);
+  color: var(--on-tertiary);
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+
+.btn-whatsapp:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-whatsapp:active {
+  transform: scale(0.99);
+}
+
+.dispatch-result {
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--background);
+  border: 1px solid var(--primary);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--rounded);
+  font-size: var(--body-size);
+  color: var(--on-surface);
+  display: none;
+}
+
+.dispatch-result.is-visible {
+  display: block;
+}
+
+.dispatch-title {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.dispatch-detail {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: var(--body-size);
+  line-height: 1.45;
+}
+
+.dispatch-mono {
+  font-family: var(--font-label);
+  color: var(--tertiary);
+  font-weight: 600;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: auto;
+  padding: var(--space-lg) var(--space-md) var(--space-xl);
+  border-top: var(--hairline);
+  background-color: var(--surface-container-low);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.footer-brand {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  color: var(--on-surface);
+}
+
+.footer-note {
+  margin: 0;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    max-width: 100%;
+    border-inline: none;
+  }
+  .controls-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
 <body>
-  <div class="page-canvas">
-    <div class="mobile-shell">
-      <header class="brand-header">
-        <div class="brand-top-row">
-          <div class="brand-logo-wrap">
-            <img src="logo.png" alt="Floripa Point" class="brand-logo" onerror="handleLogoError(this)">
-            <span id="logo-fallback" class="brand-logo-fallback">FLORIPA POINT</span>
-          </div>
-          <span class="price-tag">VERANO 2026/2027</span>
-        </div>
+<div class="page-shell">
+  <div class="top-accent-line" aria-hidden="true"></div>
 
-        <p class="kicker">Cuponera Digital Interactiva · Florianópolis</p>
-        <h1 class="brand-title">Floripa Point</h1>
-        <p class="brand-slogan">Conectamos viajeros con lo mejor de Florianópolis.</p>
-
-        <div class="hud-strip">
-          <div class="hud-tile">
-            <span class="hud-label">Experiencias</span>
-            <span class="hud-value" id="hud-total-count">15 cupones activos</span>
-          </div>
-          <div class="hud-tile is-green">
-            <span class="hud-label">Línea WhatsApp 50/50</span>
-            <span class="hud-value" id="hud-assigned-wa">Asignando...</span>
-          </div>
-        </div>
-      </header>
-
-      <section class="filter-section" aria-label="Filtrar servicios por categoría">
-        <div class="filter-heading">
-          <span class="kicker">Elegí tu experiencia</span>
-          <span class="filter-count" id="visible-count">Mostrando 15 de 15</span>
-        </div>
-        <div class="filter-bar" id="filter-bar">
-          <button type="button" class="filter-btn" data-cat="all" aria-pressed="true" onclick="setCategory('all')">Todas</button>
-          <button type="button" class="filter-btn" data-cat="traslados" aria-pressed="false" onclick="setCategory('traslados')">Traslados</button>
-          <button type="button" class="filter-btn" data-cat="tours" aria-pressed="false" onclick="setCategory('tours')">Tours</button>
-          <button type="button" class="filter-btn" data-cat="aventura" aria-pressed="false" onclick="setCategory('aventura')">Aventura</button>
-          <button type="button" class="filter-btn" data-cat="parques" aria-pressed="false" onclick="setCategory('parques')">Parques y Náutica</button>
-          <button type="button" class="filter-btn" data-cat="alojamiento" aria-pressed="false" onclick="setCategory('alojamiento')">Estadía y Gastro</button>
-        </div>
-      </section>
-
-      <main id="coupon-list" class="coupon-list"></main>
-
-      <footer class="brand-footer">
-        <h2 class="footer-title">Floripa Point — Atención Directa al Viajero</h2>
-        <p class="footer-note">
-          Consultas personalizadas para turistas hispanohablantes en Florianópolis y alrededores (Teté y Martín). Datos comerciales basados en tarifarios y acuerdos vigentes de proveedores locales: Dani Transfers y Tours, 048 Turismo &amp; Fretamento, OVNI Parapente, Lagoa Sandboard, VR Arena, Beto Carrero World, Barco Pirata, Ilha do Campeche, Residencial Corujão y Rancho do Pescador.
-        </p>
-        <p class="footer-mono" id="footer-wa-info">WhatsApp directo: +54 9 223 567 8263 / +54 9 342 615 7734</p>
-      </footer>
+  <header class="hero-header">
+    <div class="logo-frame">
+      <img
+        id="brand-logo-img"
+        src="logo.png"
+        alt="Logo Floripa Point"
+        class="logo-img"
+        onerror="handleLogoError(this)"
+      >
     </div>
-  </div>
+    <h1 class="hero-title">Cuponera Digital Floripa Point</h1>
+    <p class="hero-slogan">Conectamos viajeros con lo mejor de Florianópolis.</p>
 
-  <api-shim></api-shim>
+    <div class="hero-meta-row">
+      <span class="meta-mono">Temporada 2026 / 2027 · @floripa_point</span>
+      <span class="status-pill" id="sent-counter">Consultas listas: 0</span>
+      <button type="button" class="btn-reset-mini" id="reset-all-btn" onclick="handleResetAll(this)">Reiniciar todo</button>
+    </div>
+  </header>
 
-  <script>
-    const WA_NUMBERS = [
-      { raw: `5492235678263`, display: `+54 9 223 567 8263` },
-      { raw: `5493426157734`, display: `+54 9 342 615 7734` }
-    ];
+  <section class="filter-section" aria-label="Filtrar experiencias">
+    <span class="filter-label">Categorías de la cuponera</span>
+    <div class="filter-bar" id="filter-bar">
+      <button type="button" class="filter-btn is-active" data-cat="all" onclick="setCategoryFilter('all')">Todas (17)</button>
+      <button type="button" class="filter-btn" data-cat="traslados" onclick="setCategoryFilter('traslados')">Traslados (4)</button>
+      <button type="button" class="filter-btn" data-cat="tours" onclick="setCategoryFilter('tours')">Tours &amp; Ciudad (4)</button>
+      <button type="button" class="filter-btn" data-cat="aventura" onclick="setCategoryFilter('aventura')">Aventura (2)</button>
+      <button type="button" class="filter-btn" data-cat="nautica" onclick="setCategoryFilter('nautica')">Náutica &amp; Parques (7)</button>
+    </div>
+  </section>
 
-    const SERVICES = [
-      {
-        id: `aeropuerto`,
-        category: `traslados`,
-        kicker: `Traslados · Aeropuerto FLN`,
-        title: `Traslados Aeropuerto Floripa`,
-        badge: `Ref. Canasvieiras R$ 150`,
-        image: `Traslados.jpg`,
-        icon: `plane`,
-        description: `Traslado privado puerta a puerta desde o hacia el Aeropuerto Internacional Hercílio Luz (FLN). Ideal para vuelos diurnos y arribos de madrugada.`,
-        highlights: [
-          `Vehículos Comfort (hasta 4 pasajeros)`,
-          `Coordinación por horario de vuelo y equipaje`
-        ],
-        controls: [
-          {
-            key: `ruta`,
-            label: `Ruta`,
-            type: `select`,
-            spanFull: true,
-            options: [
-              `Aeropuerto Floripa - Canasvieiras`,
-              `Canasvieiras - Aeropuerto Floripa`,
-              `Aeropuerto Floripa - Ingleses`,
-              `Ingleses - Aeropuerto Floripa`
-            ]
-          },
-          { key: `fecha`, label: `Fecha`, type: `date` },
-          {
-            key: `pax`,
-            label: `Pasajeros`,
-            type: `select`,
-            options: [`1 pasajero`, `2 pasajeros`, `3 pasajeros`, `4 pasajeros`, `5+ pasajeros (consultar van)`]
-          }
-        ],
-        defaults: {
-          ruta: `Aeropuerto Floripa - Canasvieiras`,
-          fecha: ``,
-          pax: `2 pasajeros`
-        }
-      },
-      {
-        id: `rodoviaria`,
-        category: `traslados`,
-        kicker: `Traslados · Terminal Rita Maria`,
-        title: `Traslados Terminal Rodoviária`,
-        badge: `Arribos Buses`,
-        image: ``,
-        icon: `bus`,
-        description: `Conexión directa entre la Terminal Rodoviária Rita Maria (Centro) y los balnearios del Norte de la Isla, pensada para arribos de buses internacionales.`,
-        highlights: [
-          `Chofer en plataforma según horario del micro`,
-          `Opción sedán amplio o hatchback según valijas`
-        ],
-        controls: [
-          {
-            key: `ruta`,
-            label: `Ruta`,
-            type: `select`,
-            spanFull: true,
-            options: [
-              `Terminal Rodoviária - Canasvieiras`,
-              `Canasvieiras - Terminal Rodoviária`,
-              `Terminal Rodoviária - Ingleses`,
-              `Ingleses - Terminal Rodoviária`
-            ]
-          },
-          { key: `fecha`, label: `Fecha`, type: `date` },
-          {
-            key: `pax`,
-            label: `Pasajeros`,
-            type: `select`,
-            options: [`1 pasajero`, `2 pasajeros`, `3 pasajeros`, `4 pasajeros`, `5+ pasajeros (consultar van)`]
-          }
-        ],
-        defaults: {
-          ruta: `Terminal Rodoviária - Canasvieiras`,
-          fecha: ``,
-          pax: `2 pasajeros`
-        }
-      },
-      {
-        id: `playas-tour`,
-        category: `tours`,
-        kicker: `Tour Privado · Norte / Este`,
-        title: `Playas Tour Privado 8 hs`,
-        badge: `R$ 550 · Hasta 4 pax`,
-        image: `playastour.jpg`,
-        icon: `sun`,
-        description: `Jornada completa de 8 horas recorriendo las mejores playas de la isla según el tránsito del día (circuito Norte: Lagoinha, Ponta das Canas, Canasvieiras y Jurerê).`,
-        highlights: [
-          `Incluye sillas de playa y conservadora`,
-          `Tarifa base R$ 550 por vehículo hasta 4 personas`
-        ],
-        controls: [
-          { key: `fecha`, label: `Fecha`, type: `date` },
-          {
-            key: `pax`,
-            label: `Personas (máx. 4)`,
-            type: `select`,
-            options: [`1 persona`, `2 personas`, `3 personas`, `4 personas`]
-          }
-        ],
-        defaults: {
-          fecha: ``,
-          pax: `4 personas`
-        },
-        computeSummary: function () {
-          return `Vehículo privado (hasta 4 pax): R$ 550 (sujeto a confirmación en temporada alta)`;
-        }
-      },
-      {
-        id: `shopping`,
-        category: `tours`,
-        kicker: `Tour de Compras`,
-        title: `Día de Shopping en Floripa`,
-        badge: `3 Shoppings`,
-        image: `shopping.jpg`,
-        icon: `shopping-bag`,
-        description: `Salida dedicada para recorrer los principales centros comerciales: Floripa Shopping, Villa Romana Shopping y Continente Shopping.`,
-        highlights: [
-          `Traslado ida y vuelta desde tu hospedaje`,
-          `Ideal para días nublados o compras de cierre de viaje`
-        ],
-        controls: [
-          { key: `fecha`, label: `Fecha`, type: `date` },
-          {
-            key: `pax`,
-            label: `Personas`,
-            type: `select`,
-            options: [`1 persona`, `2 personas`, `3 personas`, `4 personas`, `5+ personas`]
-          }
-        ],
-        defaults: {
-          fecha: ``,
-          pax: `2 personas`
-        }
-      },
-      {
-        id: `city-tour`,
-        category: `tours`,
-        kicker: `City Tour · Cultura`,
-        title: `City Tour Centro Histórico y Mercado Público`,
-        badge: `Florianópolis`,
-        image: `citytour.jpg`,
-        icon: `landmark`,
-        description: `Recorrido por el corazón histórico de Florianópolis, el tradicional Mercado Público, la Ponte Hercílio Luz y los principales miradores urbanos.`,
-        highlights: [
-          `Cultura açoriana, arquitectura y paradas fotográficas`,
-          `Salida coordinada desde tu zona de hospedaje`
-        ],
-        controls: [
-          { key: `fecha`, label: `Fecha`, type: `date` },
-          {
-            key: `pax`,
-            label: `Personas`,
-            type: `select`,
-            options: [`1 persona`, `2 personas`, `3 personas`, `4 personas`, `5+ personas`]
-          }
-        ],
-        defaults: {
-          fecha: ``,
-          pax: `2 personas`
-        }
-      },
-      {
-        id: `santo-antonio`,
-        category: `tours`,
-        kicker: `Ruta Oeste · Gastronomía`,
-        title: `Circuito Gastronómico y Atardecer en Santo Antônio de Lisboa`,
-        badge: `Atardecer + Ostras`,
-        image: `santoantonio.jpg`,
-        icon: `utensils`,
-        description: `Tarde y atardecer frente al mar en la costa oeste de la isla, famosa por sus casonas históricas, cultivo de ostras y paradores gastronómicos.`,
-        highlights: [
-          `Uno de los mejores atardeceres de Florianópolis`,
-          `Coordinación de traslado ida y vuelta`
-        ],
-        controls: [
-          { key: `fecha`, label: `Fecha`, type: `date` },
-          {
-            key: `pax`,
-            label: `Personas`,
-            type: `select`,
-            options: [`1 persona`, `2 personas`, `3 personas`, `4 personas`, `5+ personas`]
-          }
-        ],
-        defaults: {
-          fecha: ``,
-          pax: `2 personas`
-        }
-      },
-      {
-        id: `parapente`,
-        category: `aventura`,
-        kicker: `Aventura · Praia Brava / Santinho`,
-        title: `Vuelos en Parapente`,
-        badge: `Desde R$ 430 p/p`,
-        image: ``,
-        icon: `wind`,
-        description: `Vuelo doble con instructor habilitado, equipo completo y Seguro Aventura (OVNI Parapente). 10 a 15 min en el aire (aprox. 2 hs totales), desde las 13:00 hs.`,
-        highlights: [
-          `Lugar y horario confirmados la noche anterior según viento`,
-          `Reprogramación o devolución de seña si el clima no acompaña`
-        ],
-        controls: [
-          {
-            key: `tarifa`,
-            label: `Tarifa por cantidad de personas`,
-            type: `select`,
-            spanFull: true,
-            options: [
-              `1–2 personas: R$ 450 por persona`,
-              `3–4 personas: R$ 430 por persona`,
-              `5+ personas: Consultar promoción`
-            ]
-          },
-          { key: `fecha`, label: `Fecha deseada`, type: `date`, spanFull: true },
-          {
-            key: `gopro`,
-            label: `Incluir filmación GoPro (+ R$ 100 por persona)`,
-            type: `checkbox`,
-            spanFull: true
-          }
-        ],
-        defaults: {
-          tarifa: `1–2 personas: R$ 450 por persona`,
-          fecha: ``,
-          gopro: false
-        },
-        computeSummary: function (state) {
-          const t = state.tarifa || `1–2 personas: R$ 450 por persona`;
-          const gopro = Boolean(state.gopro);
-          if (t.indexOf(`450`) !== -1) {
-            const perPax = gopro ? 550 : 450;
-            return gopro
-              ? `R$ 450 + R$ 100 GoPro = R$ ${perPax} por persona`
-              : `R$ 450 por persona (sin GoPro)`;
-          }
-          if (t.indexOf(`430`) !== -1) {
-            const perPax = gopro ? 530 : 430;
-            return gopro
-              ? `R$ 430 + R$ 100 GoPro = R$ ${perPax} por persona`
-              : `R$ 430 por persona (sin GoPro)`;
-          }
-          return gopro
-            ? `Promoción grupo 5+ pax + R$ 100 GoPro por persona`
-            : `Promoción grupo 5+ pax (a consultar)`;
-        }
-      },
-      {
-        id: `sandboard`,
-        category: `aventura`,
-        kicker: `Aventura · Dunas da Lagoa`,
-        title: `Lagoa Sandboard`,
-        badge: `R$ 40 / tabla · 1 hora`,
-        image: ``,
-        icon: `mountain`,
-        description: `Sandboard (de pie) y Skibunda (sentado) para adultos y niños en las Dunas da Lagoa da Conceição (Av. das Rendeiras, al lado del nº 732).`,
-        highlights: [
-          `Cada tabla (R$ 40 / 1 hora) puede compartirse entre más de una persona`,
-          `Reserva anticipada con listado de participantes`
-        ],
-        controls: [
-          { key: `fecha`, label: `Fecha`, type: `date` },
-          { key: `tablas`, label: `Tablas / horas`, type: `number`, min: 1, max: 20 },
-          { key: `pax`, label: `Cantidad de personas`, type: `number`, min: 1, max: 30 },
-          {
-            key: `nombres`,
-            label: `Nombres de participantes (opcional)`,
-            type: `text`,
-            placeholder: `Ej: Lucía, Tomás`,
-            spanFull: true
-          }
-        ],
-        defaults: {
-          fecha: ``,
-          tablas: `2`,
-          pax: `2`,
-          nombres: ``
-        },
-        computeSummary: function (state) {
-          const n = Math.max(1, parseInt(state.tablas, 10) || 1);
-          return `${n} tabla(s)/hora × R$ 40 = R$ ${n * 40}`;
-        }
-      },
-      {
-        id: `vr-arena`,
-        category: `aventura`,
-        kicker: `Entretenimiento · Realidad Virtual`,
-        title: `VR Arena Floripa`,
-        badge: `Seg–Qui / Sex–Dom`,
-        image: `vr.jpg`,
-        icon: `gamepad-2`,
-        description: `Experiencia inmersiva de realidad virtual multijugador en Florianópolis, ideal para grupos de amigos o familias en cualquier clima.`,
-        highlights: [
-          `Turnos diferenciados de lunes a jueves o viernes a domingo`,
-          `Confirmación de disponibilidad horaria por WhatsApp`
-        ],
-        controls: [
-          {
-            key: `variante`,
-            label: `Variante de día`,
-            type: `select`,
-            spanFull: true,
-            options: [`Seg a Qui (Lunes a Jueves)`, `Sex a Dom (Viernes a Domingo)`]
-          },
-          { key: `fecha`, label: `Fecha`, type: `date` },
-          {
-            key: `pax`,
-            label: `Personas`,
-            type: `select`,
-            options: [`1 persona`, `2 personas`, `3 personas`, `4 personas`, `5–8 personas`]
-          }
-        ],
-        defaults: {
-          variante: `Seg a Qui (Lunes a Jueves)`,
-          fecha: ``,
-          pax: `2 personas`
-        }
-      },
-      {
-        id: `beto-carrero`,
-        category: `parques`,
-        kicker: `Parques · Penha / SC`,
-        title: `Beto Carrero World`,
-        badge: `1 o 2 Días`,
-        image: ``,
-        icon: `ticket`,
-        description: `El mayor parque temático de América Latina, ubicado en Penha. Consultá por pasaportes de 1 o 2 días y traslado ida y vuelta con espera.`,
-        highlights: [
-          `Pasaportes oficiales para 1 o 2 días`,
-          `Opción de traslado desde Florianópolis`
-        ],
-        controls: [
-          {
-            key: `modalidad`,
-            label: `Modalidad`,
-            type: `select`,
-            spanFull: true,
-            options: [`Pasaporte 1 día`, `Pasaporte 2 días`, `Pasaporte + Traslado ida y vuelta`]
-          },
-          { key: `fecha`, label: `Fecha`, type: `date` },
-          {
-            key: `pax`,
-            label: `Personas`,
-            type: `select`,
-            options: [`1 persona`, `2 personas`, `3 personas`, `4 personas`, `5+ personas`]
-          }
-        ],
-        defaults: {
-          modalidad: `Pasaporte 1 día`,
-          fecha: ``,
-          pax: `2 personas`
-        }
-      },
-      {
-        id: `barco-pirata`,
-        category: `parques`,
-        kicker: `Paseo Náutico · Bahía Norte`,
-        title: `Barco Pirata (Ilha de Anhatomirim)`,
-        badge: `Canasvieiras / Centro`,
-        image: ``,
-        icon: `anchor`,
-        description: `Clásica navegación temática hacia la Ilha de Anhatomirim con animación a bordo, vistas panorámicas y visita a la fortaleza histórica.`,
-        highlights: [
-          `Embarques desde Canasvieiras o Centro`,
-          `Ideal para todas las edades`
-        ],
-        controls: [
-          {
-            key: `embarque`,
-            label: `Punto de embarque`,
-            type: `select`,
-            spanFull: true,
-            options: [`Salida desde Canasvieiras`, `Salida desde Centro`]
-          },
-          { key: `fecha`, label: `Fecha`, type: `date` },
-          {
-            key: `pax`,
-            label: `Personas`,
-            type: `select`,
-            options: [`1 persona`, `2 personas`, `3 personas`, `4 personas`, `5+ personas`]
-          }
-        ],
-        defaults: {
-          embarque: `Salida desde Canasvieiras`,
-          fecha: ``,
-          pax: `2 personas`
-        }
-      },
-      {
-        id: `ilha-campeche`,
-        category: `parques`,
-        kicker: `Paseo Náutico · Sur / Este`,
-        title: `Ilha do Campeche`,
-        badge: `Aguas Turquesas`,
-        image: ``,
-        icon: `waves`,
-        description: `Excursión a la reserva natural de Ilha do Campeche, reconocida por sus aguas cristalinas y senderos protegidos.`,
-        highlights: [
-          `Cupos diarios limitados por preservación ambiental`,
-          `Opción solo travesía o paquete con traslado`
-        ],
-        controls: [
-          {
-            key: `modalidad`,
-            label: `Modalidad`,
-            type: `select`,
-            spanFull: true,
-            options: [`Solo travesía en barco / lancha`, `Travesía + traslado desde hospedaje`]
-          },
-          { key: `fecha`, label: `Fecha`, type: `date` },
-          {
-            key: `pax`,
-            label: `Personas`,
-            type: `select`,
-            options: [`1 persona`, `2 personas`, `3 personas`, `4 personas`, `5+ personas`]
-          }
-        ],
-        defaults: {
-          modalidad: `Solo travesía en barco / lancha`,
-          fecha: ``,
-          pax: `2 personas`
-        }
-      },
-      {
-        id: `corujao`,
-        category: `alojamiento`,
-        kicker: `Alojamiento · Norte de la Isla`,
-        title: `Residencial Corujão`,
-        badge: `Reserva Directa`,
-        image: ``,
-        icon: `home`,
-        description: `Alojamiento en la zona de Lagoinha / Ponta das Canas, base operativa de Floripa Point en el Norte de la Isla. Ideal parejas, familias y grupos.`,
-        highlights: [
-          `Atención directa y asesoramiento local de Teté y Martín`,
-          `Ubicación estratégica cerca de playas tranquilas`
-        ],
-        controls: [
-          { key: `fecha`, label: `Check-in estimado`, type: `date` },
-          {
-            key: `pax`,
-            label: `Huéspedes`,
-            type: `select`,
-            options: [`2 personas`, `3 personas`, `4 personas`, `5 personas`, `6+ personas`]
-          },
-          {
-            key: `noches`,
-            label: `Estadía`,
-            type: `select`,
-            spanFull: true,
-            options: [`3 noches`, `5 noches`, `7 noches`, `10+ noches`, `A confirmar`]
-          }
-        ],
-        defaults: {
-          fecha: ``,
-          pax: `2 personas`,
-          noches: `7 noches`
-        }
-      },
-      {
-        id: `rancho-pescador`,
-        category: `alojamiento`,
-        kicker: `Gastronomía · Circuito Lagoinha`,
-        title: `Rancho do Pescador`,
-        badge: `10% OFF o Caipirinha`,
-        image: ``,
-        icon: `cup-soda`,
-        description: `Restaurante de playa especializado en frutos del mar en Lagoinha. Beneficio exclusivo presentando este cupón de Floripa Point.`,
-        highlights: [
-          `Elegí 10% de descuento o caipirinha de cortesía`,
-          `Sin reserva previa obligatoria (sujeto a disponibilidad de salón)`
-        ],
-        controls: [
-          {
-            key: `beneficio`,
-            label: `Beneficio del cupón`,
-            type: `select`,
-            spanFull: true,
-            options: [`10% de descuento`, `Caipirinha de cortesía`]
-          },
-          { key: `fecha`, label: `Fecha estimada`, type: `date` },
-          {
-            key: `pax`,
-            label: `Comensales`,
-            type: `select`,
-            options: [`2 personas`, `3 personas`, `4 personas`, `5+ personas`]
-          }
-        ],
-        defaults: {
-          beneficio: `10% de descuento`,
-          fecha: ``,
-          pax: `2 personas`
-        }
-      },
-      {
-        id: `eventos-bc`,
-        category: `traslados`,
-        kicker: `Traslados Especiales · 048 Turismo`,
-        title: `Eventos y Balneário Camboriú (Ida/Vuelta + Espera)`,
-        badge: `R$ 400 / lugar (Réveillon)`,
-        image: ``,
-        icon: `sparkles`,
-        description: `Traslado grupal con espera en destino para shows y Réveillon en Balneário Camboriú (31/12). Flota habilitada SIE/SC con salida desde el Norte de la Isla.`,
-        highlights: [
-          `Van ejecutiva 15 pax / micro / bus con motoristas habilitados`,
-          `Reserva con seña del 50% y lista de pasajeros con DNI`
-        ],
-        controls: [
-          {
-            key: `embarque`,
-            label: `Punto de embarque Norte`,
-            type: `select`,
-            spanFull: true,
-            options: [`Lagoinha / Ponta das Canas`, `Canasvieiras`, `Cachoeira do Bom Jesus`]
-          },
-          { key: `fecha`, label: `Fecha del evento`, type: `date` },
-          {
-            key: `lugares`,
-            label: `Lugares`,
-            type: `select`,
-            options: [`1 lugar`, `2 lugares`, `3 lugares`, `4 lugares`, `5+ lugares`]
-          }
-        ],
-        defaults: {
-          embarque: `Lagoinha / Ponta das Canas`,
-          fecha: `2026-12-31`,
-          lugares: `2 lugares`
-        },
-        computeSummary: function (state) {
-          const n = parseInt(state.lugares, 10) || 1;
-          if (state.lugares && state.lugares.indexOf(`+`) !== -1) {
-            return `Desde 5 lugares × R$ 400 = R$ 2.000+ (seña 50%)`;
-          }
-          return `${n} lugar(es) × R$ 400 = R$ ${n * 400} (seña 50%: R$ ${n * 200})`;
-        }
-      }
-    ];
+  <main class="coupons-feed" id="coupons-feed"></main>
 
-    const appState = {
-      activeCategory: `all`,
-      openIds: { aeropuerto: true },
-      assignedWa: WA_NUMBERS[Math.random() < 0.5 ? 0 : 1],
-      forms: {},
-      messages: {},
-      manualEdited: {}
+  <footer class="site-footer">
+    <p class="footer-brand">Floripa Point — Teté y Martín</p>
+    <p class="footer-note">
+      Florianópolis, Santa Catarina, Brasil · Instagram @floripa_point<br>
+      Atención directa por WhatsApp (asignación aleatoria 50/50 entre +54 9 223 567 8263 y +54 9 342 615 7734).<br>
+      Tarifas de referencia sujetas a confirmación de disponibilidad, horario y condiciones climáticas.
+    </p>
+  </footer>
+</div>
+
+<api-shim></api-shim>
+<script>
+const WHATSAPP_NUMBERS = [
+  { raw: `5492235678263`, formatted: `+54 9 223 567 8263` },
+  { raw: `5493426157734`, formatted: `+54 9 342 615 7734` }
+];
+
+const SERVICES = [
+  {
+    id: `traslado-aeropuerto`,
+    category: `traslados`,
+    categoryLabel: `Traslados`,
+    accent: `cyan`,
+    img: `Traslados.jpg`,
+    title: `Traslado Aeropuerto Floripa (FLN)`,
+    priceTag: `Desde R$ 150 (Canasvieiras)`,
+    desc: `Traslado privado puerta a puerta entre el Aeropuerto Internacional Hercílio Luz (FLN) y el Norte de la Isla. Vehículos confort hasta 4 pasajeros, con servicio disponible también de madrugada.`,
+    type: `transfer-route`,
+    routes: [
+      `Aeropuerto Floripa (FLN) -> Canasvieiras`,
+      `Canasvieiras -> Aeropuerto Floripa (FLN)`,
+      `Ida y Vuelta: Aeropuerto Floripa <-> Canasvieiras`,
+      `Aeropuerto Floripa (FLN) -> Ingleses`,
+      `Ingleses -> Aeropuerto Floripa (FLN)`,
+      `Ida y Vuelta: Aeropuerto Floripa <-> Ingleses`
+    ]
+  },
+  {
+    id: `traslado-rodoviaria`,
+    category: `traslados`,
+    categoryLabel: `Traslados`,
+    accent: `green`,
+    img: `Traslados.jpg`,
+    title: `Traslado Terminal Rodoviária (Rita Maria)`,
+    priceTag: `Servicio Privado`,
+    desc: `Recepción en la Terminal de Ómnibus Rita Maria (arribos de buses internacionales y regionales) hacia Canasvieiras o Ingleses, o regreso puntual a tu salida.`,
+    type: `transfer-route`,
+    routes: [
+      `Terminal Rodoviária -> Canasvieiras`,
+      `Canasvieiras -> Terminal Rodoviária`,
+      `Ida y Vuelta: Terminal Rodoviária <-> Canasvieiras`,
+      `Terminal Rodoviária -> Ingleses`,
+      `Ingleses -> Terminal Rodoviária`,
+      `Ida y Vuelta: Terminal Rodoviária <-> Ingleses`
+    ]
+  },
+  {
+    id: `playas-tour`,
+    category: `tours`,
+    categoryLabel: `Tours & Ciudad`,
+    accent: `cyan`,
+    img: `playastour.jpg`,
+    title: `Playas Tour 8 hs`,
+    priceTag: `R$ 550 / vehículo (hasta 4 pax)`,
+    desc: `Tour privado de 8 horas por playas del Norte de la Isla (Lagoinha, Ponta das Canas, Canasvieiras y Jurerê), combinado según el tránsito del día. Incluye sillas de playa y conservadora. Tarifa base de referencia hasta 15/12; consultar temporada alta.`,
+    type: `simple`,
+    maxPax: 4
+  },
+  {
+    id: `shopping-floripa`,
+    category: `tours`,
+    categoryLabel: `Tours & Ciudad`,
+    accent: `green`,
+    img: `shopping.jpg`,
+    title: `Día de Shopping en Floripa`,
+    priceTag: `Tour 3 Shoppings`,
+    desc: `Jornada dedicada de compras recorriendo los principales centros comerciales: Floripa Shopping, Villa Romana Shopping y Continente Shopping, con coordinación de traslado desde tu hospedaje.`,
+    type: `simple`,
+    maxPax: 8
+  },
+  {
+    id: `city-tour`,
+    category: `tours`,
+    categoryLabel: `Tours & Ciudad`,
+    accent: `cyan`,
+    img: `citytour.jpg`,
+    title: `City Tour Centro Histórico y Mercado Público`,
+    priceTag: `City Tour Guiado`,
+    desc: `Recorrido cultural por el corazón de Florianópolis: arquitectura histórica, puntos panorámicos del centro y parada en el tradicional Mercado Público.`,
+    type: `simple`,
+    maxPax: 8
+  },
+  {
+    id: `santo-antonio`,
+    category: `tours`,
+    categoryLabel: `Tours & Ciudad`,
+    accent: `green`,
+    img: `santoantonio.jpg`,
+    title: `Circuito Gastronómico y Atardecer en Santo Antônio de Lisboa`,
+    priceTag: `Ruta Oeste · Ostras & Mar`,
+    desc: `Paseo por la ruta oeste de la isla para vivir el atardecer frente a la bahía y disfrutar del circuito gastronómico de frutos del mar y ostras frescas.`,
+    type: `simple`,
+    maxPax: 8
+  },
+  {
+    id: `parapente`,
+    category: `aventura`,
+    categoryLabel: `Aventura`,
+    accent: `cyan`,
+    img: `parapente.jpg`,
+    title: `Vuelos en Parapente (OVNI Parapente)`,
+    priceTag: `R$ 430 a R$ 450 / pax`,
+    desc: `Vuelo doble con equipamiento completo, instructor habilitado y Seguro Aventura. 1–2 personas: R$ 450 c/u · 3–4 personas: R$ 430 c/u · 5+ personas: a consultar. Adicional opcional de filmación GoPro: + R$ 100 por persona.`,
+    type: `parapente`
+  },
+  {
+    id: `lagoa-sandboard`,
+    category: `aventura`,
+    categoryLabel: `Aventura`,
+    accent: `green`,
+    img: `sandboard.jpg`,
+    title: `Lagoa Sandboard`,
+    priceTag: `R$ 40 / tabla / 1 hora`,
+    desc: `Experiencia para adultos y niños en las Dunas da Lagoa da Conceição (Av. das Rendeiras, al lado del nº 732): Sandboard (de pie) y Skibunda (sentado). La tabla puede compartirse entre más de una persona.`,
+    type: `sandboard`
+  },
+  {
+    id: `ilha-campeche`,
+    category: `nautica`,
+    categoryLabel: `Náutica & Parques`,
+    accent: `cyan`,
+    img: `campeche.jpg`,
+    title: `Ilha do Campeche`,
+    priceTag: `Paseo Náutico`,
+    desc: `Excursión en embarcación hacia Ilha do Campeche, famosa por sus aguas cristalinas y senderos preservados.`,
+    type: `simple`,
+    maxPax: 12
+  },
+  {
+    id: `barco-pirata`,
+    category: `nautica`,
+    categoryLabel: `Náutica & Parques`,
+    accent: `green`,
+    img: `barcopirata.jpg`,
+    title: `Barco Pirata — Ilha de Anhatomirim`,
+    priceTag: `Canasvieiras / Centro`,
+    desc: `Clásico paseo temático en Barco Pirata saliendo desde Canasvieiras o Centro rumbo a la histórica Ilha de Anhatomirim.`,
+    type: `simple`,
+    maxPax: 12
+  },
+  {
+    id: `ilha-frances`,
+    category: `nautica`,
+    categoryLabel: `Náutica & Parques`,
+    accent: `cyan`,
+    img: `ilhadofrances.jpg`,
+    title: `Ilha do Francês en Lancha Rápida`,
+    priceTag: `Con Snorkel y Kayak`,
+    desc: `Navegación en lancha rápida hasta Ilha do Francês en el Norte de la Isla, con equipo de snorkel y kayak incluidos.`,
+    type: `simple`,
+    maxPax: 12
+  },
+  {
+    id: `beto-carrero`,
+    category: `nautica`,
+    categoryLabel: `Náutica & Parques`,
+    accent: `green`,
+    img: `betocarrero.jpg`,
+    title: `Beto Carrero World (Penha)`,
+    priceTag: `Entradas 1 o 2 días + Traslado`,
+    desc: `Pasaportes de 1 o 2 días para Beto Carrero World y opción de traslado ida y vuelta con espera desde Florianópolis.`,
+    type: `simple`,
+    maxPax: 15
+  },
+  {
+    id: `oceanic-aquarium`,
+    category: `nautica`,
+    categoryLabel: `Náutica & Parques`,
+    accent: `cyan`,
+    img: `oceanic.jpg`,
+    title: `Oceanic Aquarium (Balneário Camboriú)`,
+    priceTag: `Parque & Acuario`,
+    desc: `Visita al Oceanic Aquarium en Balneário Camboriú, con opciones de combinación con traslado desde Floripa.`,
+    type: `simple`,
+    maxPax: 12
+  },
+  {
+    id: `buceo`,
+    category: `nautica`,
+    categoryLabel: `Náutica & Parques`,
+    accent: `green`,
+    img: `buceo.jpg`,
+    title: `Buceo y Bautismo Submarino`,
+    priceTag: `Operadores Habilitados`,
+    desc: `Experiencias acuáticas y bautismos submarinos guiados con operadores habilitados e instructores certificados.`,
+    type: `simple`,
+    maxPax: 10
+  },
+  {
+    id: `lanchas-motos`,
+    category: `nautica`,
+    categoryLabel: `Náutica & Parques`,
+    accent: `cyan`,
+    img: `lanchas.jpg`,
+    title: `Alquiler de Lanchas Privadas y Motos de Agua`,
+    priceTag: `4 u 8 hs · Norte / Barra`,
+    desc: `Lanchas privadas de 4 u 8 horas con salida desde Jurerê, Canasvieiras o Barra da Lagoa, o alquiler de motos de agua.`,
+    type: `simple`,
+    maxPax: 12
+  },
+  {
+    id: `traslado-bombinhas`,
+    category: `traslados`,
+    categoryLabel: `Traslados`,
+    accent: `green`,
+    img: `bombinhas.jpg`,
+    title: `Traslado Intermunicipal a Bombas / Bombinhas`,
+    priceTag: `Ref. R$ 380 desde FLN`,
+    desc: `Traslado privado intermunicipal desde el Aeropuerto FLN o Florianópolis hacia Bombas y Bombinhas con choferes habilitados.`,
+    type: `simple`,
+    maxPax: 4
+  },
+  {
+    id: `traslado-eventos`,
+    category: `traslados`,
+    categoryLabel: `Traslados`,
+    accent: `cyan`,
+    img: `eventos.jpg`,
+    title: `Traslados para Eventos y Grupos (048 Turismo)`,
+    priceTag: `Van R$ 3.500 · Micro R$ 5.000 · Bus R$ 7.000`,
+    desc: `Fletamento ejecutivo ida y vuelta con espera en destino (ej. shows y Réveillon en Balneário Camboriú). Flota de 15 a 64 pasajeros; seña 50% y lista con DNI/Pasaporte.`,
+    type: `simple`,
+    maxPax: 64
+  }
+];
+
+let appState = {
+  filter: `all`,
+  sentCount: 0,
+  cards: {}
+};
+
+function getDefaultDateString() {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, `0`);
+  const day = String(d.getDate()).padStart(2, `0`);
+  return `${year}-${month}-${day}`;
+}
+
+function buildFallbackSvgUri(title, subtitle, accentColor) {
+  const safeTitle = String(title).replace(/&/g, `&amp;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`);
+  const safeSub = String(subtitle).replace(/&/g, `&amp;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`);
+  const stroke = accentColor === `green` ? `#22d37a` : `#26c6e8`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">`
+    + `<rect width="640" height="360" fill="#070b0d"/>`
+    + `<rect x="16" y="16" width="608" height="328" rx="12" fill="#0c1215" stroke="${stroke}" stroke-width="2"/>`
+    + `<line x1="36" y1="265" x2="604" y2="265" stroke="#22d37a" stroke-width="2"/>`
+    + `<text x="36" y="72" fill="#26c6e8" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="2">FLORIPA POINT</text>`
+    + `<text x="36" y="175" fill="#f1f6f8" font-family="sans-serif" font-size="26" font-weight="700">${safeTitle.slice(0, 34)}</text>`
+    + `<text x="36" y="218" fill="#9ab0b9" font-family="sans-serif" font-size="18">${safeSub.slice(0, 44)}</text>`
+    + `</svg>`;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+function handleLogoError(imgEl) {
+  if (!imgEl || imgEl.dataset.fallbackApplied === `true`) return;
+  imgEl.dataset.fallbackApplied = `true`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180">`
+    + `<rect width="640" height="180" rx="14" fill="#000000" stroke="#26c6e8" stroke-width="2"/>`
+    + `<circle cx="90" cy="90" r="42" fill="#0a2f38" stroke="#22d37a" stroke-width="3"/>`
+    + `<path d="M90 60 L108 98 L90 120 L72 98 Z" fill="#26c6e8"/>`
+    + `<text x="156" y="88" fill="#f1f6f8" font-family="sans-serif" font-size="44" font-weight="700">FLORIPA POINT</text>`
+    + `<text x="156" y="124" fill="#22d37a" font-family="monospace" font-size="18" letter-spacing="3">EXPERIENCIAS &amp; TRASLADOS</text>`
+    + `</svg>`;
+  imgEl.src = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+function handleCardImgError(imgEl, title, categoryLabel, accent) {
+  if (!imgEl || imgEl.dataset.fallbackApplied === `true`) return;
+  imgEl.dataset.fallbackApplied = `true`;
+  imgEl.src = buildFallbackSvgUri(title, categoryLabel, accent);
+}
+
+function getDefaultCardData(service) {
+  const defaultDate = getDefaultDateString();
+  if (service.type === `transfer-route`) {
+    return {
+      route: service.routes[0],
+      date: defaultDate,
+      pax: `2`,
+      manualMessage: null
     };
+  }
+  if (service.type === `parapente`) {
+    return {
+      date: defaultDate,
+      tier: `2`,
+      gopro: false,
+      manualMessage: null
+    };
+  }
+  if (service.type === `sandboard`) {
+    return {
+      date: defaultDate,
+      boards: `1`,
+      hours: `1`,
+      pax: `2`,
+      names: ``,
+      manualMessage: null
+    };
+  }
+  return {
+    date: defaultDate,
+    pax: `2`,
+    manualMessage: null
+  };
+}
 
-    function getDefaultForm(svc) {
-      const copy = {};
-      const keys = Object.keys(svc.defaults);
-      for (let i = 0; i < keys.length; i += 1) {
-        copy[keys[i]] = svc.defaults[keys[i]];
-      }
-      return copy;
+function getCardState(service) {
+  if (!appState.cards[service.id]) {
+    appState.cards[service.id] = getDefaultCardData(service);
+  }
+  return appState.cards[service.id];
+}
+
+function formatDateReadable(isoDate) {
+  if (!isoDate) return `A confirmar`;
+  const parts = isoDate.split(`-`);
+  if (parts.length !== 3) return isoDate;
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+function computeParapenteEstimate(cardData) {
+  const tier = cardData.tier;
+  const gopro = Boolean(cardData.gopro);
+  if (tier === `5+`) {
+    return {
+      label: gopro
+        ? `A consultar (promo 5+ pax + GoPro R$ 100 c/u)`
+        : `A consultar (tarifa promocional 5+ pax)`,
+      totalText: `A consultar (promo grupos 5+)`
+    };
+  }
+  const paxNum = parseInt(tier, 10) || 1;
+  const unitBase = paxNum <= 2 ? 450 : 430;
+  const unitGopro = gopro ? 100 : 0;
+  const total = paxNum * (unitBase + unitGopro);
+  const goproPart = gopro ? ` + GoPro R$ ${100 * paxNum}` : ``;
+  return {
+    label: `R$ ${total.toLocaleString(`es-AR`)}`,
+    totalText: `R$ ${total.toLocaleString(`es-AR`)} (${paxNum} pax x R$ ${unitBase}${goproPart})`
+  };
+}
+
+function computeSandboardEstimate(cardData) {
+  const boards = Math.max(1, parseInt(cardData.boards, 10) || 1);
+  const hours = Math.max(1, parseInt(cardData.hours, 10) || 1);
+  const total = boards * hours * 40;
+  return {
+    label: `R$ ${total.toLocaleString(`es-AR`)}`,
+    totalText: `R$ ${total.toLocaleString(`es-AR`)} (${boards} tabla/s x ${hours} h x R$ 40)`
+  };
+}
+
+function generateAutoMessage(service, cardData) {
+  const dateFmt = formatDateReadable(cardData.date);
+
+  if (service.type === `transfer-route`) {
+    return `Hola Floripa Point! Quiero consultar disponibilidad para ${service.title}.\n`
+      + `• Ruta: ${cardData.route}\n`
+      + `• Fecha: ${dateFmt}\n`
+      + `• Pasajeros: ${cardData.pax}\n`
+      + `¿Me confirman tarifa y horarios disponibles?`;
+  }
+
+  if (service.type === `parapente`) {
+    const est = computeParapenteEstimate(cardData);
+    const paxLabel = cardData.tier === `5+` ? `5 o más personas` : `${cardData.tier} persona(s)`;
+    const goproLabel = cardData.gopro ? `Sí (+ R$ 100 por persona)` : `No`;
+    return `Hola Floripa Point! Quiero consultar por Vuelos en Parapente (OVNI Parapente).\n`
+      + `• Fecha deseada: ${dateFmt}\n`
+      + `• Cantidad de personas: ${paxLabel}\n`
+      + `• Filmación GoPro: ${goproLabel}\n`
+      + `• Estimado de referencia: ${est.totalText}\n`
+      + `¿Tienen horarios disponibles para esa fecha?`;
+  }
+
+  if (service.type === `sandboard`) {
+    const est = computeSandboardEstimate(cardData);
+    const namesLine = cardData.names && cardData.names.trim()
+      ? `• Nombres: ${cardData.names.trim()}\n`
+      : ``;
+    return `Hola Floripa Point! Quiero reservar Lagoa Sandboard (Dunas da Lagoa da Conceição).\n`
+      + `• Fecha: ${dateFmt}\n`
+      + `• Tablas: ${cardData.boards} | Horas: ${cardData.hours}\n`
+      + `• Personas: ${cardData.pax}\n`
+      + namesLine
+      + `• Total estimado: ${est.totalText}\n`
+      + `¿Me confirman disponibilidad?`;
+  }
+
+  return `Hola Floripa Point! Quiero consultar por ${service.title}.\n`
+    + `• Fecha: ${dateFmt}\n`
+    + `• Cantidad de personas: ${cardData.pax}\n`
+    + `¿Me pasan disponibilidad y condiciones de reserva?`;
+}
+
+async function saveState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (err) {
+      // Ignore persistence errors outside sandbox
     }
+  }
+}
 
-    function ensureServiceState(svc) {
-      if (!appState.forms[svc.id]) {
-        appState.forms[svc.id] = getDefaultForm(svc);
-      }
-      if (!appState.messages[svc.id]) {
-        appState.messages[svc.id] = buildServiceMessage(svc, appState.forms[svc.id]);
-      }
+function updateCounterDisplay() {
+  const counterEl = document.getElementById(`sent-counter`);
+  if (counterEl) {
+    counterEl.textContent = `Consultas listas: ${appState.sentCount}`;
+  }
+}
+
+function updateFilterButtons() {
+  const bar = document.getElementById(`filter-bar`);
+  if (!bar) return;
+  const btns = bar.querySelectorAll(`.filter-btn`);
+  btns.forEach(function(btn) {
+    const isMatch = btn.getAttribute(`data-cat`) === appState.filter;
+    if (isMatch) {
+      btn.classList.add(`is-active`);
+    } else {
+      btn.classList.remove(`is-active`);
     }
+  });
+}
 
-    function formatDateEs(isoDate) {
-      if (!isoDate) return `A confirmar`;
-      const parts = String(isoDate).split(`-`);
-      if (parts.length !== 3) return isoDate;
-      return `${parts[2]}/${parts[1]}/${parts[0]}`;
-    }
+function setCategoryFilter(cat) {
+  appState.filter = cat;
+  updateFilterButtons();
+  renderCards();
+  saveState();
+}
 
-    function buildServiceMessage(svc, form) {
-      const f = form || getDefaultForm(svc);
-      const fecha = formatDateEs(f.fecha);
+function buildControlsHtml(service, cardData) {
+  if (service.type === `transfer-route`) {
+    const optionsHtml = service.routes.map(function(routeName) {
+      const selected = routeName === cardData.route ? `selected` : ``;
+      return `<option value="${routeName}" ${selected}>${routeName}</option>`;
+    }).join(``);
 
-      if (svc.id === `aeropuerto`) {
-        return `¡Hola Floripa Point! Quiero consultar disponibilidad y tarifa para Traslado Aeropuerto Floripa:\n• Ruta: ${f.ruta}\n• Fecha: ${fecha}\n• Pasajeros: ${f.pax}\n¡Muchas gracias!`;
-      }
-      if (svc.id === `rodoviaria`) {
-        return `¡Hola Floripa Point! Quiero consultar por Traslado Terminal Rodoviária:\n• Ruta: ${f.ruta}\n• Fecha: ${fecha}\n• Pasajeros: ${f.pax}\n¡Muchas gracias!`;
-      }
-      if (svc.id === `playas-tour`) {
-        return `¡Hola Floripa Point! Quiero consultar disponibilidad para Playas Tour Privado 8 hs (hasta 4 pax, R$ 550):\n• Fecha: ${fecha}\n• Cantidad de personas: ${f.pax}\n¡Muchas gracias!`;
-      }
-      if (svc.id === `shopping`) {
-        return `¡Hola Floripa Point! Quiero consultar por Día de Shopping en Floripa:\n• Fecha: ${fecha}\n• Cantidad de personas: ${f.pax}\n¡Muchas gracias!`;
-      }
-      if (svc.id === `city-tour`) {
-        return `¡Hola Floripa Point! Quiero consultar por City Tour Centro Histórico y Mercado Público:\n• Fecha: ${fecha}\n• Cantidad de personas: ${f.pax}\n¡Muchas gracias!`;
-      }
-      if (svc.id === `santo-antonio`) {
-        return `¡Hola Floripa Point! Quiero consultar por Circuito Gastronómico y Atardecer en Santo Antônio de Lisboa:\n• Fecha: ${fecha}\n• Cantidad de personas: ${f.pax}\n¡Muchas gracias!`;
-      }
-      if (svc.id === `parapente`) {
-        const goproTxt = f.gopro ? `Sí, incluir filmación GoPro (+ R$ 100 por persona)` : `No por el momento`;
-        const summary = svc.computeSummary(f);
-        return `¡Hola Floripa Point! Quiero consultar disponibilidad para Vuelos en Parapente (Praia Brava / Santinho):\n• Tarifa seleccionada: ${f.tarifa}\n• Filmación GoPro: ${goproTxt}\n• Detalle estimado: ${summary}\n• Fecha deseada: ${fecha}\n¡Muchas gracias!`;
-      }
-      if (svc.id === `sandboard`) {
-        const tablas = Math.max(1, parseInt(f.tablas, 10) || 1);
-        const total = tablas * 40;
-        const nombresTxt = (f.nombres || ``).trim() ? `\n• Participantes: ${f.nombres.trim()}` : ``;
-        return `¡Hola Floripa Point! Quiero consultar/reservar Lagoa Sandboard (Dunas da Lagoa da Conceição - R$ 40 por tabla / 1 hora):\n• Fecha: ${fecha}\n• Tablas/horas: ${tablas} (estimado R$ ${total})\n• Cantidad de personas: ${f.pax || 1}${nombresTxt}\n¡Muchas gracias!`;
-      }
-      if (svc.id === `vr-arena`) {
-        return `¡Hola Floripa Point! Quiero consultar disponibilidad para VR Arena Floripa:\n• Variante: ${f.variante}\n• Fecha: ${fecha}\n• Cantidad de personas: ${f.pax}\n¡Muchas gracias!`;
-      }
-      if (svc.id === `beto-carrero`) {
-        return `¡Hola Floripa Point! Quiero consultar por Beto Carrero World:\n• Modalidad: ${f.modalidad}\n• Fecha: ${fecha}\n• Cantidad de personas: ${f.pax}\n¡Muchas gracias!`;
-      }
-      if (svc.id === `barco-pirata`) {
-        return `¡Hola Floripa Point! Quiero consultar por Paseo en Barco Pirata (Ilha de Anhatomirim):\n• Embarque: ${f.embarque}\n• Fecha: ${fecha}\n• Cantidad de personas: ${f.pax}\n¡Muchas gracias!`;
-      }
-      if (svc.id === `ilha-campeche`) {
-        return `¡Hola Floripa Point! Quiero consultar por Excursión a Ilha do Campeche:\n• Modalidad: ${f.modalidad}\n• Fecha: ${fecha}\n• Cantidad de personas: ${f.pax}\n¡Muchas gracias!`;
-      }
-      if (svc.id === `corujao`) {
-        return `¡Hola Floripa Point! Quiero consultar disponibilidad en Residencial Corujão (Norte de la Isla):\n• Check-in estimado: ${fecha}\n• Estadía: ${f.noches}\n• Huéspedes: ${f.pax}\n¡Muchas gracias!`;
-      }
-      if (svc.id === `rancho-pescador`) {
-        return `¡Hola Floripa Point! Quiero activar mi cupón para Rancho do Pescador (Circuito Gastronómico Lagoinha):\n• Beneficio elegido: ${f.beneficio}\n• Fecha estimada: ${fecha}\n• Comensales: ${f.pax}\n¡Muchas gracias!`;
-      }
-      if (svc.id === `eventos-bc`) {
-        const summary = svc.computeSummary(f);
-        return `¡Hola Floripa Point! Quiero consultar por Traslado Eventos y Balneário Camboriú (ida/vuelta con espera):\n• Embarque: ${f.embarque}\n• Fecha: ${fecha}\n• Lugares: ${f.lugares}\n• Referencia: ${summary}\n¡Muchas gracias!`;
-      }
-      return `¡Hola Floripa Point! Quiero consultar por ${svc.title}.`;
-    }
+    const paxOptions = [`1`, `2`, `3`, `4`, `5+`].map(function(val) {
+      const label = val === `1` ? `1 pasajero` : (val === `5+` ? `5+ pasajeros (consultar)` : `${val} pasajeros`);
+      const selected = val === String(cardData.pax) ? `selected` : ``;
+      return `<option value="${val}" ${selected}>${label}</option>`;
+    }).join(``);
 
-    function buildWhatsAppHref(messageText) {
-      const phone = appState.assignedWa.raw;
-      const encoded = encodeURIComponent(messageText || ``);
-      return `whatsapp://send?phone=${phone}&text=${encoded}`;
-    }
-
-    function handleLogoError(imgEl) {
-      if (!imgEl) return;
-      imgEl.style.display = `none`;
-      const fb = document.getElementById(`logo-fallback`);
-      if (fb) fb.style.display = `inline-flex`;
-    }
-
-    function handleServiceImgError(imgEl, svcId) {
-      if (!imgEl) return;
-      imgEl.style.display = `none`;
-      const fb = document.getElementById(`img-fb-${svcId}`);
-      if (fb) fb.style.display = `flex`;
-    }
-
-    function findService(svcId) {
-      for (let i = 0; i < SERVICES.length; i += 1) {
-        if (SERVICES[i].id === svcId) return SERVICES[i];
-      }
-      return null;
-    }
-
-    function persistState() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-        window.notebookAppApi.setAppState({
-          activeCategory: appState.activeCategory,
-          openIds: appState.openIds,
-          assignedWa: appState.assignedWa,
-          forms: appState.forms,
-          messages: appState.messages,
-          manualEdited: appState.manualEdited
-        }).catch(function () {});
-      }
-    }
-
-    function setCategory(cat) {
-      appState.activeCategory = cat;
-      const buttons = document.querySelectorAll(`.filter-btn`);
-      for (let i = 0; i < buttons.length; i += 1) {
-        const btn = buttons[i];
-        const isMatch = btn.getAttribute(`data-cat`) === cat;
-        btn.setAttribute(`aria-pressed`, isMatch ? `true` : `false`);
-      }
-      renderCoupons();
-      persistState();
-    }
-
-    function toggleCard(svcId) {
-      appState.openIds[svcId] = !appState.openIds[svcId];
-      const card = document.getElementById(`card-${svcId}`);
-      const btn = document.getElementById(`toggle-${svcId}`);
-      if (card) {
-        if (appState.openIds[svcId]) {
-          card.classList.add(`is-open`);
-        } else {
-          card.classList.remove(`is-open`);
-        }
-      }
-      if (btn) {
-        btn.setAttribute(`aria-expanded`, appState.openIds[svcId] ? `true` : `false`);
-        btn.textContent = appState.openIds[svcId] ? `Ocultar consulta` : `Consultar / Reservar`;
-      }
-      persistState();
-    }
-
-    function updateControl(svcId, key, value, isCheckbox) {
-      const svc = findService(svcId);
-      if (!svc) return;
-      ensureServiceState(svc);
-      appState.forms[svcId][key] = isCheckbox ? Boolean(value) : value;
-      appState.manualEdited[svcId] = false;
-
-      const msg = buildServiceMessage(svc, appState.forms[svcId]);
-      appState.messages[svcId] = msg;
-
-      const textarea = document.getElementById(`msg-${svcId}`);
-      if (textarea) {
-        textarea.value = msg;
-      }
-
-      const estimateEl = document.getElementById(`est-${svcId}`);
-      if (estimateEl && typeof svc.computeSummary === `function`) {
-        estimateEl.textContent = svc.computeSummary(appState.forms[svcId]);
-      }
-
-      updateWaLink(svcId, msg);
-      persistState();
-    }
-
-    function onTextareaEdit(svcId, value) {
-      appState.manualEdited[svcId] = true;
-      appState.messages[svcId] = value;
-      updateWaLink(svcId, value);
-      persistState();
-    }
-
-    function resetServiceMessage(svcId) {
-      const svc = findService(svcId);
-      if (!svc) return;
-      ensureServiceState(svc);
-      appState.manualEdited[svcId] = false;
-      const msg = buildServiceMessage(svc, appState.forms[svcId]);
-      appState.messages[svcId] = msg;
-      const textarea = document.getElementById(`msg-${svcId}`);
-      if (textarea) textarea.value = msg;
-      updateWaLink(svcId, msg);
-      const fb = document.getElementById(`fb-${svcId}`);
-      if (fb) fb.textContent = `Mensaje restablecido según tus opciones.`;
-      persistState();
-    }
-
-    function updateWaLink(svcId, msg) {
-      const link = document.getElementById(`wa-link-${svcId}`);
-      if (link) {
-        link.setAttribute(`href`, buildWhatsAppHref(msg));
-      }
-    }
-
-    function copyServiceMessage(svcId) {
-      const textarea = document.getElementById(`msg-${svcId}`);
-      const fb = document.getElementById(`fb-${svcId}`);
-      if (!textarea) return;
-      const text = textarea.value || ``;
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
-        navigator.clipboard.writeText(text).then(function () {
-          if (fb) fb.textContent = `Texto copiado al portapapeles.`;
-        }).catch(function () {
-          if (fb) fb.textContent = `Seleccioná el texto del cuadro para copiarlo.`;
-        });
-      } else {
-        textarea.select();
-        if (fb) fb.textContent = `Texto seleccionado para copiar.`;
-      }
-    }
-
-    function escapeAttr(str) {
-      return String(str)
-        .replace(/&/g, `&amp;`)
-        .replace(/"/g, `&quot;`)
-        .replace(/</g, `&lt;`)
-        .replace(/>/g, `&gt;`);
-    }
-
-    function renderControlHtml(svc, ctrl, form) {
-      const inputId = `ctrl-${svc.id}-${ctrl.key}`;
-      const val = form[ctrl.key] !== undefined ? form[ctrl.key] : ``;
-      const spanClass = ctrl.spanFull ? ` span-full` : ``;
-
-      if (ctrl.type === `select`) {
-        let optsHtml = ``;
-        for (let i = 0; i < ctrl.options.length; i += 1) {
-          const opt = ctrl.options[i];
-          const sel = opt === val ? ` selected` : ``;
-          optsHtml += `<option value="${escapeAttr(opt)}"${sel}>${escapeAttr(opt)}</option>`;
-        }
-        return `
-          <div class="field-group${spanClass}">
-            <label class="field-label" for="${inputId}">${escapeAttr(ctrl.label)}</label>
-            <select id="${inputId}" class="field-control" onchange="updateControl('${svc.id}', '${ctrl.key}', this.value, false)">
-              ${optsHtml}
-            </select>
-          </div>
-        `;
-      }
-
-      if (ctrl.type === `checkbox`) {
-        const checked = val ? ` checked` : ``;
-        return `
-          <div class="field-group${spanClass}">
-            <label class="checkbox-row" for="${inputId}">
-              <input id="${inputId}" type="checkbox"${checked} onchange="updateControl('${svc.id}', '${ctrl.key}', this.checked, true)">
-              <span class="checkbox-text">${escapeAttr(ctrl.label)}</span>
-            </label>
-          </div>
-        `;
-      }
-
-      if (ctrl.type === `number`) {
-        return `
-          <div class="field-group${spanClass}">
-            <label class="field-label" for="${inputId}">${escapeAttr(ctrl.label)}</label>
-            <input id="${inputId}" type="number" class="field-control" min="${ctrl.min || 1}" max="${ctrl.max || 99}" value="${escapeAttr(val)}" oninput="updateControl('${svc.id}', '${ctrl.key}', this.value, false)">
-          </div>
-        `;
-      }
-
-      if (ctrl.type === `date`) {
-        return `
-          <div class="field-group${spanClass}">
-            <label class="field-label" for="${inputId}">${escapeAttr(ctrl.label)}</label>
-            <input id="${inputId}" type="date" class="field-control" value="${escapeAttr(val)}" onchange="updateControl('${svc.id}', '${ctrl.key}', this.value, false)">
-          </div>
-        `;
-      }
-
-      return `
-        <div class="field-group${spanClass}">
-          <label class="field-label" for="${inputId}">${escapeAttr(ctrl.label)}</label>
-          <input id="${inputId}" type="text" class="field-control" value="${escapeAttr(val)}" placeholder="${escapeAttr(ctrl.placeholder || ``)}" oninput="updateControl('${svc.id}', '${ctrl.key}', this.value, false)">
+    return `
+      <div class="controls-grid">
+        <div class="field-group is-full">
+          <label class="field-label" for="route-${service.id}">Ruta (Ida / Vuelta)</label>
+          <select class="field-control" id="route-${service.id}" data-field="route" onchange="handleFieldChange('${service.id}', 'route', this.value)">
+            ${optionsHtml}
+          </select>
         </div>
-      `;
-    }
+        <div class="field-group">
+          <label class="field-label" for="date-${service.id}">Fecha del traslado</label>
+          <input class="field-control" type="date" id="date-${service.id}" value="${cardData.date}" onchange="handleFieldChange('${service.id}', 'date', this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="pax-${service.id}">Pasajeros</label>
+          <select class="field-control" id="pax-${service.id}" onchange="handleFieldChange('${service.id}', 'pax', this.value)">
+            ${paxOptions}
+          </select>
+        </div>
+      </div>
+    `;
+  }
 
-    function renderCoupons() {
-      const container = document.getElementById(`coupon-list`);
-      const countEl = document.getElementById(`visible-count`);
-      if (!container) return;
+  if (service.type === `parapente`) {
+    const tierOptions = [
+      { value: `1`, label: `1 persona — R$ 450 c/u` },
+      { value: `2`, label: `2 personas — R$ 450 c/u` },
+      { value: `3`, label: `3 personas — R$ 430 c/u` },
+      { value: `4`, label: `4 personas — R$ 430 c/u` },
+      { value: `5+`, label: `5+ personas — A consultar` }
+    ].map(function(opt) {
+      const selected = opt.value === String(cardData.tier) ? `selected` : ``;
+      return `<option value="${opt.value}" ${selected}>${opt.label}</option>`;
+    }).join(``);
 
-      const filtered = [];
-      for (let i = 0; i < SERVICES.length; i += 1) {
-        if (appState.activeCategory === `all` || SERVICES[i].category === appState.activeCategory) {
-          filtered.push(SERVICES[i]);
-        }
-      }
+    const est = computeParapenteEstimate(cardData);
+    const checkedAttr = cardData.gopro ? `checked` : ``;
 
-      if (countEl) {
-        countEl.textContent = `Mostrando ${filtered.length} de ${SERVICES.length}`;
-      }
+    return `
+      <div class="controls-grid">
+        <div class="field-group">
+          <label class="field-label" for="date-${service.id}">Fecha deseada</label>
+          <input class="field-control" type="date" id="date-${service.id}" value="${cardData.date}" onchange="handleFieldChange('${service.id}', 'date', this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="tier-${service.id}">Tarifa por personas</label>
+          <select class="field-control" id="tier-${service.id}" onchange="handleFieldChange('${service.id}', 'tier', this.value)">
+            ${tierOptions}
+          </select>
+        </div>
+        <label class="checkbox-row" for="gopro-${service.id}">
+          <input type="checkbox" id="gopro-${service.id}" ${checkedAttr} onchange="handleFieldChange('${service.id}', 'gopro', this.checked)">
+          <span class="checkbox-text">Sumar filmación GoPro (+ R$ 100 por persona)</span>
+        </label>
+      </div>
+      <div class="estimate-box">
+        <span class="estimate-label">Estimado vuelo</span>
+        <span class="estimate-value" data-estimate="${service.id}">${est.label}</span>
+      </div>
+    `;
+  }
 
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <p class="service-desc">No hay experiencias en esta categoría en este momento.</p>
-            <button type="button" class="btn-subtle" onclick="setCategory('all')">Ver los 15 cupones</button>
+  if (service.type === `sandboard`) {
+    const est = computeSandboardEstimate(cardData);
+    const safeNames = String(cardData.names || ``).replace(/"/g, `&quot;`);
+    return `
+      <div class="controls-grid">
+        <div class="field-group">
+          <label class="field-label" for="date-${service.id}">Fecha</label>
+          <input class="field-control" type="date" id="date-${service.id}" value="${cardData.date}" onchange="handleFieldChange('${service.id}', 'date', this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="pax-${service.id}">Personas</label>
+          <input class="field-control" type="number" min="1" max="30" id="pax-${service.id}" value="${cardData.pax}" oninput="handleFieldChange('${service.id}', 'pax', this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="boards-${service.id}">Cantidad de tablas</label>
+          <input class="field-control" type="number" min="1" max="20" id="boards-${service.id}" value="${cardData.boards}" oninput="handleFieldChange('${service.id}', 'boards', this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="hours-${service.id}">Horas por tabla</label>
+          <input class="field-control" type="number" min="1" max="8" id="hours-${service.id}" value="${cardData.hours}" oninput="handleFieldChange('${service.id}', 'hours', this.value)">
+        </div>
+        <div class="field-group is-full">
+          <label class="field-label" for="names-${service.id}">Nombres (opcional)</label>
+          <input class="field-control" type="text" id="names-${service.id}" value="${safeNames}" placeholder="Ej. Sofía, Lucas" oninput="handleFieldChange('${service.id}', 'names', this.value)">
+        </div>
+      </div>
+      <div class="estimate-box">
+        <span class="estimate-label">Total alquiler (R$ 40 / h)</span>
+        <span class="estimate-value" data-estimate="${service.id}">${est.label}</span>
+      </div>
+    `;
+  }
+
+  const maxP = service.maxPax || 10;
+  return `
+    <div class="controls-grid">
+      <div class="field-group">
+        <label class="field-label" for="date-${service.id}">Fecha</label>
+        <input class="field-control" type="date" id="date-${service.id}" value="${cardData.date}" onchange="handleFieldChange('${service.id}', 'date', this.value)">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="pax-${service.id}">Personas</label>
+        <input class="field-control" type="number" min="1" max="${maxP}" id="pax-${service.id}" value="${cardData.pax}" oninput="handleFieldChange('${service.id}', 'pax', this.value)">
+      </div>
+    </div>
+  `;
+}
+
+function renderCards() {
+  const feed = document.getElementById(`coupons-feed`);
+  if (!feed) return;
+
+  const visibleServices = SERVICES.filter(function(svc) {
+    return appState.filter === `all` || svc.category === appState.filter;
+  });
+
+  const html = visibleServices.map(function(svc) {
+    const cardData = getCardState(svc);
+    const previewMsg = cardData.manualMessage !== null ? cardData.manualMessage : generateAutoMessage(svc, cardData);
+    const controlsHtml = buildControlsHtml(svc, cardData);
+
+    return `
+      <article class="coupon-card" data-service-id="${svc.id}" data-accent="${svc.accent}">
+        <div class="card-media">
+          <img
+            src="${svc.img}"
+            alt="${svc.title}"
+            loading="lazy"
+            onerror="handleCardImgError(this, '${svc.title}', '${svc.categoryLabel}', '${svc.accent}')"
+          >
+        </div>
+        <div class="card-body">
+          <div class="card-top-row">
+            <span class="cat-badge">${svc.categoryLabel}</span>
+            <span class="price-tag">${svc.priceTag}</span>
           </div>
-        `;
-        return;
-      }
 
-      let html = ``;
-      for (let i = 0; i < filtered.length; i += 1) {
-        const svc = filtered[i];
-        ensureServiceState(svc);
-        const form = appState.forms[svc.id];
-        const msg = appState.messages[svc.id];
-        const isOpen = Boolean(appState.openIds[svc.id]);
+          <h2 class="card-title">${svc.title}</h2>
+          <p class="card-desc">${svc.desc}</p>
 
-        const mediaHtml = svc.image
-          ? `
-            <div class="service-media">
-              <img src="${escapeAttr(svc.image)}" alt="${escapeAttr(svc.title)}" onerror="handleServiceImgError(this, '${svc.id}')">
-              <div id="img-fb-${svc.id}" class="service-media-fallback">
-                <i data-lucide="${escapeAttr(svc.icon)}" class="icon-svg" aria-hidden="true"></i>
-                <span>${escapeAttr(svc.kicker)}</span>
-              </div>
+          <hr class="card-divider">
+
+          ${controlsHtml}
+
+          <div class="preview-box">
+            <div class="preview-header">
+              <label class="field-label" for="msg-${svc.id}">Vista previa editable del mensaje</label>
+              <button type="button" class="btn-sync-msg" onclick="resetCardMessage('${svc.id}')">Actualizar texto</button>
             </div>
-          `
-          : `
-            <div class="service-icon-band">
-              <span class="service-icon-left">
-                <i data-lucide="${escapeAttr(svc.icon)}" class="icon-svg" aria-hidden="true"></i>
-                <span>${escapeAttr(svc.kicker)}</span>
-              </span>
-              <span class="service-kicker">CUPÓN DIRECTO</span>
-            </div>
-          `;
+            <textarea
+              class="preview-textarea"
+              id="msg-${svc.id}"
+              oninput="handleMessageEdit('${svc.id}', this.value)"
+            >${previewMsg}</textarea>
+          </div>
 
-        let highlightsHtml = ``;
-        for (let j = 0; j < svc.highlights.length; j += 1) {
-          highlightsHtml += `<li>${escapeAttr(svc.highlights[j])}</li>`;
-        }
+          <button type="button" class="btn-whatsapp" onclick="sendWhatsAppQuery('${svc.id}')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span>Enviar consulta por WhatsApp</span>
+          </button>
 
-        let controlsHtml = ``;
-        for (let k = 0; k < svc.controls.length; k += 1) {
-          controlsHtml += renderControlHtml(svc, svc.controls[k], form);
-        }
+          <div class="dispatch-result" data-dispatch="${svc.id}" role="status" aria-live="polite"></div>
+        </div>
+      </article>
+    `;
+  }).join(``);
 
-        const hasTwo = svc.controls.length > 1 ? ` has-two` : ``;
-        const estimateHtml = typeof svc.computeSummary === `function`
-          ? `
-            <div class="estimate-readout">
-              <span class="estimate-label">Resumen calculado</span>
-              <span class="estimate-value" id="est-${svc.id}">${escapeAttr(svc.computeSummary(form))}</span>
-            </div>
-          `
-          : ``;
+  feed.innerHTML = html;
+}
 
-        const waHref = buildWhatsAppHref(msg);
+function handleFieldChange(serviceId, fieldName, value) {
+  const svc = SERVICES.find(function(s) { return s.id === serviceId; });
+  if (!svc) return;
 
-        html += `
-          <article id="card-${svc.id}" class="coupon-card${isOpen ? ` is-open` : ``}">
-            ${mediaHtml}
-            <div class="coupon-body">
-              <div class="coupon-meta-row">
-                <span class="service-kicker">${escapeAttr(svc.kicker)}</span>
-                <span class="price-tag">${escapeAttr(svc.badge)}</span>
-              </div>
-              <h2 class="service-title">${escapeAttr(svc.title)}</h2>
-              <p class="service-desc">${escapeAttr(svc.description)}</p>
-              <ul class="service-highlights">${highlightsHtml}</ul>
+  const cardData = getCardState(svc);
+  cardData[fieldName] = value;
+  cardData.manualMessage = null;
 
-              <button
-                type="button"
-                id="toggle-${svc.id}"
-                class="toggle-btn"
-                aria-expanded="${isOpen ? `true` : `false`}"
-                onclick="toggleCard('${svc.id}')"
-              >${isOpen ? `Ocultar consulta` : `Consultar / Reservar`}</button>
-
-              <div class="booking-drawer" id="drawer-${svc.id}">
-                <div class="controls-grid${hasTwo}">
-                  ${controlsHtml}
-                </div>
-
-                ${estimateHtml}
-
-                <div class="field-group">
-                  <label class="field-label" for="msg-${svc.id}">Mensaje editable para WhatsApp</label>
-                  <textarea
-                    id="msg-${svc.id}"
-                    class="message-textarea"
-                    oninput="onTextareaEdit('${svc.id}', this.value)"
-                  >${escapeAttr(msg)}</textarea>
-                </div>
-
-                <div class="advisor-bar">
-                  <span>Asesor asignado (50/50): <strong class="advisor-phone">${escapeAttr(appState.assignedWa.display)}</strong></span>
-                  <span>wa.me/${escapeAttr(appState.assignedWa.raw)}</span>
-                </div>
-
-                <div class="action-row">
-                  <a
-                    id="wa-link-${svc.id}"
-                    class="btn-wa"
-                    href="${escapeAttr(waHref)}"
-                    rel="noopener noreferrer"
-                  >
-                    <i data-lucide="message-circle" class="icon-svg" aria-hidden="true"></i>
-                    <span>Enviar por WhatsApp</span>
-                  </a>
-
-                  <div class="secondary-actions">
-                    <button type="button" class="btn-subtle" onclick="copyServiceMessage('${svc.id}')">
-                      <i data-lucide="copy" class="icon-svg" aria-hidden="true"></i>
-                      <span>Copiar texto</span>
-                    </button>
-                    <button type="button" class="btn-subtle" onclick="resetServiceMessage('${svc.id}')">
-                      <i data-lucide="rotate-ccw" class="icon-svg" aria-hidden="true"></i>
-                      <span>Restablecer</span>
-                    </button>
-                  </div>
-                  <span class="inline-feedback" id="fb-${svc.id}" aria-live="polite"></span>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      }
-
-      container.innerHTML = html;
-      if (window.lucide && typeof window.lucide.createIcons === `function`) {
-        window.lucide.createIcons();
-      }
+  if (svc.type === `parapente`) {
+    const estEl = document.querySelector(`[data-estimate="${serviceId}"]`);
+    if (estEl) {
+      estEl.textContent = computeParapenteEstimate(cardData).label;
     }
-
-    async function initApp() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-        try {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === `object`) {
-            if (saved.activeCategory) appState.activeCategory = saved.activeCategory;
-            if (saved.openIds && typeof saved.openIds === `object`) appState.openIds = saved.openIds;
-            if (saved.assignedWa && saved.assignedWa.raw) appState.assignedWa = saved.assignedWa;
-            if (saved.forms && typeof saved.forms === `object`) appState.forms = saved.forms;
-            if (saved.messages && typeof saved.messages === `object`) appState.messages = saved.messages;
-            if (saved.manualEdited && typeof saved.manualEdited === `object`) appState.manualEdited = saved.manualEdited;
-          }
-        } catch (err) {
-          // Proceed with fresh default state
-        }
-      }
-
-      const hudWa = document.getElementById(`hud-assigned-wa`);
-      if (hudWa) hudWa.textContent = appState.assignedWa.display;
-
-      const hudCount = document.getElementById(`hud-total-count`);
-      if (hudCount) hudCount.textContent = `${SERVICES.length} cupones activos`;
-
-      const buttons = document.querySelectorAll(`.filter-btn`);
-      for (let i = 0; i < buttons.length; i += 1) {
-        const isMatch = buttons[i].getAttribute(`data-cat`) === appState.activeCategory;
-        buttons[i].setAttribute(`aria-pressed`, isMatch ? `true` : `false`);
-      }
-
-      renderCoupons();
-
-      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
-        window.notebookAppApi.notifyAppReady();
-      }
+  } else if (svc.type === `sandboard`) {
+    const estEl = document.querySelector(`[data-estimate="${serviceId}"]`);
+    if (estEl) {
+      estEl.textContent = computeSandboardEstimate(cardData).label;
     }
+  }
 
-    initApp();
-  </script>
+  const textarea = document.querySelector(`[data-service-id="${serviceId}"] textarea`);
+  if (textarea) {
+    textarea.value = generateAutoMessage(svc, cardData);
+  }
+
+  saveState();
+}
+
+function handleMessageEdit(serviceId, text) {
+  const svc = SERVICES.find(function(s) { return s.id === serviceId; });
+  if (!svc) return;
+  const cardData = getCardState(svc);
+  cardData.manualMessage = text;
+  saveState();
+}
+
+function resetCardMessage(serviceId) {
+  const svc = SERVICES.find(function(s) { return s.id === serviceId; });
+  if (!svc) return;
+  const cardData = getCardState(svc);
+  cardData.manualMessage = null;
+  const textarea = document.querySelector(`[data-service-id="${serviceId}"] textarea`);
+  if (textarea) {
+    textarea.value = generateAutoMessage(svc, cardData);
+  }
+  saveState();
+}
+
+function copyTextToClipboard(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+    navigator.clipboard.writeText(text).catch(function() {
+      fallbackCopy(text);
+    });
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const temp = document.createElement(`textarea`);
+  temp.value = text;
+  temp.style.position = `fixed`;
+  temp.style.opacity = `0`;
+  document.body.appendChild(temp);
+  temp.select();
+  try {
+    document.execCommand(`copy`);
+  } catch (err) {
+    // Clipboard fallback ignored if blocked
+  }
+  document.body.removeChild(temp);
+}
+
+function sendWhatsAppQuery(serviceId) {
+  const svc = SERVICES.find(function(s) { return s.id === serviceId; });
+  if (!svc) return;
+
+  const cardEl = document.querySelector(`[data-service-id="${serviceId}"]`);
+  if (!cardEl) return;
+
+  const textarea = cardEl.querySelector(`textarea`);
+  const message = textarea ? textarea.value : generateAutoMessage(svc, getCardState(svc));
+
+  // 50/50 random assignment between the two Floripa Point WhatsApp numbers
+  const chosenIndex = Math.random() < 0.5 ? 0 : 1;
+  const assigned = WHATSAPP_NUMBERS[chosenIndex];
+
+  copyTextToClipboard(message);
+
+  appState.sentCount += 1;
+  updateCounterDisplay();
+  saveState();
+
+  const dispatchBox = cardEl.querySelector(`[data-dispatch="${serviceId}"]`);
+  if (dispatchBox) {
+    const encoded = encodeURIComponent(message);
+    dispatchBox.classList.add(`is-visible`);
+    dispatchBox.innerHTML = `
+      <p class="dispatch-title">Consulta lista · Asignación aleatoria 50/50</p>
+      <p class="dispatch-detail">
+        Tu mensaje fue copiado al portapapeles. Asesor asignado:
+        <span class="dispatch-mono">${assigned.formatted}</span><br>
+        Destino directo para celular y PC:
+        <span class="dispatch-mono">wa.me/${assigned.raw}?text=${encoded.slice(0, 36)}…</span>
+      </p>
+    `;
+  }
+}
+
+function handleResetAll(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Confirmar reinicio`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Reiniciar todo`;
+
+  appState = {
+    filter: `all`,
+    sentCount: 0,
+    cards: {}
+  };
+  updateFilterButtons();
+  updateCounterDisplay();
+  renderCards();
+  saveState();
+}
+
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (typeof saved.filter === `string`) appState.filter = saved.filter;
+        if (typeof saved.sentCount === `number`) appState.sentCount = saved.sentCount;
+        if (saved.cards && typeof saved.cards === `object`) appState.cards = saved.cards;
+      }
+    } catch (err) {
+      // Proceed with defaults if state fails to load
+    }
+  }
+
+  updateFilterButtons();
+  updateCounterDisplay();
+  renderCards();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
 </body>
 </html>
