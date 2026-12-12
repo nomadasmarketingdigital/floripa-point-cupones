@@ -1,1477 +1,1753 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="artifact-type" content="tool">
-<meta name="design-style" content="aurora">
-<title>Floripa Point — Cuponera Digital Verano 2026/2027</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root {
-  color-scheme: dark;
-
-  /* 1. Aurora base tokens adapted to user's black + celeste + green identity (no pink) */
-  --background: #000000;
-  --surface-container-low: #070b0d;
-  --surface-container: #0c1215;
-  --surface-container-high: #121c21;
-
-  --on-surface: #f1f6f8;
-  --on-surface-variant: #9ab0b9;
-
-  --outline: #2a4a54;
-  --outline-variant: #15282e;
-
-  --primary: #26c6e8;
-  --on-primary: #021418;
-  --primary-container: #0a2f38;
-  --on-primary-container: #bdf2fd;
-  --secondary: #51737d;
-  --tertiary: #22d37a;
-  --on-tertiary: #031a0e;
-  --tertiary-container: #0a2e1d;
-  --on-tertiary-container: #b9f7d6;
-  --error: #ef4444;
-  --on-error: #1f0505;
-
-  --data-1: #26c6e8;
-  --data-2: #22d37a;
-  --data-3: #eab308;
-  --data-context: #3b535c;
-
-  --font-headline: 'Instrument Sans', sans-serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
-  --font-label: 'Geist Mono', monospace;
-
-  --rounded: 0.5rem;
-  --rounded-lg: 0.75rem;
-  --rounded-full: 9999px;
-
-  --hairline: 1px solid var(--outline-variant);
-  --hairline-strong: 1px solid var(--outline);
-  --panel-gradient: linear-gradient(180deg, #0e161a 0%, #070b0d 100%);
-  --accent-bar: linear-gradient(90deg, var(--primary) 0%, var(--tertiary) 100%);
-  --heading-tracking: -0.025em;
-  --label-tracking: 0.06em;
-  --sage-tint: color-mix(in srgb, var(--tertiary) 14%, transparent);
-  --cyan-tint: color-mix(in srgb, var(--primary) 14%, transparent);
-  --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
-
-  /* 3. Shared tokens */
-  --positive: #22d37a;
-  --warning: #eab308;
-  --focus: var(--primary);
-
-  --display-size: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
-  --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
-  --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-  --label-size: 0.75rem;
-
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2.5rem;
-  --space-2xl: 4rem;
-  --space-3xl: 6rem;
-
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms;
-  --dur-short: 220ms;
-  --dur-long: 420ms;
-}
-
-/* Base reset */
-*, *::before, *::after { box-sizing: border-box; }
-html, body {
-  overflow-x: clip;
-  margin: 0;
-  padding: 0;
-  background-color: var(--background);
-  color: var(--on-surface);
-  font-family: var(--font-body);
-  font-size: var(--body-size);
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-}
-header { position: static !important; }
-
-button, input, select, textarea {
-  font-family: inherit;
-  color: inherit;
-}
-
-:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-/* 9:16 vertical mobile shell centered on wide viewports */
-.page-shell {
-  width: 100%;
-  max-width: 450px;
-  min-height: 100dvh;
-  margin: 0 auto;
-  background-color: var(--background);
-  border-inline: var(--hairline);
-  display: flex;
-  flex-direction: column;
-}
-
-.top-accent-line {
-  width: 100%;
-  height: 4px;
-  background: var(--accent-bar);
-  flex-shrink: 0;
-}
-
-/* Header with 80% centered solid logo */
-.hero-header {
-  padding: var(--space-lg) var(--space-md) var(--space-md);
-  border-bottom: var(--hairline);
-  background-color: var(--background);
-  text-align: center;
-}
-
-.logo-frame {
-  width: 80%;
-  margin: 0 auto var(--space-md);
-  background-color: var(--background);
-}
-
-.logo-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  opacity: 1;
-  background-color: var(--background);
-}
-
-.hero-slogan {
-  margin: 0 auto var(--space-sm);
-  font-family: var(--font-headline);
-  font-size: var(--subhead-size);
-  font-weight: 600;
-  letter-spacing: var(--heading-tracking);
-  line-height: 1.3;
-  color: var(--on-surface);
-  max-width: 34ch;
-}
-
-.hero-title {
-  margin: 0 0 var(--space-xs);
-  font-family: var(--font-headline);
-  font-size: var(--display-size);
-  font-weight: 700;
-  letter-spacing: var(--heading-tracking);
-  line-height: 1.12;
-  color: var(--primary);
-}
-
-.hero-meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin-top: var(--space-sm);
-  padding-top: var(--space-sm);
-  border-top: var(--hairline);
-}
-
-.meta-mono {
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  color: var(--on-surface-variant);
-}
-
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  background-color: var(--tertiary-container);
-  color: var(--tertiary);
-  border: 1px solid var(--tertiary);
-  border-radius: var(--rounded-full);
-  padding: 2px var(--space-sm);
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  font-variant-numeric: tabular-nums;
-}
-
-.btn-reset-mini {
-  background-color: transparent;
-  border: var(--hairline-strong);
-  border-radius: var(--rounded);
-  padding: var(--space-xs) var(--space-sm);
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  color: var(--on-surface-variant);
-  cursor: pointer;
-  min-height: 32px;
-  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-}
-.btn-reset-mini:hover {
-  background-color: var(--surface-container-high);
-  color: var(--on-surface);
-}
-.btn-reset-mini[data-armed="true"] {
-  border-color: var(--warning);
-  color: var(--warning);
-}
-
-/* Category filter strip */
-.filter-section {
-  padding: var(--space-md) var(--space-md) var(--space-sm);
-  background-color: var(--surface-container-low);
-  border-bottom: var(--hairline);
-}
-
-.filter-label {
-  display: block;
-  margin-bottom: var(--space-xs);
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  color: var(--on-surface-variant);
-}
-
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-}
-
-.filter-btn {
-  min-height: 44px;
-  padding: var(--space-xs) var(--space-md);
-  border-radius: var(--rounded-full);
-  border: var(--hairline-strong);
-  background-color: var(--surface-container);
-  color: var(--on-surface-variant);
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
-}
-
-.filter-btn:hover {
-  background-color: var(--surface-container-high);
-  color: var(--on-surface);
-}
-
-.filter-btn.is-active {
-  background-color: var(--primary);
-  color: var(--on-primary);
-  border-color: var(--primary);
-  font-weight: 600;
-}
-
-/* Main cards feed */
-.coupons-feed {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-lg);
-  padding: var(--space-md);
-}
-
-.coupon-card {
-  background: var(--panel-gradient);
-  border: var(--hairline-strong);
-  border-top: 3px solid var(--primary);
-  border-radius: var(--rounded-lg);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.coupon-card[data-accent="green"] {
-  border-top-color: var(--tertiary);
-}
-
-/* Solid image without transparency or overlays */
-.card-media {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background-color: var(--background);
-  border-bottom: var(--hairline);
-  overflow: hidden;
-}
-
-.card-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  opacity: 1;
-  background-color: var(--background);
-}
-
-.card-body {
-  padding: var(--space-md);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.card-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-}
-
-.cat-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px var(--space-sm);
-  border-radius: var(--rounded);
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  background-color: var(--primary-container);
-  color: var(--on-primary-container);
-  border: 1px solid var(--primary);
-}
-
-.coupon-card[data-accent="green"] .cat-badge {
-  background-color: var(--tertiary-container);
-  color: var(--on-tertiary-container);
-  border-color: var(--tertiary);
-}
-
-.price-tag {
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--tertiary);
-  background-color: var(--surface-container-low);
-  border: 1px solid var(--outline);
-  border-radius: var(--rounded);
-  padding: 3px var(--space-sm);
-}
-
-.card-title {
-  margin: 0;
-  font-family: var(--font-headline);
-  font-size: var(--headline-size);
-  font-weight: 700;
-  letter-spacing: var(--heading-tracking);
-  line-height: 1.18;
-  color: var(--on-surface);
-}
-
-.card-desc {
-  margin: 0;
-  color: var(--on-surface-variant);
-  font-size: var(--body-size);
-  line-height: 1.5;
-}
-
-.card-divider {
-  height: 1px;
-  background: var(--accent-bar);
-  border: 0;
-  margin: 0;
-}
-
-/* Form controls */
-.controls-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-sm);
-  align-items: end;
-}
-
-.field-group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  min-width: 0;
-}
-
-.field-group.is-full {
-  grid-column: 1 / -1;
-}
-
-.field-label {
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  color: var(--on-surface-variant);
-}
-
-.field-control {
-  width: 100%;
-  min-height: 44px;
-  padding: var(--space-sm) var(--space-md);
-  background-color: var(--background);
-  border: var(--hairline-strong);
-  border-radius: var(--rounded);
-  color: var(--on-surface);
-  font-size: var(--body-size);
-  transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
-}
-
-select.field-control {
-  padding-right: var(--space-xl);
-}
-
-.field-control:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 2px var(--cyan-tint);
-  outline: none;
-}
-
-.checkbox-row {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  min-height: 44px;
-  padding: var(--space-sm) var(--space-md);
-  background-color: var(--background);
-  border: var(--hairline-strong);
-  border-radius: var(--rounded);
-  cursor: pointer;
-}
-
-.checkbox-row input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--tertiary);
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.checkbox-text {
-  font-size: var(--body-size);
-  color: var(--on-surface);
-}
-
-/* Live estimate box */
-.estimate-box {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  padding: var(--space-sm) var(--space-md);
-  background-color: var(--background);
-  border: 1px solid var(--tertiary);
-  border-left: 4px solid var(--tertiary);
-  border-radius: var(--rounded);
-}
-
-.estimate-label {
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  color: var(--on-surface-variant);
-}
-
-.estimate-value {
-  font-family: var(--font-headline);
-  font-size: var(--subhead-size);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--tertiary);
-}
-
-/* Editable preview box */
-.preview-box {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-}
-
-.preview-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-}
-
-.btn-sync-msg {
-  background-color: transparent;
-  border: none;
-  padding: 2px var(--space-xs);
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  color: var(--primary);
-  cursor: pointer;
-  text-decoration: underline;
-}
-
-.preview-textarea {
-  width: 100%;
-  min-height: 112px;
-  padding: var(--space-sm) var(--space-md);
-  background-color: var(--background);
-  border: var(--hairline-strong);
-  border-radius: var(--rounded);
-  color: var(--on-surface);
-  font-family: var(--font-body);
-  font-size: var(--body-size);
-  line-height: 1.45;
-  resize: vertical;
-}
-
-.preview-textarea:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 2px var(--cyan-tint);
-  outline: none;
-}
-
-/* Single WhatsApp action button */
-.btn-whatsapp {
-  width: 100%;
-  min-height: 48px;
-  padding: var(--space-sm) var(--space-md);
-  border: 1px solid var(--tertiary);
-  border-radius: var(--rounded);
-  background-color: var(--tertiary);
-  color: var(--on-tertiary);
-  font-family: var(--font-headline);
-  font-size: var(--subhead-size);
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-sm);
-  cursor: pointer;
-  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
-}
-
-.btn-whatsapp:hover {
-  background-color: var(--primary);
-  border-color: var(--primary);
-  color: var(--on-primary);
-}
-
-.btn-whatsapp:active {
-  transform: scale(0.99);
-}
-
-.dispatch-result {
-  padding: var(--space-sm) var(--space-md);
-  background-color: var(--background);
-  border: 1px solid var(--primary);
-  border-left: 4px solid var(--primary);
-  border-radius: var(--rounded);
-  font-size: var(--body-size);
-  color: var(--on-surface);
-  display: none;
-}
-
-.dispatch-result.is-visible {
-  display: block;
-}
-
-.dispatch-title {
-  margin: 0 0 var(--space-xs);
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  color: var(--primary);
-  font-weight: 600;
-}
-
-.dispatch-detail {
-  margin: 0;
-  color: var(--on-surface-variant);
-  font-size: var(--body-size);
-  line-height: 1.45;
-}
-
-.dispatch-mono {
-  font-family: var(--font-label);
-  color: var(--tertiary);
-  font-weight: 600;
-}
-
-/* Footer */
-.site-footer {
-  margin-top: auto;
-  padding: var(--space-lg) var(--space-md) var(--space-xl);
-  border-top: var(--hairline);
-  background-color: var(--surface-container-low);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-}
-
-.footer-brand {
-  margin: 0;
-  font-family: var(--font-headline);
-  font-weight: 700;
-  color: var(--on-surface);
-}
-
-.footer-note {
-  margin: 0;
-  font-size: var(--label-size);
-  color: var(--on-surface-variant);
-  line-height: 1.5;
-}
-
-@media (max-width: 640px) {
-  .page-shell {
-    max-width: 100%;
-    border-inline: none;
-  }
-  .controls-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="terracotta">
+  <title>Cuponera Digital Floripa Point — Verano 2026/2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Terracotta style palette */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --primary-border-warm: #c98a6b;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --tertiary-border: #b5d6c9;
+      --error: #b82929;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.05);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.09);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Semantic & Focus */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Type scale (Focused Tool + Cormorant step-up) */
+      --display-size: clamp(2rem, 1.5rem + 2.2vw, 2.5rem);
+      --headline-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-md) var(--space-md) var(--space-2xl);
+      max-width: 460px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Mobile 9:16 frame treatment on wider screens */
+    .mobile-stage {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--background);
+    }
+
+    /* Hero & Logo */
+    .hero-header {
+      text-align: center;
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-sm);
+    }
+
+    .brand-logo-wrap {
+      width: 80%;
+      margin: 0 auto var(--space-md);
+      display: block;
+    }
+
+    .brand-logo-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .season-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 var(--space-sm);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      margin: 0 auto;
+      max-width: 38ch;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Quick Stats Arch Row */
+    .arch-summary-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-md) var(--space-xs) var(--space-sm);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border-warm);
+    }
+
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .arch-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.5rem;
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .arch-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+
+    /* 50/50 Dispatch Banner */
+    .dispatch-panel {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .dispatch-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .dispatch-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .dispatch-meta {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .dispatch-meta strong {
+      color: var(--on-surface);
+    }
+
+    .dispatch-switch-btn {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 36px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .dispatch-switch-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Category Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: center;
+    }
+
+    .filter-pill {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .filter-pill:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .filter-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Coupon Cards Stack */
+    .coupons-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .coupon-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow);
+      padding: var(--space-lg) var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+      position: relative;
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .coupon-card.is-hidden {
+      display: none;
+    }
+
+    .coupon-card.is-highlight {
+      background: var(--primary-container);
+      border-color: var(--primary-border-warm);
+    }
+
+    .coupon-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .badge-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .badge-brass {
+      background: var(--surface-container);
+      color: var(--secondary);
+      border: var(--warm-hairline);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .coupon-price-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .coupon-header h2 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .coupon-header p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      line-height: 1.5;
+    }
+
+    .coupon-divider {
+      height: 1px;
+      width: 100%;
+      border: 0;
+      border-top: 1px dashed var(--outline);
+      margin: 0;
+      opacity: 0.55;
+    }
+
+    /* Controls Grid */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .controls-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .field-select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+
+    .field-textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .field-input:focus-visible,
+    .field-select:focus-visible,
+    .field-textarea:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Checkbox row */
+    .check-card {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .check-card input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-card span {
+      font-size: var(--body-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    /* Live Estimate Box */
+    .estimate-box {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .estimate-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .estimate-value {
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Message header row */
+    .msg-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .reset-msg-btn {
+      background: transparent;
+      border: 0;
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: var(--space-xs);
+    }
+
+    /* Action Buttons */
+    .actions-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      border: 0;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 48px;
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--on-tertiary-container);
+    }
+
+    .btn-whatsapp:active {
+      transform: scale(0.99);
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 48px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-copy:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-copy.is-copied {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+
+    .assigned-line-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .assigned-line-note strong {
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .footer-card {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-md);
+      text-align: center;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .footer-card h3 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .footer-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      line-height: 1.5;
+    }
+
+    .footer-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+      }
+      .controls-row-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .arch-summary-row {
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="page-shell">
-  <div class="top-accent-line" aria-hidden="true"></div>
-
-  <header class="hero-header">
-    <div class="logo-frame">
-      <img
-        id="brand-logo-img"
-        src="logo.png"
-        alt="Logo Floripa Point"
-        class="logo-img"
-        onerror="handleLogoError(this)"
-      >
-    </div>
-    <h1 class="hero-title">Cuponera Digital Floripa Point</h1>
-    <p class="hero-slogan">Conectamos viajeros con lo mejor de Florianópolis.</p>
-
-    <div class="hero-meta-row">
-      <span class="meta-mono">Temporada 2026 / 2027 · @floripa_point</span>
-      <span class="status-pill" id="sent-counter">Consultas listas: 0</span>
-      <button type="button" class="btn-reset-mini" id="reset-all-btn" onclick="handleResetAll(this)">Reiniciar todo</button>
-    </div>
-  </header>
-
-  <section class="filter-section" aria-label="Filtrar experiencias">
-    <span class="filter-label">Categorías de la cuponera</span>
-    <div class="filter-bar" id="filter-bar">
-      <button type="button" class="filter-btn is-active" data-cat="all" onclick="setCategoryFilter('all')">Todas (17)</button>
-      <button type="button" class="filter-btn" data-cat="traslados" onclick="setCategoryFilter('traslados')">Traslados (4)</button>
-      <button type="button" class="filter-btn" data-cat="tours" onclick="setCategoryFilter('tours')">Tours &amp; Ciudad (4)</button>
-      <button type="button" class="filter-btn" data-cat="aventura" onclick="setCategoryFilter('aventura')">Aventura (2)</button>
-      <button type="button" class="filter-btn" data-cat="nautica" onclick="setCategoryFilter('nautica')">Náutica &amp; Parques (7)</button>
-    </div>
-  </section>
-
-  <main class="coupons-feed" id="coupons-feed"></main>
-
-  <footer class="site-footer">
-    <p class="footer-brand">Floripa Point — Teté y Martín</p>
-    <p class="footer-note">
-      Florianópolis, Santa Catarina, Brasil · Instagram @floripa_point<br>
-      Atención directa por WhatsApp (asignación aleatoria 50/50 entre +54 9 223 567 8263 y +54 9 342 615 7734).<br>
-      Tarifas de referencia sujetas a confirmación de disponibilidad, horario y condiciones climáticas.
-    </p>
-  </footer>
-</div>
-
-<api-shim></api-shim>
-<script>
-const WHATSAPP_NUMBERS = [
-  { raw: `5492235678263`, formatted: `+54 9 223 567 8263` },
-  { raw: `5493426157734`, formatted: `+54 9 342 615 7734` }
-];
-
-const SERVICES = [
-  {
-    id: `traslado-aeropuerto`,
-    category: `traslados`,
-    categoryLabel: `Traslados`,
-    accent: `cyan`,
-    img: `Traslados.jpg`,
-    title: `Traslado Aeropuerto Floripa (FLN)`,
-    priceTag: `Desde R$ 150 (Canasvieiras)`,
-    desc: `Traslado privado puerta a puerta entre el Aeropuerto Internacional Hercílio Luz (FLN) y el Norte de la Isla. Vehículos confort hasta 4 pasajeros, con servicio disponible también de madrugada.`,
-    type: `transfer-route`,
-    routes: [
-      `Aeropuerto Floripa (FLN) -> Canasvieiras`,
-      `Canasvieiras -> Aeropuerto Floripa (FLN)`,
-      `Ida y Vuelta: Aeropuerto Floripa <-> Canasvieiras`,
-      `Aeropuerto Floripa (FLN) -> Ingleses`,
-      `Ingleses -> Aeropuerto Floripa (FLN)`,
-      `Ida y Vuelta: Aeropuerto Floripa <-> Ingleses`
-    ]
-  },
-  {
-    id: `traslado-rodoviaria`,
-    category: `traslados`,
-    categoryLabel: `Traslados`,
-    accent: `green`,
-    img: `Traslados.jpg`,
-    title: `Traslado Terminal Rodoviária (Rita Maria)`,
-    priceTag: `Servicio Privado`,
-    desc: `Recepción en la Terminal de Ómnibus Rita Maria (arribos de buses internacionales y regionales) hacia Canasvieiras o Ingleses, o regreso puntual a tu salida.`,
-    type: `transfer-route`,
-    routes: [
-      `Terminal Rodoviária -> Canasvieiras`,
-      `Canasvieiras -> Terminal Rodoviária`,
-      `Ida y Vuelta: Terminal Rodoviária <-> Canasvieiras`,
-      `Terminal Rodoviária -> Ingleses`,
-      `Ingleses -> Terminal Rodoviária`,
-      `Ida y Vuelta: Terminal Rodoviária <-> Ingleses`
-    ]
-  },
-  {
-    id: `playas-tour`,
-    category: `tours`,
-    categoryLabel: `Tours & Ciudad`,
-    accent: `cyan`,
-    img: `playastour.jpg`,
-    title: `Playas Tour 8 hs`,
-    priceTag: `R$ 550 / vehículo (hasta 4 pax)`,
-    desc: `Tour privado de 8 horas por playas del Norte de la Isla (Lagoinha, Ponta das Canas, Canasvieiras y Jurerê), combinado según el tránsito del día. Incluye sillas de playa y conservadora. Tarifa base de referencia hasta 15/12; consultar temporada alta.`,
-    type: `simple`,
-    maxPax: 4
-  },
-  {
-    id: `shopping-floripa`,
-    category: `tours`,
-    categoryLabel: `Tours & Ciudad`,
-    accent: `green`,
-    img: `shopping.jpg`,
-    title: `Día de Shopping en Floripa`,
-    priceTag: `Tour 3 Shoppings`,
-    desc: `Jornada dedicada de compras recorriendo los principales centros comerciales: Floripa Shopping, Villa Romana Shopping y Continente Shopping, con coordinación de traslado desde tu hospedaje.`,
-    type: `simple`,
-    maxPax: 8
-  },
-  {
-    id: `city-tour`,
-    category: `tours`,
-    categoryLabel: `Tours & Ciudad`,
-    accent: `cyan`,
-    img: `citytour.jpg`,
-    title: `City Tour Centro Histórico y Mercado Público`,
-    priceTag: `City Tour Guiado`,
-    desc: `Recorrido cultural por el corazón de Florianópolis: arquitectura histórica, puntos panorámicos del centro y parada en el tradicional Mercado Público.`,
-    type: `simple`,
-    maxPax: 8
-  },
-  {
-    id: `santo-antonio`,
-    category: `tours`,
-    categoryLabel: `Tours & Ciudad`,
-    accent: `green`,
-    img: `santoantonio.jpg`,
-    title: `Circuito Gastronómico y Atardecer en Santo Antônio de Lisboa`,
-    priceTag: `Ruta Oeste · Ostras & Mar`,
-    desc: `Paseo por la ruta oeste de la isla para vivir el atardecer frente a la bahía y disfrutar del circuito gastronómico de frutos del mar y ostras frescas.`,
-    type: `simple`,
-    maxPax: 8
-  },
-  {
-    id: `parapente`,
-    category: `aventura`,
-    categoryLabel: `Aventura`,
-    accent: `cyan`,
-    img: `parapente.jpg`,
-    title: `Vuelos en Parapente (OVNI Parapente)`,
-    priceTag: `R$ 430 a R$ 450 / pax`,
-    desc: `Vuelo doble con equipamiento completo, instructor habilitado y Seguro Aventura. 1–2 personas: R$ 450 c/u · 3–4 personas: R$ 430 c/u · 5+ personas: a consultar. Adicional opcional de filmación GoPro: + R$ 100 por persona.`,
-    type: `parapente`
-  },
-  {
-    id: `lagoa-sandboard`,
-    category: `aventura`,
-    categoryLabel: `Aventura`,
-    accent: `green`,
-    img: `sandboard.jpg`,
-    title: `Lagoa Sandboard`,
-    priceTag: `R$ 40 / tabla / 1 hora`,
-    desc: `Experiencia para adultos y niños en las Dunas da Lagoa da Conceição (Av. das Rendeiras, al lado del nº 732): Sandboard (de pie) y Skibunda (sentado). La tabla puede compartirse entre más de una persona.`,
-    type: `sandboard`
-  },
-  {
-    id: `ilha-campeche`,
-    category: `nautica`,
-    categoryLabel: `Náutica & Parques`,
-    accent: `cyan`,
-    img: `campeche.jpg`,
-    title: `Ilha do Campeche`,
-    priceTag: `Paseo Náutico`,
-    desc: `Excursión en embarcación hacia Ilha do Campeche, famosa por sus aguas cristalinas y senderos preservados.`,
-    type: `simple`,
-    maxPax: 12
-  },
-  {
-    id: `barco-pirata`,
-    category: `nautica`,
-    categoryLabel: `Náutica & Parques`,
-    accent: `green`,
-    img: `barcopirata.jpg`,
-    title: `Barco Pirata — Ilha de Anhatomirim`,
-    priceTag: `Canasvieiras / Centro`,
-    desc: `Clásico paseo temático en Barco Pirata saliendo desde Canasvieiras o Centro rumbo a la histórica Ilha de Anhatomirim.`,
-    type: `simple`,
-    maxPax: 12
-  },
-  {
-    id: `ilha-frances`,
-    category: `nautica`,
-    categoryLabel: `Náutica & Parques`,
-    accent: `cyan`,
-    img: `ilhadofrances.jpg`,
-    title: `Ilha do Francês en Lancha Rápida`,
-    priceTag: `Con Snorkel y Kayak`,
-    desc: `Navegación en lancha rápida hasta Ilha do Francês en el Norte de la Isla, con equipo de snorkel y kayak incluidos.`,
-    type: `simple`,
-    maxPax: 12
-  },
-  {
-    id: `beto-carrero`,
-    category: `nautica`,
-    categoryLabel: `Náutica & Parques`,
-    accent: `green`,
-    img: `betocarrero.jpg`,
-    title: `Beto Carrero World (Penha)`,
-    priceTag: `Entradas 1 o 2 días + Traslado`,
-    desc: `Pasaportes de 1 o 2 días para Beto Carrero World y opción de traslado ida y vuelta con espera desde Florianópolis.`,
-    type: `simple`,
-    maxPax: 15
-  },
-  {
-    id: `oceanic-aquarium`,
-    category: `nautica`,
-    categoryLabel: `Náutica & Parques`,
-    accent: `cyan`,
-    img: `oceanic.jpg`,
-    title: `Oceanic Aquarium (Balneário Camboriú)`,
-    priceTag: `Parque & Acuario`,
-    desc: `Visita al Oceanic Aquarium en Balneário Camboriú, con opciones de combinación con traslado desde Floripa.`,
-    type: `simple`,
-    maxPax: 12
-  },
-  {
-    id: `buceo`,
-    category: `nautica`,
-    categoryLabel: `Náutica & Parques`,
-    accent: `green`,
-    img: `buceo.jpg`,
-    title: `Buceo y Bautismo Submarino`,
-    priceTag: `Operadores Habilitados`,
-    desc: `Experiencias acuáticas y bautismos submarinos guiados con operadores habilitados e instructores certificados.`,
-    type: `simple`,
-    maxPax: 10
-  },
-  {
-    id: `lanchas-motos`,
-    category: `nautica`,
-    categoryLabel: `Náutica & Parques`,
-    accent: `cyan`,
-    img: `lanchas.jpg`,
-    title: `Alquiler de Lanchas Privadas y Motos de Agua`,
-    priceTag: `4 u 8 hs · Norte / Barra`,
-    desc: `Lanchas privadas de 4 u 8 horas con salida desde Jurerê, Canasvieiras o Barra da Lagoa, o alquiler de motos de agua.`,
-    type: `simple`,
-    maxPax: 12
-  },
-  {
-    id: `traslado-bombinhas`,
-    category: `traslados`,
-    categoryLabel: `Traslados`,
-    accent: `green`,
-    img: `bombinhas.jpg`,
-    title: `Traslado Intermunicipal a Bombas / Bombinhas`,
-    priceTag: `Ref. R$ 380 desde FLN`,
-    desc: `Traslado privado intermunicipal desde el Aeropuerto FLN o Florianópolis hacia Bombas y Bombinhas con choferes habilitados.`,
-    type: `simple`,
-    maxPax: 4
-  },
-  {
-    id: `traslado-eventos`,
-    category: `traslados`,
-    categoryLabel: `Traslados`,
-    accent: `cyan`,
-    img: `eventos.jpg`,
-    title: `Traslados para Eventos y Grupos (048 Turismo)`,
-    priceTag: `Van R$ 3.500 · Micro R$ 5.000 · Bus R$ 7.000`,
-    desc: `Fletamento ejecutivo ida y vuelta con espera en destino (ej. shows y Réveillon en Balneário Camboriú). Flota de 15 a 64 pasajeros; seña 50% y lista con DNI/Pasaporte.`,
-    type: `simple`,
-    maxPax: 64
-  }
-];
-
-let appState = {
-  filter: `all`,
-  sentCount: 0,
-  cards: {}
-};
-
-function getDefaultDateString() {
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, `0`);
-  const day = String(d.getDate()).padStart(2, `0`);
-  return `${year}-${month}-${day}`;
-}
-
-function buildFallbackSvgUri(title, subtitle, accentColor) {
-  const safeTitle = String(title).replace(/&/g, `&amp;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`);
-  const safeSub = String(subtitle).replace(/&/g, `&amp;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`);
-  const stroke = accentColor === `green` ? `#22d37a` : `#26c6e8`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">`
-    + `<rect width="640" height="360" fill="#070b0d"/>`
-    + `<rect x="16" y="16" width="608" height="328" rx="12" fill="#0c1215" stroke="${stroke}" stroke-width="2"/>`
-    + `<line x1="36" y1="265" x2="604" y2="265" stroke="#22d37a" stroke-width="2"/>`
-    + `<text x="36" y="72" fill="#26c6e8" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="2">FLORIPA POINT</text>`
-    + `<text x="36" y="175" fill="#f1f6f8" font-family="sans-serif" font-size="26" font-weight="700">${safeTitle.slice(0, 34)}</text>`
-    + `<text x="36" y="218" fill="#9ab0b9" font-family="sans-serif" font-size="18">${safeSub.slice(0, 44)}</text>`
-    + `</svg>`;
-  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-}
-
-function handleLogoError(imgEl) {
-  if (!imgEl || imgEl.dataset.fallbackApplied === `true`) return;
-  imgEl.dataset.fallbackApplied = `true`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180">`
-    + `<rect width="640" height="180" rx="14" fill="#000000" stroke="#26c6e8" stroke-width="2"/>`
-    + `<circle cx="90" cy="90" r="42" fill="#0a2f38" stroke="#22d37a" stroke-width="3"/>`
-    + `<path d="M90 60 L108 98 L90 120 L72 98 Z" fill="#26c6e8"/>`
-    + `<text x="156" y="88" fill="#f1f6f8" font-family="sans-serif" font-size="44" font-weight="700">FLORIPA POINT</text>`
-    + `<text x="156" y="124" fill="#22d37a" font-family="monospace" font-size="18" letter-spacing="3">EXPERIENCIAS &amp; TRASLADOS</text>`
-    + `</svg>`;
-  imgEl.src = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-}
-
-function handleCardImgError(imgEl, title, categoryLabel, accent) {
-  if (!imgEl || imgEl.dataset.fallbackApplied === `true`) return;
-  imgEl.dataset.fallbackApplied = `true`;
-  imgEl.src = buildFallbackSvgUri(title, categoryLabel, accent);
-}
-
-function getDefaultCardData(service) {
-  const defaultDate = getDefaultDateString();
-  if (service.type === `transfer-route`) {
-    return {
-      route: service.routes[0],
-      date: defaultDate,
-      pax: `2`,
-      manualMessage: null
-    };
-  }
-  if (service.type === `parapente`) {
-    return {
-      date: defaultDate,
-      tier: `2`,
-      gopro: false,
-      manualMessage: null
-    };
-  }
-  if (service.type === `sandboard`) {
-    return {
-      date: defaultDate,
-      boards: `1`,
-      hours: `1`,
-      pax: `2`,
-      names: ``,
-      manualMessage: null
-    };
-  }
-  return {
-    date: defaultDate,
-    pax: `2`,
-    manualMessage: null
-  };
-}
-
-function getCardState(service) {
-  if (!appState.cards[service.id]) {
-    appState.cards[service.id] = getDefaultCardData(service);
-  }
-  return appState.cards[service.id];
-}
-
-function formatDateReadable(isoDate) {
-  if (!isoDate) return `A confirmar`;
-  const parts = isoDate.split(`-`);
-  if (parts.length !== 3) return isoDate;
-  return `${parts[2]}/${parts[1]}/${parts[0]}`;
-}
-
-function computeParapenteEstimate(cardData) {
-  const tier = cardData.tier;
-  const gopro = Boolean(cardData.gopro);
-  if (tier === `5+`) {
-    return {
-      label: gopro
-        ? `A consultar (promo 5+ pax + GoPro R$ 100 c/u)`
-        : `A consultar (tarifa promocional 5+ pax)`,
-      totalText: `A consultar (promo grupos 5+)`
-    };
-  }
-  const paxNum = parseInt(tier, 10) || 1;
-  const unitBase = paxNum <= 2 ? 450 : 430;
-  const unitGopro = gopro ? 100 : 0;
-  const total = paxNum * (unitBase + unitGopro);
-  const goproPart = gopro ? ` + GoPro R$ ${100 * paxNum}` : ``;
-  return {
-    label: `R$ ${total.toLocaleString(`es-AR`)}`,
-    totalText: `R$ ${total.toLocaleString(`es-AR`)} (${paxNum} pax x R$ ${unitBase}${goproPart})`
-  };
-}
-
-function computeSandboardEstimate(cardData) {
-  const boards = Math.max(1, parseInt(cardData.boards, 10) || 1);
-  const hours = Math.max(1, parseInt(cardData.hours, 10) || 1);
-  const total = boards * hours * 40;
-  return {
-    label: `R$ ${total.toLocaleString(`es-AR`)}`,
-    totalText: `R$ ${total.toLocaleString(`es-AR`)} (${boards} tabla/s x ${hours} h x R$ 40)`
-  };
-}
-
-function generateAutoMessage(service, cardData) {
-  const dateFmt = formatDateReadable(cardData.date);
-
-  if (service.type === `transfer-route`) {
-    return `Hola Floripa Point! Quiero consultar disponibilidad para ${service.title}.\n`
-      + `• Ruta: ${cardData.route}\n`
-      + `• Fecha: ${dateFmt}\n`
-      + `• Pasajeros: ${cardData.pax}\n`
-      + `¿Me confirman tarifa y horarios disponibles?`;
-  }
-
-  if (service.type === `parapente`) {
-    const est = computeParapenteEstimate(cardData);
-    const paxLabel = cardData.tier === `5+` ? `5 o más personas` : `${cardData.tier} persona(s)`;
-    const goproLabel = cardData.gopro ? `Sí (+ R$ 100 por persona)` : `No`;
-    return `Hola Floripa Point! Quiero consultar por Vuelos en Parapente (OVNI Parapente).\n`
-      + `• Fecha deseada: ${dateFmt}\n`
-      + `• Cantidad de personas: ${paxLabel}\n`
-      + `• Filmación GoPro: ${goproLabel}\n`
-      + `• Estimado de referencia: ${est.totalText}\n`
-      + `¿Tienen horarios disponibles para esa fecha?`;
-  }
-
-  if (service.type === `sandboard`) {
-    const est = computeSandboardEstimate(cardData);
-    const namesLine = cardData.names && cardData.names.trim()
-      ? `• Nombres: ${cardData.names.trim()}\n`
-      : ``;
-    return `Hola Floripa Point! Quiero reservar Lagoa Sandboard (Dunas da Lagoa da Conceição).\n`
-      + `• Fecha: ${dateFmt}\n`
-      + `• Tablas: ${cardData.boards} | Horas: ${cardData.hours}\n`
-      + `• Personas: ${cardData.pax}\n`
-      + namesLine
-      + `• Total estimado: ${est.totalText}\n`
-      + `¿Me confirman disponibilidad?`;
-  }
-
-  return `Hola Floripa Point! Quiero consultar por ${service.title}.\n`
-    + `• Fecha: ${dateFmt}\n`
-    + `• Cantidad de personas: ${cardData.pax}\n`
-    + `¿Me pasan disponibilidad y condiciones de reserva?`;
-}
-
-async function saveState() {
-  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-    try {
-      await window.notebookAppApi.setAppState(appState);
-    } catch (err) {
-      // Ignore persistence errors outside sandbox
-    }
-  }
-}
-
-function updateCounterDisplay() {
-  const counterEl = document.getElementById(`sent-counter`);
-  if (counterEl) {
-    counterEl.textContent = `Consultas listas: ${appState.sentCount}`;
-  }
-}
-
-function updateFilterButtons() {
-  const bar = document.getElementById(`filter-bar`);
-  if (!bar) return;
-  const btns = bar.querySelectorAll(`.filter-btn`);
-  btns.forEach(function(btn) {
-    const isMatch = btn.getAttribute(`data-cat`) === appState.filter;
-    if (isMatch) {
-      btn.classList.add(`is-active`);
-    } else {
-      btn.classList.remove(`is-active`);
-    }
-  });
-}
-
-function setCategoryFilter(cat) {
-  appState.filter = cat;
-  updateFilterButtons();
-  renderCards();
-  saveState();
-}
-
-function buildControlsHtml(service, cardData) {
-  if (service.type === `transfer-route`) {
-    const optionsHtml = service.routes.map(function(routeName) {
-      const selected = routeName === cardData.route ? `selected` : ``;
-      return `<option value="${routeName}" ${selected}>${routeName}</option>`;
-    }).join(``);
-
-    const paxOptions = [`1`, `2`, `3`, `4`, `5+`].map(function(val) {
-      const label = val === `1` ? `1 pasajero` : (val === `5+` ? `5+ pasajeros (consultar)` : `${val} pasajeros`);
-      const selected = val === String(cardData.pax) ? `selected` : ``;
-      return `<option value="${val}" ${selected}>${label}</option>`;
-    }).join(``);
-
-    return `
-      <div class="controls-grid">
-        <div class="field-group is-full">
-          <label class="field-label" for="route-${service.id}">Ruta (Ida / Vuelta)</label>
-          <select class="field-control" id="route-${service.id}" data-field="route" onchange="handleFieldChange('${service.id}', 'route', this.value)">
-            ${optionsHtml}
-          </select>
+  <div class="mobile-stage">
+    <main class="page-grid">
+      <!-- HERO & LOGO (80% width centered) -->
+      <header class="hero-header">
+        <div class="brand-logo-wrap">
+          <svg class="brand-logo-svg" viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo de Floripa Point">
+            <rect x="2" y="2" width="356" height="116" rx="18" fill="var(--surface-container-low)" stroke="var(--primary-border-warm)" stroke-width="2"/>
+            <!-- Sun & Island Silhouette -->
+            <circle cx="64" cy="48" r="24" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <circle cx="64" cy="44" r="10" fill="var(--primary)"/>
+            <!-- Hercilio Luz Bridge stylized cables -->
+            <path d="M36 66 L52 34 L52 66 M76 34 L76 66 L92 66 M44 66 Q64 46 84 66" fill="none" stroke="var(--on-surface)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Ocean waves -->
+            <path d="M34 76 Q49 71 64 76 T94 76" fill="none" stroke="var(--tertiary)" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M40 84 Q52 80 64 84 T88 84" fill="none" stroke="var(--secondary)" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Wordmark -->
+            <text x="108" y="54" font-family="Cormorant Garamond, serif" font-size="34" font-weight="700" fill="var(--on-surface)" letter-spacing="-0.5">FLORIPA</text>
+            <text x="242" y="54" font-family="Cormorant Garamond, serif" font-size="34" font-weight="600" font-style="italic" fill="var(--primary)">Point</text>
+            <line x1="108" y1="65" x2="328" y2="65" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <text x="108" y="83" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--tertiary)" letter-spacing="1.8">@FLORIPA_POINT · VERANO 2026/2027</text>
+            <text x="108" y="99" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" fill="var(--on-surface-variant)" letter-spacing="0.8">TRASLADOS · EXCURSIONES · BENEFICIOS</text>
+          </svg>
         </div>
-        <div class="field-group">
-          <label class="field-label" for="date-${service.id}">Fecha del traslado</label>
-          <input class="field-control" type="date" id="date-${service.id}" value="${cardData.date}" onchange="handleFieldChange('${service.id}', 'date', this.value)">
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="pax-${service.id}">Pasajeros</label>
-          <select class="field-control" id="pax-${service.id}" onchange="handleFieldChange('${service.id}', 'pax', this.value)">
-            ${paxOptions}
-          </select>
-        </div>
-      </div>
-    `;
-  }
 
-  if (service.type === `parapente`) {
-    const tierOptions = [
-      { value: `1`, label: `1 persona — R$ 450 c/u` },
-      { value: `2`, label: `2 personas — R$ 450 c/u` },
-      { value: `3`, label: `3 personas — R$ 430 c/u` },
-      { value: `4`, label: `4 personas — R$ 430 c/u` },
-      { value: `5+`, label: `5+ personas — A consultar` }
-    ].map(function(opt) {
-      const selected = opt.value === String(cardData.tier) ? `selected` : ``;
-      return `<option value="${opt.value}" ${selected}>${opt.label}</option>`;
-    }).join(``);
+        <span class="season-pill">Cupón Directo · Teté y Martín</span>
+        <h1 class="hero-title">Tu cuponera <em>directa</em> en Florianópolis</h1>
+        <p class="hero-lede">Configurá cada servicio, editá tu consulta si lo necesitás y enviá directo por WhatsApp con reserva transparente.</p>
 
-    const est = computeParapenteEstimate(cardData);
-    const checkedAttr = cardData.gopro ? `checked` : ``;
+        <div class="ornament-rule" aria-hidden="true"><span>◆</span><span>9 Cupones Activos</span><span>◆</span></div>
 
-    return `
-      <div class="controls-grid">
-        <div class="field-group">
-          <label class="field-label" for="date-${service.id}">Fecha deseada</label>
-          <input class="field-control" type="date" id="date-${service.id}" value="${cardData.date}" onchange="handleFieldChange('${service.id}', 'date', this.value)">
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="tier-${service.id}">Tarifa por personas</label>
-          <select class="field-control" id="tier-${service.id}" onchange="handleFieldChange('${service.id}', 'tier', this.value)">
-            ${tierOptions}
-          </select>
-        </div>
-        <label class="checkbox-row" for="gopro-${service.id}">
-          <input type="checkbox" id="gopro-${service.id}" ${checkedAttr} onchange="handleFieldChange('${service.id}', 'gopro', this.checked)">
-          <span class="checkbox-text">Sumar filmación GoPro (+ R$ 100 por persona)</span>
-        </label>
-      </div>
-      <div class="estimate-box">
-        <span class="estimate-label">Estimado vuelo</span>
-        <span class="estimate-value" data-estimate="${service.id}">${est.label}</span>
-      </div>
-    `;
-  }
-
-  if (service.type === `sandboard`) {
-    const est = computeSandboardEstimate(cardData);
-    const safeNames = String(cardData.names || ``).replace(/"/g, `&quot;`);
-    return `
-      <div class="controls-grid">
-        <div class="field-group">
-          <label class="field-label" for="date-${service.id}">Fecha</label>
-          <input class="field-control" type="date" id="date-${service.id}" value="${cardData.date}" onchange="handleFieldChange('${service.id}', 'date', this.value)">
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="pax-${service.id}">Personas</label>
-          <input class="field-control" type="number" min="1" max="30" id="pax-${service.id}" value="${cardData.pax}" oninput="handleFieldChange('${service.id}', 'pax', this.value)">
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="boards-${service.id}">Cantidad de tablas</label>
-          <input class="field-control" type="number" min="1" max="20" id="boards-${service.id}" value="${cardData.boards}" oninput="handleFieldChange('${service.id}', 'boards', this.value)">
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="hours-${service.id}">Horas por tabla</label>
-          <input class="field-control" type="number" min="1" max="8" id="hours-${service.id}" value="${cardData.hours}" oninput="handleFieldChange('${service.id}', 'hours', this.value)">
-        </div>
-        <div class="field-group is-full">
-          <label class="field-label" for="names-${service.id}">Nombres (opcional)</label>
-          <input class="field-control" type="text" id="names-${service.id}" value="${safeNames}" placeholder="Ej. Sofía, Lucas" oninput="handleFieldChange('${service.id}', 'names', this.value)">
-        </div>
-      </div>
-      <div class="estimate-box">
-        <span class="estimate-label">Total alquiler (R$ 40 / h)</span>
-        <span class="estimate-value" data-estimate="${service.id}">${est.label}</span>
-      </div>
-    `;
-  }
-
-  const maxP = service.maxPax || 10;
-  return `
-    <div class="controls-grid">
-      <div class="field-group">
-        <label class="field-label" for="date-${service.id}">Fecha</label>
-        <input class="field-control" type="date" id="date-${service.id}" value="${cardData.date}" onchange="handleFieldChange('${service.id}', 'date', this.value)">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="pax-${service.id}">Personas</label>
-        <input class="field-control" type="number" min="1" max="${maxP}" id="pax-${service.id}" value="${cardData.pax}" oninput="handleFieldChange('${service.id}', 'pax', this.value)">
-      </div>
-    </div>
-  `;
-}
-
-function renderCards() {
-  const feed = document.getElementById(`coupons-feed`);
-  if (!feed) return;
-
-  const visibleServices = SERVICES.filter(function(svc) {
-    return appState.filter === `all` || svc.category === appState.filter;
-  });
-
-  const html = visibleServices.map(function(svc) {
-    const cardData = getCardState(svc);
-    const previewMsg = cardData.manualMessage !== null ? cardData.manualMessage : generateAutoMessage(svc, cardData);
-    const controlsHtml = buildControlsHtml(svc, cardData);
-
-    return `
-      <article class="coupon-card" data-service-id="${svc.id}" data-accent="${svc.accent}">
-        <div class="card-media">
-          <img
-            src="${svc.img}"
-            alt="${svc.title}"
-            loading="lazy"
-            onerror="handleCardImgError(this, '${svc.title}', '${svc.categoryLabel}', '${svc.accent}')"
-          >
-        </div>
-        <div class="card-body">
-          <div class="card-top-row">
-            <span class="cat-badge">${svc.categoryLabel}</span>
-            <span class="price-tag">${svc.priceTag}</span>
+        <!-- Arch Summary Cards -->
+        <section class="arch-summary-row" aria-label="Resumen de beneficios">
+          <div class="arch-card is-featured">
+            <div class="arch-label">Traslados</div>
+            <div class="arch-value">R$ 150</div>
+            <div class="arch-caption">FLN ↔ Canasvieiras</div>
           </div>
+          <div class="arch-card">
+            <div class="arch-label">Parapente</div>
+            <div class="arch-value">R$ 430</div>
+            <div class="arch-caption">3–4 pax c/u</div>
+          </div>
+          <div class="arch-card">
+            <div class="arch-label">Sandboard</div>
+            <div class="arch-value">R$ 40</div>
+            <div class="arch-caption">Tabla / 1 hora</div>
+          </div>
+        </section>
+      </header>
 
-          <h2 class="card-title">${svc.title}</h2>
-          <p class="card-desc">${svc.desc}</p>
+      <!-- 50/50 WhatsApp Dispatch Monitor -->
+      <section class="dispatch-panel" aria-label="Distribución de atención WhatsApp">
+        <div class="dispatch-top">
+          <span class="dispatch-title">Atención repartida 50/50</span>
+          <button type="button" class="dispatch-switch-btn" id="btn-rotate-advisor" onclick="rotateAdvisorManually()">Alternar línea ahora</button>
+        </div>
+        <div class="dispatch-meta" id="dispatch-status-text">
+          Línea asignada para el próximo envío: <strong>+54 9 223 567 8263</strong> (se alterna automáticamente 50/50 con +54 9 342 615 7734 en cada envío).
+        </div>
+      </section>
 
-          <hr class="card-divider">
+      <!-- Category Filters -->
+      <nav class="filter-bar" aria-label="Filtrar servicios">
+        <button type="button" class="filter-pill is-active" data-filter="todos" onclick="filterCoupons('todos', this)">Todos (9)</button>
+        <button type="button" class="filter-pill" data-filter="traslados" onclick="filterCoupons('traslados', this)">Traslados (2)</button>
+        <button type="button" class="filter-pill" data-filter="aventura" onclick="filterCoupons('aventura', this)">Aventura (2)</button>
+        <button type="button" class="filter-pill" data-filter="tours" onclick="filterCoupons('tours', this)">Tours y Gastro (4)</button>
+        <button type="button" class="filter-pill" data-filter="nautica" onclick="filterCoupons('nautica', this)">Náutica y Parques (1)</button>
+      </nav>
 
-          ${controlsHtml}
+      <!-- COUPONS STACK -->
+      <section class="coupons-stack" id="coupons-stack" aria-label="Cupones de servicios">
 
-          <div class="preview-box">
-            <div class="preview-header">
-              <label class="field-label" for="msg-${svc.id}">Vista previa editable del mensaje</label>
-              <button type="button" class="btn-sync-msg" onclick="resetCardMessage('${svc.id}')">Actualizar texto</button>
+        <!-- 1. TRASLADOS AEROPUERTO FLORIPA -->
+        <article class="coupon-card is-highlight" data-category="traslados" id="card-aeropuerto">
+          <div class="coupon-top">
+            <span class="badge-emerald">Traslados Aeropuerto FLN</span>
+            <span class="coupon-price-tag" id="price-tag-aeropuerto">Ref. R$ 150</span>
+          </div>
+          <div class="coupon-header">
+            <h2>Traslados Aeropuerto Floripa</h2>
+            <p>Servicio privado desde o hacia el Aeropuerto Hercílio Luz (FLN) en vehículo Comfort hasta 4 pasajeros. Ideal arribos y salidas de madrugada sin tránsito.</p>
+          </div>
+          <hr class="coupon-divider">
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="aero-ruta">Ruta del traslado</label>
+              <select class="field-select" id="aero-ruta" onchange="updateCardMessage('aeropuerto', true)">
+                <option value="Aeropuerto Floripa - Canasvieiras|150">Aeropuerto Floripa - Canasvieiras (Ref. R$ 150)</option>
+                <option value="Canasvieiras - Aeropuerto Floripa|150">Canasvieiras - Aeropuerto Floripa (Ref. R$ 150)</option>
+                <option value="Aeropuerto Floripa - Ingleses|0">Aeropuerto Floripa - Ingleses (A cotizar)</option>
+                <option value="Ingleses - Aeropuerto Floripa|0">Ingleses - Aeropuerto Floripa (A cotizar)</option>
+                <option value="Aeropuerto Floripa - Jurerê / Jurerê Int.|0">Aeropuerto Floripa - Jurerê / Jurerê Int. (A cotizar)</option>
+                <option value="Jurerê / Jurerê Int. - Aeropuerto Floripa|0">Jurerê / Jurerê Int. - Aeropuerto Floripa (A cotizar)</option>
+                <option value="Aeropuerto Floripa - Ponta das Canas / Lagoinha|0">Aeropuerto Floripa - Ponta das Canas / Lagoinha</option>
+                <option value="Ponta das Canas / Lagoinha - Aeropuerto Floripa|0">Ponta das Canas / Lagoinha - Aeropuerto Floripa</option>
+                <option value="Aeropuerto Floripa - Lagoa / Barra da Lagoa|0">Aeropuerto Floripa - Lagoa / Barra da Lagoa</option>
+                <option value="Aeropuerto Floripa - Campeche / Sur de la Isla|0">Aeropuerto Floripa - Campeche / Sur de la Isla</option>
+                <option value="Aeropuerto Floripa - Bombas / Bombinhas|380">Aeropuerto Floripa - Bombas / Bombinhas (Ref. R$ 380)</option>
+                <option value="Aeropuerto Floripa - Balneário Camboriú|0">Aeropuerto Floripa - Balneário Camboriú (A cotizar)</option>
+              </select>
             </div>
-            <textarea
-              class="preview-textarea"
-              id="msg-${svc.id}"
-              oninput="handleMessageEdit('${svc.id}', this.value)"
-            >${previewMsg}</textarea>
+            <div class="controls-row-2">
+              <div class="field-group">
+                <label class="field-label" for="aero-fecha">Fecha del vuelo</label>
+                <input class="field-input" type="date" id="aero-fecha" value="2026-12-20" onchange="updateCardMessage('aeropuerto', true)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="aero-pax">Pasajeros</label>
+                <select class="field-select" id="aero-pax" onchange="updateCardMessage('aeropuerto', true)">
+                  <option value="1 pasajero">1 pasajero</option>
+                  <option value="2 pasajeros" selected>2 pasajeros</option>
+                  <option value="3 pasajeros">3 pasajeros</option>
+                  <option value="4 pasajeros">4 pasajeros</option>
+                  <option value="5+ pasajeros (consultar van)">5+ pax (van)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="aero-franja">Franja horaria estimada</label>
+              <select class="field-select" id="aero-franja" onchange="updateCardMessage('aeropuerto', true)">
+                <option value="Madrugada (00:00 a 06:00)">Madrugada (00:00 a 06:00 — sin tránsito)</option>
+                <option value="Mañana (06:00 a 12:00)">Mañana (06:00 a 12:00)</option>
+                <option value="Tarde (12:00 a 19:00)" selected>Tarde (12:00 a 19:00)</option>
+                <option value="Noche (19:00 a 00:00)">Noche (19:00 a 00:00)</option>
+              </select>
+            </div>
           </div>
 
-          <button type="button" class="btn-whatsapp" onclick="sendWhatsAppQuery('${svc.id}')">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-            </svg>
-            <span>Enviar consulta por WhatsApp</span>
-          </button>
+          <div class="estimate-box">
+            <span class="estimate-label">Tarifa de referencia</span>
+            <span class="estimate-value" id="est-aeropuerto">R$ 150</span>
+          </div>
 
-          <div class="dispatch-result" data-dispatch="${svc.id}" role="status" aria-live="polite"></div>
+          <div class="field-group">
+            <div class="msg-header">
+              <label class="field-label" for="msg-aeropuerto">Mensaje de consulta editable</label>
+              <button type="button" class="reset-msg-btn" onclick="updateCardMessage('aeropuerto', true)">Restablecer</button>
+            </div>
+            <textarea class="field-textarea" id="msg-aeropuerto" oninput="syncWhatsAppLink('aeropuerto')"></textarea>
+          </div>
+
+          <div class="actions-row">
+            <a class="btn-whatsapp" id="wa-aeropuerto" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend('aeropuerto')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" id="copy-aeropuerto" onclick="copyCardMessage('aeropuerto', this)">Copiar</button>
+          </div>
+          <div class="assigned-line-note">
+            <span>Destinatario 50/50: <strong class="advisor-phone-label">+54 9 223 567 8263</strong></span>
+            <span>Cupón #FP-FLN</span>
+          </div>
+        </article>
+
+        <!-- 2. TRASLADOS TERMINAL RODOVIARIA -->
+        <article class="coupon-card" data-category="traslados" id="card-rodoviaria">
+          <div class="coupon-top">
+            <span class="badge-emerald">Terminal Rodoviária</span>
+            <span class="coupon-price-tag">Rita Maria · Buses</span>
+          </div>
+          <div class="coupon-header">
+            <h2>Traslados Terminal Rodoviária</h2>
+            <p>Conexión directa desde o hacia la Terminal Rita Maria (arribos de buses internacionales y traslados de regreso a la terminal).</p>
+          </div>
+          <hr class="coupon-divider">
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="rodo-ruta">Ruta equivalente Terminal</label>
+              <select class="field-select" id="rodo-ruta" onchange="updateCardMessage('rodoviaria', true)">
+                <option value="Terminal Rodoviária - Canasvieiras">Terminal Rodoviária - Canasvieiras</option>
+                <option value="Canasvieiras - Terminal Rodoviária">Canasvieiras - Terminal Rodoviária</option>
+                <option value="Terminal Rodoviária - Ingleses">Terminal Rodoviária - Ingleses</option>
+                <option value="Ingleses - Terminal Rodoviária">Ingleses - Terminal Rodoviária</option>
+                <option value="Terminal Rodoviária - Jurerê / Jurerê Int.">Terminal Rodoviária - Jurerê / Jurerê Int.</option>
+                <option value="Jurerê / Jurerê Int. - Terminal Rodoviária">Jurerê / Jurerê Int. - Terminal Rodoviária</option>
+                <option value="Terminal Rodoviária - Ponta das Canas / Lagoinha">Terminal Rodoviária - Ponta das Canas / Lagoinha</option>
+                <option value="Ponta das Canas / Lagoinha - Terminal Rodoviária">Ponta das Canas / Lagoinha - Terminal Rodoviária</option>
+                <option value="Terminal Rodoviária - Lagoa / Barra da Lagoa">Terminal Rodoviária - Lagoa / Barra da Lagoa</option>
+                <option value="Terminal Rodoviária - Bombas / Bombinhas">Terminal Rodoviária - Bombas / Bombinhas</option>
+              </select>
+            </div>
+            <div class="controls-row-2">
+              <div class="field-group">
+                <label class="field-label" for="rodo-fecha">Fecha del viaje</label>
+                <input class="field-input" type="date" id="rodo-fecha" value="2026-12-22" onchange="updateCardMessage('rodoviaria', true)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="rodo-pax">Pasajeros</label>
+                <select class="field-select" id="rodo-pax" onchange="updateCardMessage('rodoviaria', true)">
+                  <option value="1 pasajero">1 pasajero</option>
+                  <option value="2 pasajeros" selected>2 pasajeros</option>
+                  <option value="3 pasajeros">3 pasajeros</option>
+                  <option value="4 pasajeros">4 pasajeros</option>
+                  <option value="5+ pasajeros (consultar van)">5+ pax (van)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="rodo-equipaje">Equipaje estimado</label>
+              <select class="field-select" id="rodo-equipaje" onchange="updateCardMessage('rodoviaria', true)">
+                <option value="1 a 2 valijas grandes">1 a 2 valijas grandes</option>
+                <option value="3 a 4 valijas grandes (requiere baúl amplio)">3 a 4 valijas grandes (baúl amplio)</option>
+                <option value="Mochilas / equipaje de mano">Mochilas / equipaje de mano</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="msg-header">
+              <label class="field-label" for="msg-rodoviaria">Mensaje de consulta editable</label>
+              <button type="button" class="reset-msg-btn" onclick="updateCardMessage('rodoviaria', true)">Restablecer</button>
+            </div>
+            <textarea class="field-textarea" id="msg-rodoviaria" oninput="syncWhatsAppLink('rodoviaria')"></textarea>
+          </div>
+
+          <div class="actions-row">
+            <a class="btn-whatsapp" id="wa-rodoviaria" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend('rodoviaria')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" id="copy-rodoviaria" onclick="copyCardMessage('rodoviaria', this)">Copiar</button>
+          </div>
+          <div class="assigned-line-note">
+            <span>Destinatario 50/50: <strong class="advisor-phone-label">+54 9 223 567 8263</strong></span>
+            <span>Cupón #FP-RODO</span>
+          </div>
+        </article>
+
+        <!-- 3. VUELOS EN PARAPENTE -->
+        <article class="coupon-card is-highlight" data-category="aventura" id="card-parapente">
+          <div class="coupon-top">
+            <span class="badge-emerald">OVNI Parapente · Brava / Santinho</span>
+            <span class="coupon-price-tag">Seguro Aventura</span>
+          </div>
+          <div class="coupon-header">
+            <h2>Vuelos en Parapente</h2>
+            <p>Vuelo doble con equipo completo e instructor habilitado (10–15 min en el aire; experiencia total ~2 hs desde las 13:00 h). Horario y playa se confirman la noche anterior según el viento.</p>
+          </div>
+          <hr class="coupon-divider">
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="para-tarifa">Tarifa por cantidad de personas</label>
+              <select class="field-select" id="para-tarifa" onchange="onParapenteTierChange()">
+                <option value="1-2">1-2 personas — R$ 450 por persona</option>
+                <option value="3-4">3-4 personas — R$ 430 por persona</option>
+                <option value="5+">5+ personas — A consultar promoción</option>
+              </select>
+            </div>
+            <div class="controls-row-2">
+              <div class="field-group">
+                <label class="field-label" for="para-pax">Cantidad exacta</label>
+                <select class="field-select" id="para-pax" onchange="onParapentePaxChange()">
+                  <option value="1">1 persona</option>
+                  <option value="2" selected>2 personas</option>
+                  <option value="3">3 personas</option>
+                  <option value="4">4 personas</option>
+                  <option value="5">5 personas</option>
+                  <option value="6">6 personas</option>
+                  <option value="7">7+ personas</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="para-fecha">Fecha preferida</label>
+                <input class="field-input" type="date" id="para-fecha" value="2026-12-23" onchange="updateCardMessage('parapente', true)">
+              </div>
+            </div>
+            <label class="check-card" for="para-gopro">
+              <input type="checkbox" id="para-gopro" onchange="updateCardMessage('parapente', true)">
+              <span>Agregar filmación GoPro (+ R$ 100 por persona)</span>
+            </label>
+          </div>
+
+          <div class="estimate-box">
+            <span class="estimate-label" id="est-label-parapente">Total estimado (2 pax)</span>
+            <span class="estimate-value" id="est-parapente">R$ 900</span>
+          </div>
+
+          <div class="field-group">
+            <div class="msg-header">
+              <label class="field-label" for="msg-parapente">Mensaje de consulta editable</label>
+              <button type="button" class="reset-msg-btn" onclick="updateCardMessage('parapente', true)">Restablecer</button>
+            </div>
+            <textarea class="field-textarea" id="msg-parapente" oninput="syncWhatsAppLink('parapente')"></textarea>
+          </div>
+
+          <div class="actions-row">
+            <a class="btn-whatsapp" id="wa-parapente" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend('parapente')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" id="copy-parapente" onclick="copyCardMessage('parapente', this)">Copiar</button>
+          </div>
+          <div class="assigned-line-note">
+            <span>Destinatario 50/50: <strong class="advisor-phone-label">+54 9 223 567 8263</strong></span>
+            <span>Cupón #FP-OVNI</span>
+          </div>
+        </article>
+
+        <!-- 4. LAGOA SANDBOARD -->
+        <article class="coupon-card" data-category="aventura" id="card-sandboard">
+          <div class="coupon-top">
+            <span class="badge-emerald">Dunas da Lagoa · Av. das Rendeiras 732</span>
+            <span class="coupon-price-tag">R$ 40 / tabla · 1h</span>
+          </div>
+          <div class="coupon-header">
+            <h2>Lagoa Sandboard &amp; Skibunda</h2>
+            <p>Diversión en las dunas de Lagoa da Conceição para adultos y niños (bajada de pie o sentada). Cada tabla puede compartirse entre más de una persona.</p>
+          </div>
+          <hr class="coupon-divider">
+          <div class="controls-grid">
+            <div class="controls-row-2">
+              <div class="field-group">
+                <label class="field-label" for="sand-fecha">Fecha</label>
+                <input class="field-input" type="date" id="sand-fecha" value="2026-12-24" onchange="updateCardMessage('sandboard', true)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sand-horas">Cantidad de horas</label>
+                <select class="field-select" id="sand-horas" onchange="updateCardMessage('sandboard', true)">
+                  <option value="1" selected>1 hora</option>
+                  <option value="2">2 horas</option>
+                  <option value="3">3 horas</option>
+                  <option value="4">4 horas</option>
+                </select>
+              </div>
+            </div>
+            <div class="controls-row-2">
+              <div class="field-group">
+                <label class="field-label" for="sand-tablas">Cantidad de tablas</label>
+                <select class="field-select" id="sand-tablas" onchange="updateCardMessage('sandboard', true)">
+                  <option value="1">1 tabla</option>
+                  <option value="2" selected>2 tablas</option>
+                  <option value="3">3 tablas</option>
+                  <option value="4">4 tablas</option>
+                  <option value="5">5 tablas</option>
+                  <option value="6">6 tablas</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sand-pax">Personas</label>
+                <select class="field-select" id="sand-pax" onchange="updateCardMessage('sandboard', true)">
+                  <option value="1 persona">1 persona</option>
+                  <option value="2 personas" selected>2 personas</option>
+                  <option value="3 personas">3 personas</option>
+                  <option value="4 personas">4 personas</option>
+                  <option value="5 personas">5 personas</option>
+                  <option value="6+ personas">6+ personas</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sand-nombres">Nombres (opcional para agilizar reserva)</label>
+              <input class="field-input" type="text" id="sand-nombres" placeholder="Ej: Lucía, Mateo y Sofi" oninput="updateCardMessage('sandboard', true)">
+            </div>
+          </div>
+
+          <div class="estimate-box">
+            <span class="estimate-label" id="est-label-sandboard">Alquiler estimado (2 tablas × 1h)</span>
+            <span class="estimate-value" id="est-sandboard">R$ 80</span>
+          </div>
+
+          <div class="field-group">
+            <div class="msg-header">
+              <label class="field-label" for="msg-sandboard">Mensaje de consulta editable</label>
+              <button type="button" class="reset-msg-btn" onclick="updateCardMessage('sandboard', true)">Restablecer</button>
+            </div>
+            <textarea class="field-textarea" id="msg-sandboard" oninput="syncWhatsAppLink('sandboard')"></textarea>
+          </div>
+
+          <div class="actions-row">
+            <a class="btn-whatsapp" id="wa-sandboard" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend('sandboard')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" id="copy-sandboard" onclick="copyCardMessage('sandboard', this)">Copiar</button>
+          </div>
+          <div class="assigned-line-note">
+            <span>Destinatario 50/50: <strong class="advisor-phone-label">+54 9 223 567 8263</strong></span>
+            <span>Cupón #FP-SAND</span>
+          </div>
+        </article>
+
+        <!-- 5. PLAYAS TOUR -->
+        <article class="coupon-card" data-category="tours" id="card-playas">
+          <div class="coupon-top">
+            <span class="badge-emerald">Tour Privado 8 hs</span>
+            <span class="coupon-price-tag">Sillas y conservadora</span>
+          </div>
+          <div class="coupon-header">
+            <h2>Playas Tour Privado</h2>
+            <p>Jornada completa de 8 horas en vehículo Comfort (hasta 4 pax) con sillas de playa y conservadora incluidas. Circuitos optimizados por zona para evitar demoras de tránsito.</p>
+          </div>
+          <hr class="coupon-divider">
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="playas-mod">Circuito / Modalidad</label>
+              <select class="field-select" id="playas-mod" onchange="updateCardMessage('playas', true)">
+                <option value="Circuito Norte (Lagoinha, Ponta das Canas, Canasvieiras y Jurerê)">Circuito Norte (Lagoinha, Ponta das Canas, Canasvieiras y Jurerê)</option>
+                <option value="Circuito Este (Joaquina, Praia Mole y Barra da Lagoa)">Circuito Este (Joaquina, Praia Mole y Barra da Lagoa)</option>
+                <option value="Circuito Sur (Campeche, Armação y Pântano do Sul)">Circuito Sur (Campeche, Armação y Pântano do Sul)</option>
+                <option value="Recorrido personalizado a coordinar">Recorrido personalizado a coordinar</option>
+              </select>
+            </div>
+            <div class="controls-row-2">
+              <div class="field-group">
+                <label class="field-label" for="playas-fecha">Fecha deseada</label>
+                <input class="field-input" type="date" id="playas-fecha" value="2026-12-26" onchange="updateCardMessage('playas', true)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="playas-pax">Personas</label>
+                <select class="field-select" id="playas-pax" onchange="updateCardMessage('playas', true)">
+                  <option value="2 personas">2 personas</option>
+                  <option value="3 personas">3 personas</option>
+                  <option value="4 personas" selected>4 personas (auto completo)</option>
+                  <option value="5+ personas (consultar van)">5+ personas (consultar van)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="estimate-box">
+            <span class="estimate-label">Referencia promo hasta 15/12</span>
+            <span class="estimate-value">R$ 550 / vehículo</span>
+          </div>
+
+          <div class="field-group">
+            <div class="msg-header">
+              <label class="field-label" for="msg-playas">Mensaje de consulta editable</label>
+              <button type="button" class="reset-msg-btn" onclick="updateCardMessage('playas', true)">Restablecer</button>
+            </div>
+            <textarea class="field-textarea" id="msg-playas" oninput="syncWhatsAppLink('playas')"></textarea>
+          </div>
+
+          <div class="actions-row">
+            <a class="btn-whatsapp" id="wa-playas" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend('playas')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" id="copy-playas" onclick="copyCardMessage('playas', this)">Copiar</button>
+          </div>
+          <div class="assigned-line-note">
+            <span>Destinatario 50/50: <strong class="advisor-phone-label">+54 9 223 567 8263</strong></span>
+            <span>Cupón #FP-PLAYA</span>
+          </div>
+        </article>
+
+        <!-- 6. TOUR 3 SHOPPINGS FLORIPA -->
+        <article class="coupon-card" data-category="tours" id="card-shopping">
+          <div class="coupon-top">
+            <span class="badge-brass">Compras · Con espera</span>
+            <span class="coupon-price-tag">Floripa · Villa Romana · Continente</span>
+          </div>
+          <div class="coupon-header">
+            <h2>Tour 3 Shoppings Floripa</h2>
+            <p>Salida privada desde tu alojamiento para recorrer cómodamente los tres shoppings principales sin preocuparte por estacionamiento ni equipaje.</p>
+          </div>
+          <hr class="coupon-divider">
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="shop-mod">Modalidad de compras</label>
+              <select class="field-select" id="shop-mod" onchange="updateCardMessage('shopping', true)">
+                <option value="Tour 3 Shoppings Completo (Floripa, Villa Romana y Continente)">Tour 3 Shoppings Completo</option>
+                <option value="Circuito Isla (Floripa Shopping + Villa Romana)">Circuito Isla (Floripa + Villa Romana)</option>
+                <option value="Continente Shopping ida y vuelta con espera">Continente Shopping (ida y vuelta con espera)</option>
+              </select>
+            </div>
+            <div class="controls-row-2">
+              <div class="field-group">
+                <label class="field-label" for="shop-fecha">Fecha estimada</label>
+                <input class="field-input" type="date" id="shop-fecha" value="2026-12-27" onchange="updateCardMessage('shopping', true)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="shop-pax">Personas</label>
+                <select class="field-select" id="shop-pax" onchange="updateCardMessage('shopping', true)">
+                  <option value="1-2 personas">1-2 personas</option>
+                  <option value="3-4 personas" selected>3-4 personas</option>
+                  <option value="5+ personas (van)">5+ personas (van)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="msg-header">
+              <label class="field-label" for="msg-shopping">Mensaje de consulta editable</label>
+              <button type="button" class="reset-msg-btn" onclick="updateCardMessage('shopping', true)">Restablecer</button>
+            </div>
+            <textarea class="field-textarea" id="msg-shopping" oninput="syncWhatsAppLink('shopping')"></textarea>
+          </div>
+
+          <div class="actions-row">
+            <a class="btn-whatsapp" id="wa-shopping" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend('shopping')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" id="copy-shopping" onclick="copyCardMessage('shopping', this)">Copiar</button>
+          </div>
+          <div class="assigned-line-note">
+            <span>Destinatario 50/50: <strong class="advisor-phone-label">+54 9 223 567 8263</strong></span>
+            <span>Cupón #FP-SHOP</span>
+          </div>
+        </article>
+
+        <!-- 7. CITY TOUR FLORIANÓPOLIS / CAMBORIÚ -->
+        <article class="coupon-card" data-category="tours" id="card-citytour">
+          <div class="coupon-top">
+            <span class="badge-brass">City Tour</span>
+            <span class="coupon-price-tag">Florianópolis · Camboriú</span>
+          </div>
+          <div class="coupon-header">
+            <h2>City Tour Floripa &amp; Camboriú</h2>
+            <p>Recorré el centro histórico, puentes y miradores de Florianópolis, o sumate a un día completo en Balneário Camboriú con traslado ida y vuelta.</p>
+          </div>
+          <hr class="coupon-divider">
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="city-mod">Modalidad del City Tour</label>
+              <select class="field-select" id="city-mod" onchange="updateCardMessage('citytour', true)">
+                <option value="City Tour Florianópolis (Centro, Puentes y Miradores)">City Tour Florianópolis</option>
+                <option value="City Tour Balneário Camboriú (Ida y vuelta con espera)">City Tour Balneário Camboriú</option>
+                <option value="Combinado Santo Antônio de Lisboa + Centro + Lagoa">Santo Antônio de Lisboa + Centro + Lagoa</option>
+              </select>
+            </div>
+            <div class="controls-row-2">
+              <div class="field-group">
+                <label class="field-label" for="city-fecha">Fecha estimada</label>
+                <input class="field-input" type="date" id="city-fecha" value="2026-12-28" onchange="updateCardMessage('citytour', true)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="city-pax">Personas</label>
+                <select class="field-select" id="city-pax" onchange="updateCardMessage('citytour', true)">
+                  <option value="1-2 personas" selected>1-2 personas</option>
+                  <option value="3-4 personas">3-4 personas</option>
+                  <option value="5+ personas (van)">5+ personas (van)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="msg-header">
+              <label class="field-label" for="msg-citytour">Mensaje de consulta editable</label>
+              <button type="button" class="reset-msg-btn" onclick="updateCardMessage('citytour', true)">Restablecer</button>
+            </div>
+            <textarea class="field-textarea" id="msg-citytour" oninput="syncWhatsAppLink('citytour')"></textarea>
+          </div>
+
+          <div class="actions-row">
+            <a class="btn-whatsapp" id="wa-citytour" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend('citytour')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" id="copy-citytour" onclick="copyCardMessage('citytour', this)">Copiar</button>
+          </div>
+          <div class="assigned-line-note">
+            <span>Destinatario 50/50: <strong class="advisor-phone-label">+54 9 223 567 8263</strong></span>
+            <span>Cupón #FP-CITY</span>
+          </div>
+        </article>
+
+        <!-- 8. CIRCUITO GASTRONÓMICO -->
+        <article class="coupon-card" data-category="tours" id="card-gastronomia">
+          <div class="coupon-top">
+            <span class="badge-emerald">Circuito Gastronómico Lagoinha</span>
+            <span class="coupon-price-tag">10% OFF / Caipirinha</span>
+          </div>
+          <div class="coupon-header">
+            <h2>Rancho do Pescador — Cupón</h2>
+            <p>Restaurante de playa de frutos del mar en Lagoinha (Norte de la Isla). Sin reserva previa obligatoria; solicitá tu cupón digital para obtener caipirinha de cortesía o 10% OFF.</p>
+          </div>
+          <hr class="coupon-divider">
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="gastro-beneficio">Beneficio a solicitar</label>
+              <select class="field-select" id="gastro-beneficio" onchange="updateCardMessage('gastronomia', true)">
+                <option value="Caipirinha de cortesía (cupón Floripa Point)">Caipirinha de cortesía</option>
+                <option value="10% OFF en consumo (cupón Floripa Point)">10% OFF en consumo</option>
+              </select>
+            </div>
+            <div class="controls-row-2">
+              <div class="field-group">
+                <label class="field-label" for="gastro-fecha">Fecha de visita</label>
+                <input class="field-input" type="date" id="gastro-fecha" value="2026-12-29" onchange="updateCardMessage('gastronomia', true)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="gastro-pax">Comensales</label>
+                <select class="field-select" id="gastro-pax" onchange="updateCardMessage('gastronomia', true)">
+                  <option value="2 personas" selected>2 personas</option>
+                  <option value="3 personas">3 personas</option>
+                  <option value="4 personas">4 personas</option>
+                  <option value="5-6 personas">5-6 personas</option>
+                  <option value="7+ personas">7+ personas</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="gastro-turno">Turno preferido</label>
+              <select class="field-select" id="gastro-turno" onchange="updateCardMessage('gastronomia', true)">
+                <option value="Almuerzo frente al mar">Almuerzo frente al mar</option>
+                <option value="Tarde / Sunset">Tarde / Sunset</option>
+                <option value="Cena">Cena</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="msg-header">
+              <label class="field-label" for="msg-gastronomia">Mensaje de consulta editable</label>
+              <button type="button" class="reset-msg-btn" onclick="updateCardMessage('gastronomia', true)">Restablecer</button>
+            </div>
+            <textarea class="field-textarea" id="msg-gastronomia" oninput="syncWhatsAppLink('gastronomia')"></textarea>
+          </div>
+
+          <div class="actions-row">
+            <a class="btn-whatsapp" id="wa-gastronomia" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend('gastronomia')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" id="copy-gastronomia" onclick="copyCardMessage('gastronomia', this)">Copiar</button>
+          </div>
+          <div class="assigned-line-note">
+            <span>Destinatario 50/50: <strong class="advisor-phone-label">+54 9 223 567 8263</strong></span>
+            <span>Cupón #FP-GASTRO</span>
+          </div>
+        </article>
+
+        <!-- 9. PASEOS NÁUTICOS, PARQUES Y EVENTOS -->
+        <article class="coupon-card" data-category="nautica" id="card-nautica">
+          <div class="coupon-top">
+            <span class="badge-emerald">Náutica · Parques · Eventos</span>
+            <span class="coupon-price-tag">Operadores aliados</span>
+          </div>
+          <div class="coupon-header">
+            <h2>Paseos Náuticos, Parques y Vans</h2>
+            <p>Consultá disponibilidad, cupos y tarifas de temporada para paseos en barco y lancha, parques temáticos o vans ejecutivas de 15 pax para recitales y eventos.</p>
+          </div>
+          <hr class="coupon-divider">
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="naut-exp">Experiencia del catálogo</label>
+              <select class="field-select" id="naut-exp" onchange="updateCardMessage('nautica', true)">
+                <option value="Ilha do Campeche (Paseo náutico)">Ilha do Campeche (Paseo náutico)</option>
+                <option value="Barco Pirata (Canasvieiras / Centro hacia Ilha de Anhatomirim)">Barco Pirata hacia Ilha de Anhatomirim</option>
+                <option value="Ilha do Francês en lancha rápida con snorkel y kayak">Ilha do Francês en lancha rápida (snorkel/kayak)</option>
+                <option value="Alquiler de lancha privada (Jurerê / Canasvieiras / Barra da Lagoa)">Alquiler de lancha privada (4 u 8 hs)</option>
+                <option value="Alquiler de motos de agua">Alquiler de motos de agua</option>
+                <option value="Beto Carrero World (Penha)">Beto Carrero World — Penha</option>
+                <option value="Oceanic Aquarium (Balneário Camboriú)">Oceanic Aquarium — Balneário Camboriú</option>
+                <option value="Traslado en Van Ejecutiva 15 pax para eventos / shows (048 Turismo)">Van Ejecutiva 15 pax para eventos / shows</option>
+              </select>
+            </div>
+            <div class="controls-row-2">
+              <div class="field-group">
+                <label class="field-label" for="naut-mod">Modalidad</label>
+                <select class="field-select" id="naut-mod" onchange="updateCardMessage('nautica', true)">
+                  <option value="Solo experiencia / entrada">Solo experiencia / entrada</option>
+                  <option value="Experiencia + traslado ida y vuelta">Con traslado ida y vuelta</option>
+                  <option value="Jornada 4 horas">Jornada 4 horas</option>
+                  <option value="Jornada 8 horas">Jornada 8 horas</option>
+                  <option value="Pasaporte 2 días">Pasaporte 2 días</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="naut-pax">Personas</label>
+                <select class="field-select" id="naut-pax" onchange="updateCardMessage('nautica', true)">
+                  <option value="1-2 personas" selected>1-2 personas</option>
+                  <option value="3-4 personas">3-4 personas</option>
+                  <option value="5-8 personas">5-8 personas</option>
+                  <option value="9-15 personas (grupo / van)">9-15 personas (grupo)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="naut-fecha">Fecha estimada</label>
+              <input class="field-input" type="date" id="naut-fecha" value="2027-01-05" onchange="updateCardMessage('nautica', true)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="msg-header">
+              <label class="field-label" for="msg-nautica">Mensaje de consulta editable</label>
+              <button type="button" class="reset-msg-btn" onclick="updateCardMessage('nautica', true)">Restablecer</button>
+            </div>
+            <textarea class="field-textarea" id="msg-nautica" oninput="syncWhatsAppLink('nautica')"></textarea>
+          </div>
+
+          <div class="actions-row">
+            <a class="btn-whatsapp" id="wa-nautica" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend('nautica')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" id="copy-nautica" onclick="copyCardMessage('nautica', this)">Copiar</button>
+          </div>
+          <div class="assigned-line-note">
+            <span>Destinatario 50/50: <strong class="advisor-phone-label">+54 9 223 567 8263</strong></span>
+            <span>Cupón #FP-EXP</span>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer-card">
+        <h3>Floripa Point — Florianópolis, Brasil</h3>
+        <p>Cuponera digital móvil 9:16 para turistas hispanohablantes (Temporada 2026/2027). Confirmación directa con Teté y Martín sin cargos ocultos.</p>
+        <div class="footer-contacts">
+          <span>Instagram @floripa_point</span>
+          <span>·</span>
+          <span>WhatsApp +54 9 223 567 8263</span>
+          <span>·</span>
+          <span>WhatsApp +54 9 342 615 7734</span>
         </div>
-      </article>
-    `;
-  }).join(``);
+        <p>Fuentes de catálogo y tarifas: acuerdos comerciales Floripa Point 2026/2027, OVNI Parapente, Lagoa Sandboard y red de traslados locales.</p>
+      </footer>
+    </main>
+  </div>
 
-  feed.innerHTML = html;
-}
+  <api-shim></api-shim>
+  <script>
+    const ADVISORS = [
+      { phone: `5492235678263`, display: `+54 9 223 567 8263` },
+      { phone: `5493426157734`, display: `+54 9 342 615 7734` }
+    ];
 
-function handleFieldChange(serviceId, fieldName, value) {
-  const svc = SERVICES.find(function(s) { return s.id === serviceId; });
-  if (!svc) return;
+    const CARD_IDS = [
+      `aeropuerto`,
+      `rodoviaria`,
+      `parapente`,
+      `sandboard`,
+      `playas`,
+      `shopping`,
+      `citytour`,
+      `gastronomia`,
+      `nautica`
+    ];
 
-  const cardData = getCardState(svc);
-  cardData[fieldName] = value;
-  cardData.manualMessage = null;
+    let appState = {
+      advisorIndex: Math.random() < 0.5 ? 0 : 1,
+      sendCount: 0,
+      activeFilter: `todos`
+    };
 
-  if (svc.type === `parapente`) {
-    const estEl = document.querySelector(`[data-estimate="${serviceId}"]`);
-    if (estEl) {
-      estEl.textContent = computeParapenteEstimate(cardData).label;
+    function formatDateEs(isoDate) {
+      if (!isoDate || !isoDate.includes(`-`)) return `a definir`;
+      const parts = isoDate.split(`-`);
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
     }
-  } else if (svc.type === `sandboard`) {
-    const estEl = document.querySelector(`[data-estimate="${serviceId}"]`);
-    if (estEl) {
-      estEl.textContent = computeSandboardEstimate(cardData).label;
+
+    function getCurrentAdvisor() {
+      const idx = appState.advisorIndex % ADVISORS.length;
+      return ADVISORS[idx];
     }
-  }
 
-  const textarea = document.querySelector(`[data-service-id="${serviceId}"] textarea`);
-  if (textarea) {
-    textarea.value = generateAutoMessage(svc, cardData);
-  }
-
-  saveState();
-}
-
-function handleMessageEdit(serviceId, text) {
-  const svc = SERVICES.find(function(s) { return s.id === serviceId; });
-  if (!svc) return;
-  const cardData = getCardState(svc);
-  cardData.manualMessage = text;
-  saveState();
-}
-
-function resetCardMessage(serviceId) {
-  const svc = SERVICES.find(function(s) { return s.id === serviceId; });
-  if (!svc) return;
-  const cardData = getCardState(svc);
-  cardData.manualMessage = null;
-  const textarea = document.querySelector(`[data-service-id="${serviceId}"] textarea`);
-  if (textarea) {
-    textarea.value = generateAutoMessage(svc, cardData);
-  }
-  saveState();
-}
-
-function copyTextToClipboard(text) {
-  if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
-    navigator.clipboard.writeText(text).catch(function() {
-      fallbackCopy(text);
-    });
-  } else {
-    fallbackCopy(text);
-  }
-}
-
-function fallbackCopy(text) {
-  const temp = document.createElement(`textarea`);
-  temp.value = text;
-  temp.style.position = `fixed`;
-  temp.style.opacity = `0`;
-  document.body.appendChild(temp);
-  temp.select();
-  try {
-    document.execCommand(`copy`);
-  } catch (err) {
-    // Clipboard fallback ignored if blocked
-  }
-  document.body.removeChild(temp);
-}
-
-function sendWhatsAppQuery(serviceId) {
-  const svc = SERVICES.find(function(s) { return s.id === serviceId; });
-  if (!svc) return;
-
-  const cardEl = document.querySelector(`[data-service-id="${serviceId}"]`);
-  if (!cardEl) return;
-
-  const textarea = cardEl.querySelector(`textarea`);
-  const message = textarea ? textarea.value : generateAutoMessage(svc, getCardState(svc));
-
-  // 50/50 random assignment between the two Floripa Point WhatsApp numbers
-  const chosenIndex = Math.random() < 0.5 ? 0 : 1;
-  const assigned = WHATSAPP_NUMBERS[chosenIndex];
-
-  copyTextToClipboard(message);
-
-  appState.sentCount += 1;
-  updateCounterDisplay();
-  saveState();
-
-  const dispatchBox = cardEl.querySelector(`[data-dispatch="${serviceId}"]`);
-  if (dispatchBox) {
-    const encoded = encodeURIComponent(message);
-    dispatchBox.classList.add(`is-visible`);
-    dispatchBox.innerHTML = `
-      <p class="dispatch-title">Consulta lista · Asignación aleatoria 50/50</p>
-      <p class="dispatch-detail">
-        Tu mensaje fue copiado al portapapeles. Asesor asignado:
-        <span class="dispatch-mono">${assigned.formatted}</span><br>
-        Destino directo para celular y PC:
-        <span class="dispatch-mono">wa.me/${assigned.raw}?text=${encoded.slice(0, 36)}…</span>
-      </p>
-    `;
-  }
-}
-
-function handleResetAll(btn) {
-  if (!btn) return;
-  if (btn.dataset.armed !== `true`) {
-    btn.dataset.armed = `true`;
-    btn.textContent = `Confirmar reinicio`;
-    return;
-  }
-  btn.dataset.armed = `false`;
-  btn.textContent = `Reiniciar todo`;
-
-  appState = {
-    filter: `all`,
-    sentCount: 0,
-    cards: {}
-  };
-  updateFilterButtons();
-  updateCounterDisplay();
-  renderCards();
-  saveState();
-}
-
-async function initApp() {
-  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-    try {
-      const saved = await window.notebookAppApi.getAppState();
-      if (saved && typeof saved === `object`) {
-        if (typeof saved.filter === `string`) appState.filter = saved.filter;
-        if (typeof saved.sentCount === `number`) appState.sentCount = saved.sentCount;
-        if (saved.cards && typeof saved.cards === `object`) appState.cards = saved.cards;
+    function updateAdvisorDisplays() {
+      const advisor = getCurrentAdvisor();
+      const statusEl = document.getElementById(`dispatch-status-text`);
+      if (statusEl) {
+        statusEl.innerHTML = `Línea asignada para el próximo envío: <strong>${advisor.display}</strong> (rotación 50/50 · envíos en sesión: ${appState.sendCount}).`;
       }
-    } catch (err) {
-      // Proceed with defaults if state fails to load
+      const labels = document.querySelectorAll(`.advisor-phone-label`);
+      labels.forEach(function (lbl) {
+        lbl.textContent = advisor.display;
+      });
+      CARD_IDS.forEach(function (cardId) {
+        syncWhatsAppLink(cardId);
+      });
     }
-  }
 
-  updateFilterButtons();
-  updateCounterDisplay();
-  renderCards();
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors outside host environment
+      }
+    }
 
-  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
-    window.notebookAppApi.notifyAppReady();
-  }
-}
+    function rotateAdvisorManually() {
+      appState.advisorIndex = (appState.advisorIndex + 1) % ADVISORS.length;
+      updateAdvisorDisplays();
+      persistState();
+    }
 
-document.addEventListener(`DOMContentLoaded`, initApp);
-</script>
+    function handleWhatsAppSend(cardId) {
+      syncWhatsAppLink(cardId);
+      setTimeout(function () {
+        appState.advisorIndex = (appState.advisorIndex + 1) % ADVISORS.length;
+        appState.sendCount += 1;
+        updateAdvisorDisplays();
+        persistState();
+      }, 120);
+    }
+
+    function buildMessage(cardId) {
+      if (cardId === `aeropuerto`) {
+        const rutaRaw = (document.getElementById(`aero-ruta`) || {}).value || `Aeropuerto Floripa - Canasvieiras|150`;
+        const parts = rutaRaw.split(`|`);
+        const ruta = parts[0];
+        const refPrice = Number(parts[1] || 0);
+        const fecha = formatDateEs((document.getElementById(`aero-fecha`) || {}).value);
+        const pax = (document.getElementById(`aero-pax`) || {}).value || `2 pasajeros`;
+        const franja = (document.getElementById(`aero-franja`) || {}).value || `Tarde`;
+        const priceTxt = refPrice > 0 ? `R$ ${refPrice}` : `A cotizar`;
+
+        const tagEl = document.getElementById(`price-tag-aeropuerto`);
+        if (tagEl) tagEl.textContent = refPrice > 0 ? `Ref. R$ ${refPrice}` : `A cotizar`;
+        const estEl = document.getElementById(`est-aeropuerto`);
+        if (estEl) estEl.textContent = priceTxt;
+
+        return `¡Hola Floripa Point! Quiero consultar disponibilidad para un Traslado Aeropuerto Floripa:\n• Ruta: ${ruta}\n• Fecha: ${fecha}\n• Pasajeros: ${pax}\n• Franja horaria: ${franja}\n• Tarifa de referencia: ${priceTxt}\n(Cupón #FP-FLN)`;
+      }
+
+      if (cardId === `rodoviaria`) {
+        const ruta = (document.getElementById(`rodo-ruta`) || {}).value || `Terminal Rodoviária - Canasvieiras`;
+        const fecha = formatDateEs((document.getElementById(`rodo-fecha`) || {}).value);
+        const pax = (document.getElementById(`rodo-pax`) || {}).value || `2 pasajeros`;
+        const equipaje = (document.getElementById(`rodo-equipaje`) || {}).value || `1 a 2 valijas grandes`;
+        return `¡Hola Floripa Point! Quiero consultar un Traslado Terminal Rodoviária:\n• Ruta: ${ruta}\n• Fecha: ${fecha}\n• Pasajeros: ${pax}\n• Equipaje: ${equipaje}\n(Cupón #FP-RODO)`;
+      }
+
+      if (cardId === `parapente`) {
+        const tier = (document.getElementById(`para-tarifa`) || {}).value || `1-2`;
+        const pax = Number((document.getElementById(`para-pax`) || {}).value || 2);
+        const fecha = formatDateEs((document.getElementById(`para-fecha`) || {}).value);
+        const gopro = Boolean((document.getElementById(`para-gopro`) || {}).checked);
+        const estLabel = document.getElementById(`est-label-parapente`);
+        const estVal = document.getElementById(`est-parapente`);
+
+        let tierText = `1-2 personas (R$ 450 por persona)`;
+        let unitFlight = 450;
+        if (tier === `3-4`) {
+          tierText = `3-4 personas (R$ 430 por persona)`;
+          unitFlight = 430;
+        } else if (tier === `5+`) {
+          tierText = `5+ personas (A consultar promoción grupal)`;
+          unitFlight = 0;
+        }
+
+        const goproText = gopro ? `Sí, agregar filmación GoPro (+ R$ 100 por persona)` : `No, solo vuelo doble`;
+        if (unitFlight > 0) {
+          const total = (unitFlight + (gopro ? 100 : 0)) * pax;
+          if (estLabel) estLabel.textContent = `Total estimado (${pax} ${pax === 1 ? `persona` : `personas`})`;
+          if (estVal) estVal.textContent = `R$ ${total}`;
+        } else {
+          if (estLabel) estLabel.textContent = `Grupo 5+ personas`;
+          if (estVal) estVal.textContent = gopro ? `Consultar + GoPro` : `Consultar promo`;
+        }
+
+        const totalLine = unitFlight > 0
+          ? `R$ ${(unitFlight + (gopro ? 100 : 0)) * pax}`
+          : `Promoción grupal a consultar`;
+
+        return `¡Hola Floripa Point! Quiero consultar por Vuelos en Parapente (OVNI Parapente):\n• Tarifa seleccionada: ${tierText}\n• Cantidad de personas: ${pax}\n• Fecha preferida: ${fecha}\n• Filmación GoPro: ${goproText}\n• Estimado referencia: ${totalLine}\n(Cupón #FP-OVNI)`;
+      }
+
+      if (cardId === `sandboard`) {
+        const fecha = formatDateEs((document.getElementById(`sand-fecha`) || {}).value);
+        const horas = Number((document.getElementById(`sand-horas`) || {}).value || 1);
+        const tablas = Number((document.getElementById(`sand-tablas`) || {}).value || 2);
+        const pax = (document.getElementById(`sand-pax`) || {}).value || `2 personas`;
+        const nombres = ((document.getElementById(`sand-nombres`) || {}).value || ``).trim();
+        const total = tablas * horas * 40;
+
+        const estLabel = document.getElementById(`est-label-sandboard`);
+        if (estLabel) estLabel.textContent = `Alquiler estimado (${tablas} ${tablas === 1 ? `tabla` : `tablas`} × ${horas}h)`;
+        const estVal = document.getElementById(`est-sandboard`);
+        if (estVal) estVal.textContent = `R$ ${total}`;
+
+        const nombresLine = nombres ? `\n• Nombres participantes: ${nombres}` : ``;
+        return `¡Hola Floripa Point! Quiero consultar disponibilidad para Lagoa Sandboard:\n• Fecha: ${fecha}\n• Duración: ${horas} ${horas === 1 ? `hora` : `horas`}\n• Cantidad de tablas: ${tablas} ${tablas === 1 ? `tabla` : `tablas`} (R$ 40 c/u por hora)\n• Cantidad de personas: ${pax}${nombresLine}\n• Estimado alquiler: R$ ${total}\n(Cupón #FP-SAND)`;
+      }
+
+      if (cardId === `playas`) {
+        const mod = (document.getElementById(`playas-mod`) || {}).value || `Circuito Norte`;
+        const fecha = formatDateEs((document.getElementById(`playas-fecha`) || {}).value);
+        const pax = (document.getElementById(`playas-pax`) || {}).value || `4 personas`;
+        return `¡Hola Floripa Point! Quiero consultar por el Playas Tour Privado (8 hs con sillas y conservadora):\n• Modalidad / Zona: ${mod}\n• Fecha: ${fecha}\n• Personas: ${pax}\n(Cupón #FP-PLAYA)`;
+      }
+
+      if (cardId === `shopping`) {
+        const mod = (document.getElementById(`shop-mod`) || {}).value || `Tour 3 Shoppings Completo`;
+        const fecha = formatDateEs((document.getElementById(`shop-fecha`) || {}).value);
+        const pax = (document.getElementById(`shop-pax`) || {}).value || `3-4 personas`;
+        return `¡Hola Floripa Point! Quiero consultar por el Tour 3 Shoppings Floripa:\n• Modalidad: ${mod}\n• Fecha: ${fecha}\n• Personas: ${pax}\n(Cupón #FP-SHOP)`;
+      }
+
+      if (cardId === `citytour`) {
+        const mod = (document.getElementById(`city-mod`) || {}).value || `City Tour Florianópolis`;
+        const fecha = formatDateEs((document.getElementById(`city-fecha`) || {}).value);
+        const pax = (document.getElementById(`city-pax`) || {}).value || `1-2 personas`;
+        return `¡Hola Floripa Point! Quiero consultar disponibilidad para City Tour:\n• Modalidad: ${mod}\n• Fecha: ${fecha}\n• Personas: ${pax}\n(Cupón #FP-CITY)`;
+      }
+
+      if (cardId === `gastronomia`) {
+        const beneficio = (document.getElementById(`gastro-beneficio`) || {}).value || `Caipirinha de cortesía`;
+        const fecha = formatDateEs((document.getElementById(`gastro-fecha`) || {}).value);
+        const pax = (document.getElementById(`gastro-pax`) || {}).value || `2 personas`;
+        const turno = (document.getElementById(`gastro-turno`) || {}).value || `Almuerzo frente al mar`;
+        return `¡Hola Floripa Point! Quiero activar mi cupón del Circuito Gastronómico (Rancho do Pescador - Lagoinha):\n• Beneficio elegido: ${beneficio}\n• Fecha estimada: ${fecha}\n• Turno: ${turno}\n• Comensales: ${pax}\n(Cupón #FP-GASTRO)`;
+      }
+
+      if (cardId === `nautica`) {
+        const exp = (document.getElementById(`naut-exp`) || {}).value || `Ilha do Campeche`;
+        const mod = (document.getElementById(`naut-mod`) || {}).value || `Solo experiencia / entrada`;
+        const pax = (document.getElementById(`naut-pax`) || {}).value || `1-2 personas`;
+        const fecha = formatDateEs((document.getElementById(`naut-fecha`) || {}).value);
+        return `¡Hola Floripa Point! Quiero consultar cupos y tarifa vigente para:\n• Experiencia: ${exp}\n• Modalidad: ${mod}\n• Fecha: ${fecha}\n• Personas: ${pax}\n(Cupón #FP-EXP)`;
+      }
+
+      return `¡Hola Floripa Point! Quiero hacer una consulta desde la cuponera digital.`;
+    }
+
+    function onParapenteTierChange() {
+      const tierEl = document.getElementById(`para-tarifa`);
+      const paxEl = document.getElementById(`para-pax`);
+      if (tierEl && paxEl) {
+        const tier = tierEl.value;
+        const currentPax = Number(paxEl.value);
+        if (tier === `1-2` && currentPax > 2) paxEl.value = `2`;
+        if (tier === `3-4` && (currentPax < 3 || currentPax > 4)) paxEl.value = `3`;
+        if (tier === `5+` && currentPax < 5) paxEl.value = `5`;
+      }
+      updateCardMessage(`parapente`, true);
+    }
+
+    function onParapentePaxChange() {
+      const tierEl = document.getElementById(`para-tarifa`);
+      const paxEl = document.getElementById(`para-pax`);
+      if (tierEl && paxEl) {
+        const pax = Number(paxEl.value);
+        if (pax <= 2) tierEl.value = `1-2`;
+        else if (pax <= 4) tierEl.value = `3-4`;
+        else tierEl.value = `5+`;
+      }
+      updateCardMessage(`parapente`, true);
+    }
+
+    function syncWhatsAppLink(cardId) {
+      const msgEl = document.getElementById(`msg-${cardId}`);
+      const linkEl = document.getElementById(`wa-${cardId}`);
+      if (!msgEl || !linkEl) return;
+      const advisor = getCurrentAdvisor();
+      const encoded = encodeURIComponent(msgEl.value);
+      linkEl.setAttribute(`href`, `whatsapp://send?phone=${advisor.phone}&text=${encoded}`);
+    }
+
+    function updateCardMessage(cardId, forceUpdate) {
+      const msgEl = document.getElementById(`msg-${cardId}`);
+      if (!msgEl) return;
+      if (forceUpdate || !msgEl.value.trim()) {
+        msgEl.value = buildMessage(cardId);
+      }
+      syncWhatsAppLink(cardId);
+    }
+
+    function copyCardMessage(cardId, btn) {
+      const msgEl = document.getElementById(`msg-${cardId}`);
+      if (!msgEl) return;
+      const advisor = getCurrentAdvisor();
+      const fullPayload = `${msgEl.value}\n\nWhatsApp Floripa Point: ${advisor.display}`;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(fullPayload).catch(function () {});
+      }
+      if (btn) {
+        btn.classList.add(`is-copied`);
+        btn.textContent = `¡Copiado!`;
+        setTimeout(function () {
+          btn.classList.remove(`is-copied`);
+          btn.textContent = `Copiar`;
+        }, 1600);
+      }
+    }
+
+    function filterCoupons(category, clickedBtn) {
+      appState.activeFilter = category;
+      const buttons = document.querySelectorAll(`.filter-pill`);
+      buttons.forEach(function (b) {
+        b.classList.remove(`is-active`);
+      });
+      if (clickedBtn) {
+        clickedBtn.classList.add(`is-active`);
+      }
+      const cards = document.querySelectorAll(`.coupon-card`);
+      cards.forEach(function (card) {
+        const cardCat = card.getAttribute(`data-category`);
+        if (category === `todos` || cardCat === category) {
+          card.classList.remove(`is-hidden`);
+        } else {
+          card.classList.add(`is-hidden`);
+        }
+      });
+      persistState();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.advisorIndex === `number`) {
+              appState.advisorIndex = saved.advisorIndex % ADVISORS.length;
+            }
+            if (typeof saved.sendCount === `number`) {
+              appState.sendCount = saved.sendCount;
+            }
+            if (typeof saved.activeFilter === `string`) {
+              appState.activeFilter = saved.activeFilter;
+            }
+          }
+        }
+      } catch (e) {
+        // Standalone GitHub Pages fallback
+      }
+
+      CARD_IDS.forEach(function (cardId) {
+        updateCardMessage(cardId, true);
+      });
+      updateAdvisorDisplays();
+
+      if (appState.activeFilter && appState.activeFilter !== `todos`) {
+        const targetBtn = document.querySelector(`.filter-pill[data-filter="${appState.activeFilter}"]`);
+        if (targetBtn) {
+          filterCoupons(appState.activeFilter, targetBtn);
+        }
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
 </body>
 </html>
