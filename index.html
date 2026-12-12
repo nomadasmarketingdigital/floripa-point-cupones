@@ -5,106 +5,103 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="neon_noir">
-  <title>Cuponera Digital Floripa Point (@floripa_point) — Verano 2026/2027</title>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <title>Cuponera Digital — Floripa Point (@floripa_point)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
       color-scheme: dark;
 
-      /* 1. Base surfaces: azul marino profundo y negro nocturno */
-      --background: #050a14;
-      --surface-container-low: #081224;
-      --surface-container: #0c1a32;
-      --surface-container-high: #132648;
+      /* 1. Neon Noir base structure adapted to 2. Floripa Point vibrant marine palette */
+      --background: #041226;               /* azul marino profundo */
+      --surface-container-low: #071933;    /* marino intermedio para inputs y bandas */
+      --surface-container: #0a2142;        /* tarjetas y cupones */
+      --surface-container-high: #102b54;   /* elementos elevados / activos */
 
-      /* Textos de alto contraste */
-      --on-surface: #f0f7ff;
-      --on-surface-variant: #a6c2df;
+      /* Text */
+      --on-surface: #f0f8ff;               /* blanco frío legible */
+      --on-surface-variant: #a6c4de;       /* celeste suave para descripciones y etiquetas */
 
-      /* Líneas y bordes */
-      --outline: #2b4d7a;
-      --outline-variant: #183052;
+      /* Lines */
+      --outline: #2b5482;                  /* bordes activos */
+      --outline-variant: #16365e;          /* separadores sutiles */
 
-      /* 2. Acentos luminosos Floripa Point: cian eléctrico, turquesa océano, verde tropical neón, amarillo solar y dorado cálido */
-      --primary: #00e5ff;
-      --on-primary: #02141f;
-      --primary-container: #00587a;
-      --on-primary-container: #ccf9ff;
+      /* Floripa Point Vibrant Accents */
+      --primary: #00e5ff;                  /* cian eléctrico */
+      --on-primary: #031526;
+      --primary-container: #004c66;
+      --on-primary-container: #c7f9ff;
+      --secondary: #14e6b8;                /* turquesa */
+      --on-secondary: #031a15;
+      --tertiary: #ffd400;                 /* amarillo solar */
+      --on-tertiary: #041226;
+      --neon-green: #39ff88;               /* verde neón */
+      --on-neon-green: #031f0f;
+      --error: #ff5c6c;
+      --on-error: #1a0306;
 
-      --secondary: #00ffa3;
-      --on-secondary: #021c12;
-      --ocean-teal: #14b8a6;
-
-      --tertiary: #facc15;
-      --on-tertiary: #1f1600;
-      --gold-warm: #f59e0b;
-
-      --error: #ff5252;
-      --on-error: #1f0000;
-
-      /* Series de acento */
+      /* Data series */
       --data-1: #00e5ff;
-      --data-2: #00ffa3;
-      --data-3: #facc15;
-      --data-4: #14b8a6;
-      --data-context: #47688f;
+      --data-2: #14e6b8;
+      --data-3: #ffd400;
+      --data-4: #39ff88;
+      --data-context: #527399;
 
-      /* Tipografía */
+      /* Semantic */
+      --positive: #39ff88;
+      --warning: #ffd400;
+      --focus: #00e5ff;
+
+      /* Fonts */
       --font-headline: 'Sora', sans-serif;
       --font-body: 'Inter', sans-serif;
       --font-label: 'Space Mono', monospace;
 
-      /* Geometría */
-      --rounded: 0.25rem;
-      --rounded-lg: 0.5rem;
-      --rounded-full: 0.875rem;
-
-      /* Efectos Neon Noir adaptados a Floripa Point */
-      --glow-text: 0 0 10px currentColor;
-      --glow-primary: 0 0 18px color-mix(in srgb, var(--primary) 42%, transparent);
-      --glow-secondary: 0 0 18px color-mix(in srgb, var(--secondary) 38%, transparent);
-      --glow-gold: 0 0 14px color-mix(in srgb, var(--tertiary) 35%, transparent);
-      --neon-border: 1px solid color-mix(in srgb, var(--primary) 34%, transparent);
-      --neon-border-lit: 1px solid color-mix(in srgb, var(--primary) 65%, transparent);
-      --neon-border-green: 1px solid color-mix(in srgb, var(--secondary) 40%, transparent);
-      --neon-border-gold: 1px solid color-mix(in srgb, var(--tertiary) 45%, transparent);
-      --neon-inset: inset 0 0 16px color-mix(in srgb, var(--primary) 10%, transparent);
-      --scanlines: repeating-linear-gradient(
-        to bottom,
-        transparent 0 3px,
-        color-mix(in srgb, var(--primary) 3%, transparent) 3px 4px
-      );
-      --panel-gradient: linear-gradient(165deg, var(--surface-container-high) 0%, var(--surface-container) 55%, var(--surface-container-low) 100%);
-      --hero-glow: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 65%),
-                   radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--secondary) 12%, transparent), transparent 55%);
-
-      /* 3. Tokens compartidos */
-      --positive: var(--secondary);
-      --warning: var(--tertiary);
-      --focus: var(--primary);
-
-      /* Escala tipográfica Focused Tool */
-      --display-size: clamp(1.5rem, 1.25rem + 1vw, 1.9rem);
-      --headline-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
-      --subhead-size: clamp(0.975rem, 0.94rem + 0.2vw, 1.075rem);
-      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 0.98rem);
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.15rem);
+      --headline-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.4rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
       --label-size: 0.75rem;
 
-      /* Escala de espaciado (base 4pt) */
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --rounded-full: 0.875rem;
+
+      /* Spacing scale */
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
       --space-md: 1rem;
       --space-lg: 1.5rem;
-      --space-xl: 2.5rem;
-      --space-2xl: 4rem;
-      --space-3xl: 6rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
 
-      /* Movimiento */
+      /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
       --dur-micro: 120ms;
       --dur-short: 220ms;
       --dur-long: 420ms;
+
+      /* Style effects */
+      --glow-text: 0 0 8px color-mix(in srgb, currentColor 55%, transparent);
+      --glow-primary: 0 0 18px color-mix(in srgb, var(--primary) 38%, transparent);
+      --glow-secondary: 0 0 16px color-mix(in srgb, var(--secondary) 32%, transparent);
+      --glow-green: 0 0 18px color-mix(in srgb, var(--neon-green) 36%, transparent);
+      --neon-border: 1px solid color-mix(in srgb, var(--primary) 34%, transparent);
+      --neon-border-cyan: 1px solid color-mix(in srgb, var(--secondary) 36%, transparent);
+      --neon-inset: inset 0 0 14px color-mix(in srgb, var(--primary) 10%, transparent);
+      --scanlines: repeating-linear-gradient(
+        to bottom,
+        transparent 0 3px,
+        color-mix(in srgb, var(--on-surface) 3%, transparent) 3px 4px
+      );
+      --shell-gradient: radial-gradient(
+        circle at 50% 0%,
+        color-mix(in srgb, var(--primary) 14%, var(--background)) 0%,
+        var(--background) 62%
+      );
     }
 
     /* Base reset */
@@ -114,7 +111,7 @@
       margin: 0;
       padding: 0;
       background-color: var(--background);
-      background-image: var(--hero-glow), var(--scanlines);
+      background-image: var(--shell-gradient), var(--scanlines);
       color: var(--on-surface);
       font-family: var(--font-body);
       font-size: var(--body-size);
@@ -124,315 +121,271 @@
     header { position: static !important; }
     button, input, select, textarea { font-family: inherit; }
 
-    /* Contenedor 9:16 móvil vertical */
-    .viewport-stage {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: var(--space-md);
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
     }
 
+    /* 9:16 Mobile-First Container */
     .mobile-shell {
       width: 100%;
-      max-width: 450px;
-      min-width: 0;
-      background: var(--surface-container-low);
-      border: var(--neon-border);
-      border-radius: var(--rounded-full);
-      box-shadow: var(--glow-primary), var(--neon-inset);
-      padding: var(--space-lg) var(--space-md) var(--space-xl);
-      display: flex;
-      flex-direction: column;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-lg);
-      overflow: hidden;
+      min-height: 100vh;
     }
-
     .mobile-shell * { min-width: 0; }
 
-    /* Header & Logo al 80% */
-    .brand-header {
+    /* Header & 80%+ Prominent Official SVG Logo */
+    .hero-header {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       gap: var(--space-md);
-      padding-bottom: var(--space-md);
-      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
     }
 
-    .brand-logo-wrap {
-      width: 80%;
+    .logo-stage {
+      width: 88%;
+      max-width: 390px;
       margin: 0 auto;
       display: flex;
       justify-content: center;
-      align-items: center;
     }
 
-    .brand-logo-svg {
+    .fp-logo-svg {
       width: 100%;
       height: auto;
       display: block;
-      filter: drop-shadow(0 0 12px color-mix(in srgb, var(--primary) 30%, transparent));
+      filter: drop-shadow(0 6px 18px color-mix(in srgb, var(--primary) 26%, transparent));
+    }
+
+    .svg-navy { fill: var(--background); }
+    .svg-navy-mid { fill: var(--surface-container); }
+    .svg-cyan { fill: var(--primary); }
+    .svg-turquoise { fill: var(--secondary); }
+    .svg-yellow { fill: var(--tertiary); }
+    .svg-green { fill: var(--neon-green); }
+    .svg-white { fill: var(--on-surface); }
+    .svg-stroke-cyan { stroke: var(--primary); }
+    .svg-stroke-turquoise { stroke: var(--secondary); }
+    .svg-stroke-yellow { stroke: var(--tertiary); }
+    .svg-stroke-green { stroke: var(--neon-green); }
+
+    .hero-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
     }
 
     .hero-title {
-      margin: 0;
       font-family: var(--font-headline);
       font-size: var(--display-size);
       font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.12;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin: 0;
       color: var(--on-surface);
     }
 
     .hero-subtitle {
       margin: 0;
-      font-size: var(--body-size);
       color: var(--on-surface-variant);
+      font-size: var(--body-size);
       max-width: 40ch;
     }
 
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+    /* 50/50 Routing Status Strip */
+    .routing-strip {
+      width: 100%;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-xs);
+      text-align: left;
     }
 
-    .tag-pill {
+    .routing-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .routing-label {
       font-family: var(--font-label);
       font-size: var(--label-size);
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded);
-      border: var(--neon-border);
-      background: var(--surface-container);
-      color: var(--primary);
-    }
-
-    .tag-pill.is-gold {
-      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
-      color: var(--tertiary);
-    }
-
-    .tag-pill.is-green {
-      border-color: color-mix(in srgb, var(--secondary) 45%, transparent);
       color: var(--secondary);
     }
 
-    /* Panel de control rápido + distribución 50/50 */
-    .hud-panel {
-      background: var(--panel-gradient);
-      border: var(--neon-border);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-      box-shadow: var(--neon-inset);
-    }
-
-    .hud-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-sm);
-      flex-wrap: wrap;
-    }
-
-    .hud-kicker {
+    .routing-pill {
       font-family: var(--font-label);
       font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--secondary);
-      text-shadow: var(--glow-text);
-    }
-
-    .advisor-box {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-      background: var(--background);
-      border: 1px solid var(--outline-variant);
+      color: var(--neon-green);
+      background: color-mix(in srgb, var(--neon-green) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--neon-green) 40%, transparent);
       border-radius: var(--rounded);
-      padding: var(--space-sm) var(--space-md);
+      padding: 2px var(--space-sm);
     }
 
-    .advisor-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .routing-lines {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-sm);
-      flex-wrap: wrap;
-    }
-
-    .advisor-name {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    .advisor-stats {
       font-family: var(--font-label);
       font-size: var(--label-size);
       color: var(--on-surface-variant);
     }
 
-    .btn-ghost {
-      background: var(--surface-container);
-      color: var(--on-surface);
-      border: 1px solid var(--outline);
+    .routing-line-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
       border-radius: var(--rounded);
       padding: var(--space-xs) var(--space-sm);
-      min-height: 44px;
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      box-shadow: var(--glow-primary);
-    }
-
-    .btn-ghost:focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
-    }
-
-    /* Barra global de fecha/pasajeros rápida */
-    .quick-trip-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
-      gap: var(--space-sm);
-      align-items: end;
-    }
-
-    .quick-actions-row {
       display: flex;
-      gap: var(--space-sm);
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 2px;
     }
 
-    .btn-neon-secondary {
-      flex: 1 1 auto;
-      min-height: 44px;
-      background: var(--surface-container);
-      color: var(--primary);
-      border: var(--neon-border-lit);
-      border-radius: var(--rounded);
-      padding: var(--space-sm) var(--space-md);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
+    .routing-line-box.is-next {
+      border-color: var(--primary);
+      box-shadow: var(--neon-inset);
+    }
+
+    .routing-line-num {
+      color: var(--on-surface);
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
     }
 
-    .btn-neon-secondary:hover {
-      background: var(--surface-container-high);
-      border-color: var(--primary);
-      box-shadow: var(--glow-primary);
-    }
-
-    .btn-neon-secondary:focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
-    }
-
-    /* Filtros de categoría */
-    .filter-strip {
+    /* Sticky-safe Static Filter Nav */
+    .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-xs);
+      gap: var(--space-sm);
+      align-items: center;
     }
 
-    .filter-chip {
+    .filter-btn {
       min-height: 44px;
       padding: var(--space-xs) var(--space-md);
       border-radius: var(--rounded);
-      border: 1px solid var(--outline);
       background: var(--surface-container);
       color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
       font-family: var(--font-label);
       font-size: var(--label-size);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       cursor: pointer;
-      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
     }
 
-    .filter-chip:hover {
-      border-color: var(--primary);
-      color: var(--on-surface);
-    }
-
-    .filter-chip.is-active {
-      background: color-mix(in srgb, var(--primary) 16%, var(--surface-container));
-      border-color: var(--primary);
+    .filter-btn:hover {
       color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .filter-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
       box-shadow: var(--glow-primary);
     }
 
-    .filter-chip:focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
     }
 
-    /* Lista de cupones */
-    .coupons-stack {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
-
-    .coupon-card-wrap {
-      container-type: inline-size;
-    }
-
-    .coupon-card-wrap.is-hidden {
+    .section-block.is-hidden {
       display: none;
     }
 
-    .coupon-card {
-      position: relative;
-      background: var(--panel-gradient);
-      border: var(--neon-border);
-      border-radius: var(--rounded-lg);
-      box-shadow: var(--neon-inset);
-      overflow: hidden;
+    .section-head {
       display: flex;
       flex-direction: column;
-      transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      gap: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
     }
 
-    .coupon-card.accent-green {
-      border: var(--neon-border-green);
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--primary);
+      text-shadow: var(--glow-text);
     }
 
-    .coupon-card.accent-gold {
-      border: var(--neon-border-gold);
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
     }
 
-    .coupon-card:focus-within {
-      border-color: var(--primary);
-      box-shadow: var(--glow-primary), var(--neon-inset);
+    .section-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Coupon Card (Neon-edged panel + ticket notch accent) */
+    .coupon-card {
+      background: var(--surface-container);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      position: relative;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .coupon-card.is-turquoise {
+      border-color: color-mix(in srgb, var(--secondary) 38%, transparent);
+      box-shadow: inset 0 0 14px color-mix(in srgb, var(--secondary) 10%, transparent);
+    }
+
+    .coupon-card.is-solar {
+      border-color: color-mix(in srgb, var(--tertiary) 42%, transparent);
+      box-shadow: inset 0 0 14px color-mix(in srgb, var(--tertiary) 8%, transparent);
     }
 
     .coupon-header {
-      padding: var(--space-md) var(--space-md) var(--space-sm);
       display: flex;
       flex-direction: column;
-      gap: var(--space-sm);
+      gap: var(--space-xs);
     }
 
     .coupon-meta-row {
@@ -443,202 +396,56 @@
       flex-wrap: wrap;
     }
 
-    .coupon-category {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
+    .coupon-code {
       font-family: var(--font-label);
       font-size: var(--label-size);
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--primary);
-    }
-
-    .coupon-card.accent-green .coupon-category {
       color: var(--secondary);
     }
 
-    .coupon-card.accent-gold .coupon-category {
-      color: var(--tertiary);
-    }
-
-    .coupon-price-badge {
+    .coupon-badge {
       font-family: var(--font-label);
       font-size: var(--label-size);
       font-weight: 700;
       text-transform: uppercase;
-      padding: var(--space-xs) var(--space-sm);
+      padding: 3px var(--space-sm);
       border-radius: var(--rounded);
-      background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
-      border: 1px solid color-mix(in srgb, var(--tertiary) 55%, transparent);
+      background: color-mix(in srgb, var(--tertiary) 16%, transparent);
       color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 50%, transparent);
     }
 
-    .coupon-card.accent-green .coupon-price-badge {
-      background: color-mix(in srgb, var(--secondary) 14%, var(--background));
-      border-color: color-mix(in srgb, var(--secondary) 55%, transparent);
-      color: var(--secondary);
+    .coupon-badge.is-cyan {
+      background: color-mix(in srgb, var(--primary) 16%, transparent);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 50%, transparent);
     }
 
     .coupon-title {
-      margin: 0;
       font-family: var(--font-headline);
-      font-size: var(--headline-size);
+      font-size: var(--subhead-size);
       font-weight: 700;
-      letter-spacing: -0.015em;
-      line-height: 1.2;
-      color: var(--on-surface);
-    }
-
-    .coupon-desc {
       margin: 0;
-      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .coupon-copy {
+      margin: 0;
       color: var(--on-surface-variant);
-      max-width: 65ch;
+      font-size: var(--body-size);
     }
 
-    /* Separador perforado de cupón */
-    .coupon-perforation {
-      position: relative;
-      height: 16px;
-      display: flex;
-      align-items: center;
-      margin: var(--space-xs) 0;
-    }
-
-    .coupon-perforation::before {
-      content: '';
-      width: 100%;
-      border-top: 1px dashed var(--outline);
-    }
-
-    .coupon-notch {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
+    /* Live Price / Summary Readout */
+    .quote-readout {
       background: var(--surface-container-low);
-      border: 1px solid var(--outline);
-    }
-
-    .coupon-notch.left { left: -8px; }
-    .coupon-notch.right { right: -8px; }
-
-    /* Cuerpo interactivo de cada cupón */
-    .coupon-body {
-      padding: var(--space-sm) var(--space-md) var(--space-md);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-    }
-
-    .fields-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-sm);
-      align-items: end;
-    }
-
-    @container (min-width: 340px) {
-      .fields-grid.two-col {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      }
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    .field-group.full-span {
-      grid-column: 1 / -1;
-    }
-
-    .field-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--on-surface-variant);
-    }
-
-    .control-input,
-    .control-select,
-    .control-textarea {
-      width: 100%;
-      background: var(--background);
-      color: var(--on-surface);
-      border: 1px solid var(--outline);
-      border-bottom: 2px solid var(--primary);
+      border: 1px dashed var(--outline);
       border-radius: var(--rounded);
       padding: var(--space-sm) var(--space-md);
-      font-size: var(--body-size);
-      line-height: 1.4;
-      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
-    }
-
-    .control-input,
-    .control-select {
-      min-height: 44px;
-    }
-
-    .control-select {
-      padding-right: var(--space-xl);
-      cursor: pointer;
-    }
-
-    .control-textarea {
-      resize: vertical;
-      min-height: 108px;
-      font-size: 0.875rem;
-      line-height: 1.45;
-      color: var(--on-surface);
-    }
-
-    .control-input:focus-visible,
-    .control-select:focus-visible,
-    .control-textarea:focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
-      box-shadow: var(--glow-primary);
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--background);
-      border: 1px solid var(--outline);
-      border-radius: var(--rounded);
-      cursor: pointer;
-    }
-
-    .checkbox-row input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--secondary);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .checkbox-row span {
-      font-size: var(--body-size);
-      color: var(--on-surface);
-    }
-
-    /* Caja de cotización / cálculo en vivo */
-    .live-quote-box {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: var(--space-sm);
-      padding: var(--space-sm) var(--space-md);
-      background: color-mix(in srgb, var(--ocean-teal) 14%, var(--background));
-      border: 1px solid color-mix(in srgb, var(--ocean-teal) 50%, transparent);
-      border-radius: var(--rounded);
       flex-wrap: wrap;
     }
 
@@ -651,171 +458,342 @@
 
     .quote-value {
       font-family: var(--font-headline);
-      font-size: var(--subhead-size);
-      font-weight: 700;
+      font-size: 1.25rem;
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
-      color: var(--secondary);
-      text-shadow: var(--glow-text);
+      color: var(--tertiary);
     }
 
-    .message-header-row {
+    .quote-note {
+      width: 100%;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Form Controls with Always-Visible Labels */
+    .form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .field-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-bottom: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    select.field-control {
+      padding-right: 2rem;
+    }
+
+    .field-control:focus {
+      outline: none;
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    /* Checkboxes / Add-on cards */
+    .addon-toggle {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .addon-toggle:hover {
+      border-color: var(--secondary);
+    }
+
+    .addon-toggle input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--neon-green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .addon-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+
+    .addon-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Primary "Consultar" Trigger Button */
+    .btn-consult {
+      min-height: 46px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-high);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+
+    .btn-consult:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    /* Live Editable WhatsApp Message Preview Drawer */
+    .wa-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--neon-green) 45%, transparent);
+      border-radius: var(--rounded);
+      box-shadow: inset 0 0 12px color-mix(in srgb, var(--neon-green) 8%, transparent);
+    }
+
+    .wa-panel.is-open {
+      display: flex;
+    }
+
+    .wa-panel-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: var(--space-sm);
+      flex-wrap: wrap;
     }
 
-    .btn-mini-reset {
-      background: transparent;
-      border: none;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      padding: var(--space-xs);
-      color: var(--primary);
+    .wa-assigned {
       font-family: var(--font-label);
       font-size: var(--label-size);
-      text-decoration: underline;
+      color: var(--neon-green);
+    }
+
+    .btn-swap-line {
+      min-height: 36px;
+      padding: 4px var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
       cursor: pointer;
     }
 
-    .btn-mini-reset:focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
+    .btn-swap-line:hover {
+      color: var(--primary);
+      border-color: var(--primary);
     }
 
-    /* Botones de envío a WhatsApp */
-    .cta-row {
+    .wa-textarea {
+      width: 100%;
+      min-height: 118px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-bottom: 2px solid var(--neon-green);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
+    .wa-textarea:focus {
+      outline: none;
+      border-color: var(--neon-green);
+      box-shadow: var(--glow-green);
+    }
+
+    .wa-actions {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       gap: var(--space-sm);
       align-items: stretch;
     }
 
-    .btn-wa {
+    .btn-wa-send {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--neon-green);
+      color: var(--on-neon-green);
+      border: 1px solid var(--neon-green);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: var(--space-sm);
-      min-height: 48px;
-      padding: var(--space-sm) var(--space-md);
-      background: linear-gradient(135deg, var(--secondary) 0%, var(--ocean-teal) 100%);
-      color: var(--on-secondary);
-      border: 1px solid var(--secondary);
-      border-radius: var(--rounded);
-      font-family: var(--font-headline);
-      font-size: var(--body-size);
-      font-weight: 700;
-      text-decoration: none;
-      text-align: center;
       cursor: pointer;
-      box-shadow: var(--glow-secondary);
-      transition: transform var(--dur-micro) var(--ease-out), filter var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      transition: box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
     }
 
-    .btn-wa:hover {
-      filter: brightness(1.08);
+    .btn-wa-send:hover {
+      box-shadow: var(--glow-green);
       transform: translateY(-1px);
     }
 
-    .btn-wa:active {
+    .btn-wa-send:active {
       transform: translateY(0);
     }
 
-    .btn-wa:focus-visible {
-      outline: 3px solid var(--tertiary);
-      outline-offset: 2px;
-    }
-
     .btn-copy {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: var(--space-xs);
-      min-height: 48px;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--surface-container);
-      color: var(--primary);
-      border: var(--neon-border-lit);
-      border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 700;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
     }
 
     .btn-copy:hover {
-      background: var(--surface-container-high);
-      box-shadow: var(--glow-primary);
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
-    .btn-copy:focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
+    .wa-link-plain {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      word-break: break-all;
+      margin: 0;
     }
 
-    .wa-route-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-xs);
-      flex-wrap: wrap;
+    .wa-feedback {
       font-family: var(--font-label);
       font-size: var(--label-size);
-      color: var(--on-surface-variant);
-    }
-
-    .status-banner {
-      display: none;
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      background: color-mix(in srgb, var(--primary) 12%, var(--background));
-      border: 1px solid var(--primary);
-      font-size: 0.85rem;
-      color: var(--on-surface);
-    }
-
-    .status-banner.is-visible {
-      display: block;
+      color: var(--tertiary);
+      min-height: 1.1em;
+      margin: 0;
     }
 
     /* Footer */
-    .brand-footer {
-      border-top: 1px solid var(--outline-variant);
-      padding-top: var(--space-md);
-      display: flex;
-      flex-direction: column;
+    .coupon-footer {
+      padding: var(--space-lg) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-sm);
       text-align: center;
     }
 
-    .footer-title {
-      margin: 0;
+    .footer-brand {
       font-family: var(--font-headline);
-      font-size: var(--subhead-size);
       font-weight: 700;
       color: var(--primary);
-    }
-
-    .footer-copy {
       margin: 0;
-      font-size: 0.84rem;
+    }
+
+    .footer-meta {
+      font-size: 0.85rem;
       color: var(--on-surface-variant);
+      margin: 0;
     }
 
-    .hidden-field {
-      display: none;
+    .btn-reset-all {
+      min-height: 44px;
+      margin: var(--space-xs) auto 0;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      cursor: pointer;
     }
 
+    .btn-reset-all:hover {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Mobile breakpoint */
     @media (max-width: 640px) {
-      .viewport-stage {
-        padding: var(--space-xs);
-      }
       .mobile-shell {
-        border-radius: var(--rounded-lg);
-        padding: var(--space-md) var(--space-sm) var(--space-lg);
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .form-row-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .wa-actions {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -829,1299 +807,1324 @@
   </style>
 </head>
 <body>
-  <div class="viewport-stage">
-    <main class="mobile-shell" id="app-shell">
-      <header class="brand-header">
-        <!-- Logo Floripa Point centrado al 80% del ancho del contenedor -->
-        <div class="brand-logo-wrap">
-          <svg class="brand-logo-svg" viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Floripa Point">
-            <defs>
-              <linearGradient id="fpGradCyanGreen" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="var(--primary)" />
-                <stop offset="55%" stop-color="var(--ocean-teal)" />
-                <stop offset="100%" stop-color="var(--secondary)" />
-              </linearGradient>
-              <linearGradient id="fpGradSolar" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="var(--tertiary)" />
-                <stop offset="100%" stop-color="var(--gold-warm)" />
-              </linearGradient>
-              <linearGradient id="fpCardBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="var(--surface-container-high)" />
-                <stop offset="100%" stop-color="var(--background)" />
-              </linearGradient>
-            </defs>
-            <rect x="4" y="4" width="412" height="142" rx="18" fill="url(#fpCardBg)" stroke="url(#fpGradCyanGreen)" stroke-width="2.5" />
-            <!-- Sol tropical dorado -->
-            <circle cx="70" cy="54" r="22" fill="url(#fpGradSolar)" opacity="0.92" />
-            <!-- Pin / Isla y Puente Hercílio Luz estilizado -->
-            <path d="M26 96 Q70 50 114 96" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
-            <line x1="48" y1="68" x2="48" y2="98" stroke="var(--on-surface)" stroke-width="2.5" />
-            <line x1="92" y1="68" x2="92" y2="98" stroke="var(--on-surface)" stroke-width="2.5" />
-            <!-- Olas océano -->
-            <path d="M22 104 Q48 94 72 104 T122 104" fill="none" stroke="url(#fpGradCyanGreen)" stroke-width="4" stroke-linecap="round" />
-            <path d="M28 116 Q54 108 78 116 T118 116" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
-            <!-- Tipografía de marca -->
-            <text x="142" y="66" font-family="Sora, sans-serif" font-weight="800" font-size="38" letter-spacing="-1" fill="var(--on-surface)">FLORIPA</text>
-            <text x="142" y="103" font-family="Sora, sans-serif" font-weight="800" font-size="36" letter-spacing="2" fill="url(#fpGradCyanGreen)">POINT</text>
-            <!-- Punto GPS solar -->
-            <circle cx="300" cy="91" r="7" fill="url(#fpGradSolar)" />
-            <text x="144" y="128" font-family="Space Mono, monospace" font-weight="700" font-size="13" letter-spacing="1.5" fill="var(--on-surface-variant)">@FLORIPA_POINT · VERANO 2026/2027</text>
-          </svg>
+  <div class="mobile-shell">
+    <!-- CABECERA CON LOGOTIPO OFICIAL DE FLORIPA POINT (~88% ANCHO) -->
+    <header class="hero-header">
+      <div class="logo-stage">
+        <svg class="fp-logo-svg" viewBox="0 0 640 240" role="img" aria-label="Logotipo oficial de Floripa Point">
+          <!-- Marco marino tropical -->
+          <rect x="6" y="6" width="628" height="228" rx="28" class="svg-stroke-cyan" stroke-width="4" stroke-opacity="0.85" fill="none" />
+          <rect x="10" y="10" width="620" height="220" rx="24" class="svg-navy-mid" />
+          <!-- Sol tropical -->
+          <circle cx="122" cy="96" r="46" class="svg-yellow" />
+          <!-- Pin de ubicación Floripa Point -->
+          <path d="M122 36 C91 36 66 61 66 92 C66 132 122 184 122 184 C122 184 178 132 178 92 C178 61 153 36 122 36 Z" class="svg-cyan" opacity="0.94" />
+          <circle cx="122" cy="90" r="22" class="svg-navy" />
+          <circle cx="122" cy="90" r="10" class="svg-green" />
+          <!-- Olas turquesa y verde neón -->
+          <path d="M36 190 Q95 168 158 188 T282 186 T412 188 T602 182" fill="none" class="svg-stroke-turquoise" stroke-width="7" stroke-linecap="round" />
+          <path d="M52 206 Q115 190 185 204 T335 202 T490 205 T592 198" fill="none" class="svg-stroke-green" stroke-width="4.5" stroke-linecap="round" />
+          <!-- Tipografía principal FLORIPA POINT -->
+          <text x="208" y="96" class="svg-white" font-family="Sora, sans-serif" font-weight="800" font-size="56" letter-spacing="-1.5">FLORIPA</text>
+          <text x="210" y="152" class="svg-cyan" font-family="Sora, sans-serif" font-weight="800" font-size="54" letter-spacing="2">POINT</text>
+          <!-- Etiqueta lateral / handle -->
+          <rect x="444" y="114" width="152" height="34" rx="8" class="svg-navy" />
+          <text x="520" y="136" text-anchor="middle" class="svg-yellow" font-family="Space Mono, monospace" font-weight="700" font-size="16">@floripa_point</text>
+        </svg>
+      </div>
+
+      <p class="hero-kicker">Temporada Verano 2026 / 2027 · Cono Sur en Florianópolis</p>
+      <h1 class="hero-title">Cuponera Digital de Experiencias y Traslados</h1>
+      <p class="hero-subtitle">Descubrí, conocé y viví Florianópolis. Elegí tu ruta o actividad, personalizá el mensaje prearmado y consultá directo por WhatsApp con atención en español.</p>
+
+      <!-- Estado de reparto 50/50 entre las dos líneas oficiales -->
+      <div class="routing-strip" aria-live="polite">
+        <div class="routing-top">
+          <span class="routing-label">Reparto automático 50/50 WhatsApp</span>
+          <span class="routing-pill" id="routing-next-badge">Próximo turno: Línea +54 9 223</span>
         </div>
-
-        <h1 class="hero-title">Cuponera Digital Móvil</h1>
-        <p class="hero-subtitle">Configurá tu traslado, excursión o beneficio en segundos y consultá directo por WhatsApp con atención en español en Florianópolis.</p>
-
-        <div class="hero-badges">
-          <span class="tag-pill">Teté y Martín</span>
-          <span class="tag-pill is-green">Reserva Directa</span>
-          <span class="tag-pill is-gold">Beneficios Exclusivos</span>
-        </div>
-      </header>
-
-      <!-- Panel de balanceo 50/50 + datos rápidos del viaje -->
-      <section class="hud-panel" aria-label="Panel de asistencia y datos rápidos del viaje">
-        <div class="hud-top-row">
-          <span class="hud-kicker">Atención Directa 50 / 50</span>
-          <button type="button" class="btn-ghost" onclick="switchAdvisorManual()">Cambiar asesor</button>
-        </div>
-
-        <div class="advisor-box">
-          <div class="advisor-line">
-            <span class="advisor-name" id="active-advisor-label">Asesor asignado: +54 9 223 567 8263</span>
-            <span class="advisor-stats" id="advisor-balance-stats">Envíos: 0 / 0</span>
+        <div class="routing-lines">
+          <div class="routing-line-box is-next" id="box-line-0">
+            <span class="routing-line-num">+54 9 223 567 8263</span>
+            <span id="count-line-0">Consultas: 0</span>
           </div>
-          <span class="advisor-stats">Cada consulta alterna automáticamente 50/50 entre nuestros 2 números oficiales para responderte más rápido.</span>
+          <div class="routing-line-box" id="box-line-1">
+            <span class="routing-line-num">+54 9 342 615 7734</span>
+            <span id="count-line-1">Consultas: 0</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Filtros rápidos por categoría -->
+    <nav class="filter-bar" aria-label="Filtrar experiencias de la cuponera">
+      <button type="button" class="filter-btn is-active" data-filter="all" onclick="filterCategory('all', this)">Todos</button>
+      <button type="button" class="filter-btn" data-filter="traslados" onclick="filterCategory('traslados', this)">Traslados</button>
+      <button type="button" class="filter-btn" data-filter="aventura" onclick="filterCategory('aventura', this)">Parapente &amp; Sandboard</button>
+      <button type="button" class="filter-btn" data-filter="tours" onclick="filterCategory('tours', this)">Tours &amp; Parques</button>
+      <button type="button" class="filter-btn" data-filter="gastro" onclick="filterCategory('gastro', this)">Gastro &amp; Eventos</button>
+    </nav>
+
+    <!-- ============================================================
+         1. SECCIÓN PROPIA: TRASLADOS AEROPUERTO FLORIPA (FLN)
+         ============================================================ -->
+    <section class="section-block" data-cat="traslados" id="sec-aero">
+      <div class="section-head">
+        <span class="section-kicker">01 · Transfer Privado FLN</span>
+        <h2 class="section-title">Traslados Aeropuerto Floripa</h2>
+        <p class="section-desc">Vehículos Comfort y Sedán (VW Polo Track / Hyundai HB20S) hasta 4 pasajeros. Seguimiento de vuelo y excelente disponibilidad para vuelos de madrugada sin tránsito.</p>
+      </div>
+
+      <article class="coupon-card" id="card-aero">
+        <div class="coupon-header">
+          <div class="coupon-meta-row">
+            <span class="coupon-code">CUPÓN FP-FLN</span>
+            <span class="coupon-badge">Canasvieiras R$ 150</span>
+          </div>
+          <h3 class="coupon-title">Transfer Aeropuerto Hercílio Luz ↔ Norte de la Isla</h3>
+          <p class="coupon-copy">Coordinación directa puerta a puerta. Confirmá cantidad de valijas grandes si viajan 4 personas.</p>
         </div>
 
-        <div class="quick-trip-grid">
+        <div class="quote-readout">
+          <span class="quote-label">Tarifa referencial</span>
+          <span class="quote-value" id="aero-price">R$ 150</span>
+          <p class="quote-note" id="aero-note">Tarifa Única Floripa Point para tramo Aeropuerto ↔ Canasvieiras (hasta 4 pax).</p>
+        </div>
+
+        <div class="form-grid">
           <div class="field-group">
-            <label class="field-label" for="global-date">Fecha sugerida</label>
-            <input type="date" id="global-date" class="control-input" value="2026-12-20">
+            <label class="field-label" for="aero-route">Ruta del traslado</label>
+            <select class="field-control" id="aero-route" onchange="updateAero(true)">
+              <option value="Aeropuerto Floripa - Canasvieiras">Aeropuerto Floripa - Canasvieiras</option>
+              <option value="Canasvieiras - Aeropuerto Floripa">Canasvieiras - Aeropuerto Floripa</option>
+              <option value="Aeropuerto Floripa - Ingleses">Aeropuerto Floripa - Ingleses</option>
+              <option value="Ingleses - Aeropuerto Floripa">Ingleses - Aeropuerto Floripa</option>
+            </select>
+          </div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="aero-date">Fecha del vuelo</label>
+              <input class="field-control" type="date" id="aero-date" onchange="updateAero(true)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="aero-pax">Pasajeros</label>
+              <select class="field-control" id="aero-pax" onchange="updateAero(true)">
+                <option value="1">1 pasajero</option>
+                <option value="2" selected>2 pasajeros</option>
+                <option value="3">3 pasajeros</option>
+                <option value="4">4 pasajeros</option>
+                <option value="5+">5+ pasajeros (Van)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-consult" onclick="toggleWaPanel('aero')">
+          <i data-lucide="message-circle" aria-hidden="true"></i>
+          <span>Consultar traslado aeropuerto</span>
+        </button>
+
+        <div class="wa-panel is-open" id="panel-aero">
+          <div class="wa-panel-head">
+            <span class="wa-assigned" id="assigned-aero">Línea 50/50: +54 9 223 567 8263</span>
+            <button type="button" class="btn-swap-line" onclick="swapCardLine('aero')">Cambiar línea</button>
           </div>
           <div class="field-group">
-            <label class="field-label" for="global-pax">Personas</label>
-            <input type="number" id="global-pax" class="control-input" min="1" max="30" value="2">
+            <label class="field-label" for="msg-aero">Vista previa del mensaje (editable)</label>
+            <textarea class="wa-textarea" id="msg-aero" oninput="syncWaHref('aero')"></textarea>
+          </div>
+          <div class="wa-actions">
+            <a class="btn-wa-send" id="btn-aero" href="whatsapp://send?phone=5492235678263" onclick="recordWaSend('aero')">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" onclick="copyWaMessage('aero')">Copiar</button>
+          </div>
+          <p class="wa-link-plain" id="plain-aero"></p>
+          <p class="wa-feedback" id="fb-aero" aria-live="polite"></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         2. SECCIÓN PROPIA: TRASLADOS TERMINAL RODOVIÁRIA RITA MARIA
+         ============================================================ -->
+    <section class="section-block" data-cat="traslados" id="sec-term">
+      <div class="section-head">
+        <span class="section-kicker">02 · Transfer Terminal de Ómnibus</span>
+        <h2 class="section-title">Traslados Terminal Rodoviária Rita Maria</h2>
+        <p class="section-desc">Conexión directa desde y hacia la Terminal Rita Maria (Centro) para arribos y salidas de micros internacionales hacia el Norte de la Isla.</p>
+      </div>
+
+      <article class="coupon-card is-turquoise" id="card-term">
+        <div class="coupon-header">
+          <div class="coupon-meta-row">
+            <span class="coupon-code">CUPÓN FP-TERM</span>
+            <span class="coupon-badge is-cyan">Buses Internacionales</span>
+          </div>
+          <h3 class="coupon-title">Transfer Terminal Rita Maria ↔ Norte de la Isla</h3>
+          <p class="coupon-copy">Te esperamos en la terminal según el horario de tu micro para evitar demoras y trasbordos con equipaje.</p>
+        </div>
+
+        <div class="quote-readout">
+          <span class="quote-label">Modalidad</span>
+          <span class="quote-value" id="term-price">A confirmar</span>
+          <p class="quote-note" id="term-note">Tarifa cerrada según horario de arribo/salida y cantidad de valijas.</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="term-route">Ruta del traslado</label>
+            <select class="field-control" id="term-route" onchange="updateTerm(true)">
+              <option value="Terminal Rodoviária - Canasvieiras">Terminal Rodoviária - Canasvieiras</option>
+              <option value="Canasvieiras - Terminal Rodoviária">Canasvieiras - Terminal Rodoviária</option>
+              <option value="Terminal Rodoviária - Ingleses">Terminal Rodoviária - Ingleses</option>
+              <option value="Ingleses - Terminal Rodoviária">Ingleses - Terminal Rodoviária</option>
+            </select>
+          </div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="term-date">Fecha del viaje</label>
+              <input class="field-control" type="date" id="term-date" onchange="updateTerm(true)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="term-pax">Pasajeros</label>
+              <select class="field-control" id="term-pax" onchange="updateTerm(true)">
+                <option value="1">1 pasajero</option>
+                <option value="2" selected>2 pasajeros</option>
+                <option value="3">3 pasajeros</option>
+                <option value="4">4 pasajeros</option>
+                <option value="5+">5+ pasajeros (Van)</option>
+              </select>
+            </div>
           </div>
         </div>
 
-        <div class="quick-actions-row">
-          <button type="button" class="btn-neon-secondary" onclick="applyGlobalTripDefaults()">Aplicar fecha y personas a todos</button>
-          <button type="button" class="btn-ghost" id="btn-reset-all" onclick="resetAllCoupons(this)">Reiniciar</button>
+        <button type="button" class="btn-consult" onclick="toggleWaPanel('term')">
+          <i data-lucide="message-circle" aria-hidden="true"></i>
+          <span>Consultar traslado terminal</span>
+        </button>
+
+        <div class="wa-panel" id="panel-term">
+          <div class="wa-panel-head">
+            <span class="wa-assigned" id="assigned-term">Línea 50/50: +54 9 342 615 7734</span>
+            <button type="button" class="btn-swap-line" onclick="swapCardLine('term')">Cambiar línea</button>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="msg-term">Vista previa del mensaje (editable)</label>
+            <textarea class="wa-textarea" id="msg-term" oninput="syncWaHref('term')"></textarea>
+          </div>
+          <div class="wa-actions">
+            <a class="btn-wa-send" id="btn-term" href="whatsapp://send?phone=5493426157734" onclick="recordWaSend('term')">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" onclick="copyWaMessage('term')">Copiar</button>
+          </div>
+          <p class="wa-link-plain" id="plain-term"></p>
+          <p class="wa-feedback" id="fb-term" aria-live="polite"></p>
         </div>
-      </section>
+      </article>
+    </section>
 
-      <!-- Filtros de categoría -->
-      <nav class="filter-strip" aria-label="Filtrar cupones por categoría">
-        <button type="button" class="filter-chip is-active" data-filter="todos" onclick="setCategoryFilter('todos')">Todos (10)</button>
-        <button type="button" class="filter-chip" data-filter="traslados" onclick="setCategoryFilter('traslados')">Traslados (3)</button>
-        <button type="button" class="filter-chip" data-filter="aventura" onclick="setCategoryFilter('aventura')">Aventura (2)</button>
-        <button type="button" class="filter-chip" data-filter="tours" onclick="setCategoryFilter('tours')">Tours y Compras (3)</button>
-        <button type="button" class="filter-chip" data-filter="estadia" onclick="setCategoryFilter('estadia')">Estadía y Food (2)</button>
-      </nav>
+    <!-- ============================================================
+         3. VUELOS EN PARAPENTE
+         ============================================================ -->
+    <section class="section-block" data-cat="aventura" id="sec-para">
+      <div class="section-head">
+        <span class="section-kicker">03 · Aventura Aérea</span>
+        <h2 class="section-title">Vuelos en Parapente</h2>
+        <p class="section-desc">Vuelo doble con equipamiento completo, instructor habilitado y Seguro Aventura. Confirmación de despegue la noche anterior según viento; si el clima no acompaña, se reprograma o se devuelve la seña.</p>
+      </div>
 
-      <!-- Tarjetas de Cupones -->
-      <section class="coupons-stack" id="coupons-stack" aria-label="Cupones disponibles">
+      <article class="coupon-card is-solar" id="card-para">
+        <div class="coupon-header">
+          <div class="coupon-meta-row">
+            <span class="coupon-code">CUPÓN FP-PARA</span>
+            <span class="coupon-badge">Desde R$ 430 / pax</span>
+          </div>
+          <h3 class="coupon-title">Vuelo Doble en Parapente — Florianópolis</h3>
+          <p class="coupon-copy">A mayor grupo, mejor tarifa por persona. Sumá filmación GoPro para llevarte el video de la experiencia.</p>
+        </div>
 
-        <!-- 1. TRASLADOS AEROPUERTO FLORIPA -->
-        <article class="coupon-card-wrap" data-category="traslados">
-          <div class="coupon-card">
-            <div class="coupon-header">
-              <div class="coupon-meta-row">
-                <span class="coupon-category">Traslado Aeropuerto FLN</span>
-                <span class="coupon-price-badge">Ref. desde R$ 150</span>
-              </div>
-              <h2 class="coupon-title">Traslados Aeropuerto Floripa (Hercílio Luz)</h2>
-              <p class="coupon-desc">Auto Comfort hasta 4 pasajeros (2–4 valijas grandes). Ideal vuelos de madrugada sin tránsito y coordinación puerta a puerta en español.</p>
+        <div class="quote-readout">
+          <span class="quote-label">Total estimado</span>
+          <span class="quote-value" id="para-price">R$ 900</span>
+          <p class="quote-note" id="para-note">2 personas × R$ 450 (sin filmación GoPro).</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="para-tier">Tarifa por grupo</label>
+              <select class="field-control" id="para-tier" onchange="syncParaTier()">
+                <option value="1-2">1–2 personas (R$ 450 c/u)</option>
+                <option value="3-4">3–4 personas (R$ 430 c/u)</option>
+                <option value="5+">5+ personas (A consultar)</option>
+              </select>
             </div>
-            <div class="coupon-perforation" aria-hidden="true">
-              <span class="coupon-notch left"></span>
-              <span class="coupon-notch right"></span>
-            </div>
-            <div class="coupon-body">
-              <div class="fields-grid two-col">
-                <div class="field-group full-span">
-                  <label class="field-label" for="aero-ruta">Ruta del traslado</label>
-                  <select id="aero-ruta" class="control-select" onchange="onAeroRouteChange(); updateCouponMessage('aero')">
-                    <option value="Aeropuerto Floripa - Canasvieiras">Aeropuerto Floripa - Canasvieiras</option>
-                    <option value="Canasvieiras - Aeropuerto Floripa">Canasvieiras - Aeropuerto Floripa</option>
-                    <option value="Aeropuerto Floripa - Ingleses">Aeropuerto Floripa - Ingleses</option>
-                    <option value="Ingleses - Aeropuerto Floripa">Ingleses - Aeropuerto Floripa</option>
-                    <option value="Otras zonas">Otras zonas (Jurerê, Lagoinha, Lagoa, Campeche, Bombinhas)</option>
-                  </select>
-                </div>
-                <div class="field-group full-span hidden-field" id="aero-otra-wrap">
-                  <label class="field-label" for="aero-otra">¿Cuál zona o playa?</label>
-                  <input type="text" id="aero-otra" class="control-input" placeholder="Ej: Ponta das Canas, Jurerê, Barra da Lagoa" oninput="updateCouponMessage('aero')">
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="aero-fecha">Fecha de vuelo</label>
-                  <input type="date" id="aero-fecha" class="control-input" value="2026-12-20" onchange="updateCouponMessage('aero')">
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="aero-pax">Pasajeros</label>
-                  <input type="number" id="aero-pax" class="control-input" min="1" max="15" value="2" oninput="updateCouponMessage('aero')">
-                </div>
-                <div class="field-group full-span">
-                  <label class="field-label" for="aero-vuelo">Horario / Nº de vuelo / Valijas (opcional)</label>
-                  <input type="text" id="aero-vuelo" class="control-input" placeholder="Ej: 14:20 AR1240, 2 valijas grandes" oninput="updateCouponMessage('aero')">
-                </div>
-              </div>
-
-              <div class="live-quote-box">
-                <span class="quote-label">Referencia tarifaria</span>
-                <span class="quote-value" id="aero-quote">FLN ↔ Canasvieiras: R$ 150</span>
-              </div>
-
-              <div class="field-group">
-                <div class="message-header-row">
-                  <label class="field-label" for="msg-aero">Mensaje editable para WhatsApp</label>
-                  <button type="button" class="btn-mini-reset" onclick="resetCouponMessage('aero')">Restablecer texto</button>
-                </div>
-                <textarea id="msg-aero" class="control-textarea" rows="5" oninput="markEdited('aero')"></textarea>
-              </div>
-
-              <div class="cta-row">
-                <a id="wa-btn-aero" class="btn-wa" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend(event, 'aero')">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.13c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.41-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.22.58.35.08.13.08.73-.16 1.41z"/></svg>
-                  <span>Enviar por WhatsApp</span>
-                </a>
-                <button type="button" class="btn-copy" onclick="copyCouponMessage('aero')">Copiar</button>
-              </div>
-              <div class="wa-route-meta">
-                <span class="advisor-target-text">Destino: wa.me/5492235678263</span>
-                <span>50/50 automático</span>
-              </div>
-              <div class="status-banner" id="status-aero" role="status" aria-live="polite"></div>
+            <div class="field-group">
+              <label class="field-label" for="para-pax">Cantidad de personas</label>
+              <select class="field-control" id="para-pax" onchange="syncParaPax()">
+                <option value="1">1 persona</option>
+                <option value="2" selected>2 personas</option>
+                <option value="3">3 personas</option>
+                <option value="4">4 personas</option>
+                <option value="5">5 personas</option>
+                <option value="6">6+ personas</option>
+              </select>
             </div>
           </div>
-        </article>
 
-        <!-- 2. TRASLADOS TERMINAL RODOVIÁRIA RITA MARIA -->
-        <article class="coupon-card-wrap" data-category="traslados">
-          <div class="coupon-card">
-            <div class="coupon-header">
-              <div class="coupon-meta-row">
-                <span class="coupon-category">Traslado Terminal Bus</span>
-                <span class="coupon-price-badge">Arribos Internacionales</span>
-              </div>
-              <h2 class="coupon-title">Traslados Terminal Rodoviária (Rita Maria)</h2>
-              <p class="coupon-desc">Recepción directa en la Terminal de Ómnibus de Florianópolis hacia Canasvieiras, Ingleses y todo el Norte de la Isla. Sin filas ni esperas.</p>
+          <div class="field-group">
+            <label class="field-label" for="para-date">Fecha preferida</label>
+            <input class="field-control" type="date" id="para-date" onchange="updatePara(true)">
+          </div>
+
+          <label class="addon-toggle" for="para-gopro">
+            <input type="checkbox" id="para-gopro" onchange="updatePara(true)">
+            <span class="addon-text">
+              <strong>Incluir filmación GoPro</strong>
+              <span class="addon-sub">+ R$ 100 por persona sobre el valor del vuelo</span>
+            </span>
+          </label>
+        </div>
+
+        <button type="button" class="btn-consult" onclick="toggleWaPanel('para')">
+          <i data-lucide="message-circle" aria-hidden="true"></i>
+          <span>Consultar vuelo en parapente</span>
+        </button>
+
+        <div class="wa-panel" id="panel-para">
+          <div class="wa-panel-head">
+            <span class="wa-assigned" id="assigned-para">Línea 50/50: +54 9 223 567 8263</span>
+            <button type="button" class="btn-swap-line" onclick="swapCardLine('para')">Cambiar línea</button>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="msg-para">Vista previa del mensaje (editable)</label>
+            <textarea class="wa-textarea" id="msg-para" oninput="syncWaHref('para')"></textarea>
+          </div>
+          <div class="wa-actions">
+            <a class="btn-wa-send" id="btn-para" href="whatsapp://send?phone=5492235678263" onclick="recordWaSend('para')">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" onclick="copyWaMessage('para')">Copiar</button>
+          </div>
+          <p class="wa-link-plain" id="plain-para"></p>
+          <p class="wa-feedback" id="fb-para" aria-live="polite"></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         4. LAGOA SANDBOARD (DUNAS DA LAGOA DA CONCEIÇÃO)
+         ============================================================ -->
+    <section class="section-block" data-cat="aventura" id="sec-sand">
+      <div class="section-head">
+        <span class="section-kicker">04 · Dunas de Lagoa da Conceição</span>
+        <h2 class="section-title">Lagoa Sandboard</h2>
+        <p class="section-desc">Av. das Rendeiras, al lado del nº 732 (estacionamiento en vía pública). Diversión para adultos y chicos en Sandboard (de pie) y Skibunda (sentado).</p>
+      </div>
+
+      <article class="coupon-card is-turquoise" id="card-sand">
+        <div class="coupon-header">
+          <div class="coupon-meta-row">
+            <span class="coupon-code">CUPÓN FP-SAND</span>
+            <span class="coupon-badge is-cyan">R$ 40 / hora por tabla</span>
+          </div>
+          <h3 class="coupon-title">Alquiler de Tablas en Dunas da Lagoa</h3>
+          <p class="coupon-copy">La tabla puede compartirse entre más de una persona. Cargá los nombres si ya querés dejar la reserva lista.</p>
+        </div>
+
+        <div class="quote-readout">
+          <span class="quote-label">Cálculo alquiler</span>
+          <span class="quote-value" id="sand-price">R$ 80</span>
+          <p class="quote-note" id="sand-note">2 tablas × 1 hora × R$ 40 (para 2 personas).</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="sand-date">Fecha</label>
+              <input class="field-control" type="date" id="sand-date" onchange="updateSand(true)">
             </div>
-            <div class="coupon-perforation" aria-hidden="true">
-              <span class="coupon-notch left"></span>
-              <span class="coupon-notch right"></span>
-            </div>
-            <div class="coupon-body">
-              <div class="fields-grid two-col">
-                <div class="field-group full-span">
-                  <label class="field-label" for="term-ruta">Ruta desde / hacia Terminal</label>
-                  <select id="term-ruta" class="control-select" onchange="updateCouponMessage('term')">
-                    <option value="Terminal Rodoviária - Canasvieiras">Terminal Rodoviária - Canasvieiras</option>
-                    <option value="Canasvieiras - Terminal Rodoviária">Canasvieiras - Terminal Rodoviária</option>
-                    <option value="Terminal Rodoviária - Ingleses">Terminal Rodoviária - Ingleses</option>
-                    <option value="Ingleses - Terminal Rodoviária">Ingleses - Terminal Rodoviária</option>
-                    <option value="Norte da Ilha (Jurerê, Ponta das Canas, Lagoinha)">Norte da Ilha (Jurerê, Ponta das Canas, Lagoinha)</option>
-                  </select>
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="term-fecha">Fecha del viaje</label>
-                  <input type="date" id="term-fecha" class="control-input" value="2026-12-20" onchange="updateCouponMessage('term')">
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="term-pax">Pasajeros</label>
-                  <input type="number" id="term-pax" class="control-input" min="1" max="15" value="2" oninput="updateCouponMessage('term')">
-                </div>
-              </div>
-
-              <div class="field-group">
-                <div class="message-header-row">
-                  <label class="field-label" for="msg-term">Mensaje editable para WhatsApp</label>
-                  <button type="button" class="btn-mini-reset" onclick="resetCouponMessage('term')">Restablecer texto</button>
-                </div>
-                <textarea id="msg-term" class="control-textarea" rows="5" oninput="markEdited('term')"></textarea>
-              </div>
-
-              <div class="cta-row">
-                <a id="wa-btn-term" class="btn-wa" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend(event, 'term')">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.13c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.41-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.22.58.35.08.13.08.73-.16 1.41z"/></svg>
-                  <span>Enviar por WhatsApp</span>
-                </a>
-                <button type="button" class="btn-copy" onclick="copyCouponMessage('term')">Copiar</button>
-              </div>
-              <div class="wa-route-meta">
-                <span class="advisor-target-text">Destino: wa.me/5492235678263</span>
-                <span>50/50 automático</span>
-              </div>
-              <div class="status-banner" id="status-term" role="status" aria-live="polite"></div>
+            <div class="field-group">
+              <label class="field-label" for="sand-pax">Personas</label>
+              <input class="field-control" type="number" id="sand-pax" min="1" max="30" value="2" oninput="updateSand(true)">
             </div>
           </div>
-        </article>
 
-        <!-- 3. VUELOS EN PARAPENTE (O.V.N.I.) -->
-        <article class="coupon-card-wrap" data-category="aventura">
-          <div class="coupon-card accent-green">
-            <div class="coupon-header">
-              <div class="coupon-meta-row">
-                <span class="coupon-category">Aventura · CBVL &amp; ANAC</span>
-                <span class="coupon-price-badge">Desde R$ 430 / pax</span>
-              </div>
-              <h2 class="coupon-title">Vuelos en Parapente — O.V.N.I. Escola de Parapente</h2>
-              <p class="coupon-desc">Desde 1994, única escuela del Norte de la Isla autorizada por CBVL y ANAC. Vuelo doble con equipo completo, instructor habilitado y Seguro Aventura. Si el clima no permite volar, se reprograma o se devuelve la seña.</p>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="sand-boards">Cantidad de tablas</label>
+              <input class="field-control" type="number" id="sand-boards" min="1" max="15" value="2" oninput="updateSand(true)">
             </div>
-            <div class="coupon-perforation" aria-hidden="true">
-              <span class="coupon-notch left"></span>
-              <span class="coupon-notch right"></span>
-            </div>
-            <div class="coupon-body">
-              <div class="fields-grid two-col">
-                <div class="field-group full-span">
-                  <label class="field-label" for="para-tier">Tarifa por tamaño de grupo</label>
-                  <select id="para-tier" class="control-select" onchange="syncParapenteFromTier(); updateCouponMessage('para')">
-                    <option value="1-2">1–2 personas — R$ 450 por persona</option>
-                    <option value="3-4">3–4 personas — R$ 430 por persona</option>
-                    <option value="5+">5+ personas — Consultar promoción grupal</option>
-                  </select>
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="para-fecha">Fecha estimada</label>
-                  <input type="date" id="para-fecha" class="control-input" value="2026-12-20" onchange="updateCouponMessage('para')">
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="para-pax">Cantidad de personas</label>
-                  <input type="number" id="para-pax" class="control-input" min="1" max="20" value="2" oninput="syncParapenteFromPax(); updateCouponMessage('para')">
-                </div>
-                <div class="field-group full-span">
-                  <label class="checkbox-row" for="para-gopro">
-                    <input type="checkbox" id="para-gopro" onchange="updateCouponMessage('para')">
-                    <span>Agregar filmación GoPro (+ R$ 100 por persona)</span>
-                  </label>
-                </div>
-              </div>
-
-              <div class="live-quote-box">
-                <span class="quote-label">Total estimado vuelo</span>
-                <span class="quote-value" id="para-quote">R$ 900 (2 × R$ 450)</span>
-              </div>
-
-              <div class="field-group">
-                <div class="message-header-row">
-                  <label class="field-label" for="msg-para">Mensaje editable para WhatsApp</label>
-                  <button type="button" class="btn-mini-reset" onclick="resetCouponMessage('para')">Restablecer texto</button>
-                </div>
-                <textarea id="msg-para" class="control-textarea" rows="5" oninput="markEdited('para')"></textarea>
-              </div>
-
-              <div class="cta-row">
-                <a id="wa-btn-para" class="btn-wa" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend(event, 'para')">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.13c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.41-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.22.58.35.08.13.08.73-.16 1.41z"/></svg>
-                  <span>Enviar por WhatsApp</span>
-                </a>
-                <button type="button" class="btn-copy" onclick="copyCouponMessage('para')">Copiar</button>
-              </div>
-              <div class="wa-route-meta">
-                <span class="advisor-target-text">Destino: wa.me/5492235678263</span>
-                <span>50/50 automático</span>
-              </div>
-              <div class="status-banner" id="status-para" role="status" aria-live="polite"></div>
+            <div class="field-group">
+              <label class="field-label" for="sand-hours">Horas por tabla</label>
+              <input class="field-control" type="number" id="sand-hours" min="1" max="8" value="1" oninput="updateSand(true)">
             </div>
           </div>
-        </article>
 
-        <!-- 4. LAGOA SANDBOARD -->
-        <article class="coupon-card-wrap" data-category="aventura">
-          <div class="coupon-card accent-green">
-            <div class="coupon-header">
-              <div class="coupon-meta-row">
-                <span class="coupon-category">Dunas Lagoa da Conceição</span>
-                <span class="coupon-price-badge">R$ 40 / tabla · 1 hora</span>
-              </div>
-              <h2 class="coupon-title">Lagoa Sandboard (Sandboard &amp; Skibunda)</h2>
-              <p class="coupon-desc">Av. das Rendeiras (al lado del Nº 732), Lagoa da Conceição. Diversión en las dunas para adultos y chicos. Cada tabla se puede compartir entre varias personas.</p>
+          <div class="field-group">
+            <label class="field-label" for="sand-names">Nombres para la reserva (opcional)</label>
+            <input class="field-control" type="text" id="sand-names" placeholder="Ej: Lucía Gómez, Marcos Díaz" oninput="updateSand(true)">
+          </div>
+        </div>
+
+        <button type="button" class="btn-consult" onclick="toggleWaPanel('sand')">
+          <i data-lucide="message-circle" aria-hidden="true"></i>
+          <span>Consultar o reservar Sandboard</span>
+        </button>
+
+        <div class="wa-panel" id="panel-sand">
+          <div class="wa-panel-head">
+            <span class="wa-assigned" id="assigned-sand">Línea 50/50: +54 9 342 615 7734</span>
+            <button type="button" class="btn-swap-line" onclick="swapCardLine('sand')">Cambiar línea</button>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="msg-sand">Vista previa del mensaje (editable)</label>
+            <textarea class="wa-textarea" id="msg-sand" oninput="syncWaHref('sand')"></textarea>
+          </div>
+          <div class="wa-actions">
+            <a class="btn-wa-send" id="btn-sand" href="whatsapp://send?phone=5493426157734" onclick="recordWaSend('sand')">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" onclick="copyWaMessage('sand')">Copiar</button>
+          </div>
+          <p class="wa-link-plain" id="plain-sand"></p>
+          <p class="wa-feedback" id="fb-sand" aria-live="polite"></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         5. TOURS, SHOPPINGS, NÁUTICA Y PARQUES
+         ============================================================ -->
+    <section class="section-block" data-cat="tours" id="sec-tours">
+      <div class="section-head">
+        <span class="section-kicker">05 · Recorridos y Excursiones</span>
+        <h2 class="section-title">Playas Tour, Shopping, City Tour y Náutica</h2>
+        <p class="section-desc">Experiencias privadas y grupales por la isla y la región de Santa Catarina con operadores verificados.</p>
+      </div>
+
+      <!-- 5A. PLAYAS TOUR -->
+      <article class="coupon-card" id="card-playas">
+        <div class="coupon-header">
+          <div class="coupon-meta-row">
+            <span class="coupon-code">CUPÓN FP-PLAYAS</span>
+            <span class="coupon-badge">Incluye sillas y conservadora</span>
+          </div>
+          <h3 class="coupon-title">Playas Tour Privado (8 horas)</h3>
+          <p class="coupon-copy">Recorrido en auto privado hasta 4 personas con reposeras y conservadora. Rutas organizadas por zona (Norte o Este) para evitar demoras de tránsito.</p>
+        </div>
+
+        <div class="quote-readout">
+          <span class="quote-label">Referencia vehículo</span>
+          <span class="quote-value" id="playas-price">Desde R$ 550</span>
+          <p class="quote-note">Tarifa base R$ 550 vigente hasta 15/12/2026 (hasta 4 pax). Temporada alta desde 16/12 a confirmar por WhatsApp.</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="playas-mode">Circuito / Modalidad</label>
+            <select class="field-control" id="playas-mode" onchange="updatePlayas(true)">
+              <option value="Playas Norte (Lagoinha, Ponta das Canas, Canasvieiras y Jurerê)">Playas Norte (Lagoinha, Ponta das Canas, Canasvieiras y Jurerê)</option>
+              <option value="Playas del Este (Joaquina, Mole y Barra da Lagoa)">Playas del Este (Joaquina, Mole y Barra da Lagoa)</option>
+              <option value="Circuito Sur (Campeche y Morro das Pedras)">Circuito Sur (Campeche y Morro das Pedras)</option>
+            </select>
+          </div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="playas-date">Fecha</label>
+              <input class="field-control" type="date" id="playas-date" onchange="updatePlayas(true)">
             </div>
-            <div class="coupon-perforation" aria-hidden="true">
-              <span class="coupon-notch left"></span>
-              <span class="coupon-notch right"></span>
-            </div>
-            <div class="coupon-body">
-              <div class="fields-grid two-col">
-                <div class="field-group">
-                  <label class="field-label" for="sand-fecha">Fecha</label>
-                  <input type="date" id="sand-fecha" class="control-input" value="2026-12-20" onchange="updateCouponMessage('sand')">
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="sand-pax">Personas</label>
-                  <input type="number" id="sand-pax" class="control-input" min="1" max="30" value="2" oninput="updateCouponMessage('sand')">
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="sand-tablas">Cantidad de tablas</label>
-                  <input type="number" id="sand-tablas" class="control-input" min="1" max="20" value="1" oninput="updateCouponMessage('sand')">
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="sand-horas">Horas de alquiler</label>
-                  <select id="sand-horas" class="control-select" onchange="updateCouponMessage('sand')">
-                    <option value="1">1 hora (R$ 40 / tabla)</option>
-                    <option value="2">2 horas (R$ 80 / tabla)</option>
-                    <option value="3">3 horas (R$ 120 / tabla)</option>
-                  </select>
-                </div>
-                <div class="field-group full-span">
-                  <label class="field-label" for="sand-nombres">Nombres para reserva o consulta (opcional)</label>
-                  <input type="text" id="sand-nombres" class="control-input" placeholder="Ej: Lucía y Mateo / Consultar horario tarde" oninput="updateCouponMessage('sand')">
-                </div>
-              </div>
-
-              <div class="live-quote-box">
-                <span class="quote-label">Total alquiler tablas</span>
-                <span class="quote-value" id="sand-quote">R$ 40 (1 tabla × 1 h)</span>
-              </div>
-
-              <div class="field-group">
-                <div class="message-header-row">
-                  <label class="field-label" for="msg-sand">Mensaje editable para WhatsApp</label>
-                  <button type="button" class="btn-mini-reset" onclick="resetCouponMessage('sand')">Restablecer texto</button>
-                </div>
-                <textarea id="msg-sand" class="control-textarea" rows="5" oninput="markEdited('sand')"></textarea>
-              </div>
-
-              <div class="cta-row">
-                <a id="wa-btn-sand" class="btn-wa" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend(event, 'sand')">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.13c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.41-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.22.58.35.08.13.08.73-.16 1.41z"/></svg>
-                  <span>Enviar por WhatsApp</span>
-                </a>
-                <button type="button" class="btn-copy" onclick="copyCouponMessage('sand')">Copiar</button>
-              </div>
-              <div class="wa-route-meta">
-                <span class="advisor-target-text">Destino: wa.me/5492235678263</span>
-                <span>50/50 automático</span>
-              </div>
-              <div class="status-banner" id="status-sand" role="status" aria-live="polite"></div>
+            <div class="field-group">
+              <label class="field-label" for="playas-pax">Personas</label>
+              <select class="field-control" id="playas-pax" onchange="updatePlayas(true)">
+                <option value="1-2">1–2 personas</option>
+                <option value="3-4" selected>3–4 personas</option>
+                <option value="5+">5+ personas (consultar van)</option>
+              </select>
             </div>
           </div>
-        </article>
+        </div>
 
-        <!-- 5. TOUR PRIVADO PLAYAS DEL NORTE 8 HS -->
-        <article class="coupon-card-wrap" data-category="tours">
-          <div class="coupon-card">
-            <div class="coupon-header">
-              <div class="coupon-meta-row">
-                <span class="coupon-category">Tour Privado 8 Horas</span>
-                <span class="coupon-price-badge">Ref. R$ 550 (hasta 4 pax)</span>
-              </div>
-              <h2 class="coupon-title">Tour Privado Playas del Norte (8 hs)</h2>
-              <p class="coupon-desc">Recorrido exclusivo optimizado por zona (Lagoinha, Ponta das Canas, Canasvieiras, Jurerê) para evitar tránsito. Incluye sillas de playa y conservadora.</p>
+        <button type="button" class="btn-consult" onclick="toggleWaPanel('playas')">
+          <i data-lucide="message-circle" aria-hidden="true"></i>
+          <span>Consultar Playas Tour</span>
+        </button>
+
+        <div class="wa-panel" id="panel-playas">
+          <div class="wa-panel-head">
+            <span class="wa-assigned" id="assigned-playas">Línea 50/50: +54 9 223 567 8263</span>
+            <button type="button" class="btn-swap-line" onclick="swapCardLine('playas')">Cambiar línea</button>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="msg-playas">Vista previa del mensaje (editable)</label>
+            <textarea class="wa-textarea" id="msg-playas" oninput="syncWaHref('playas')"></textarea>
+          </div>
+          <div class="wa-actions">
+            <a class="btn-wa-send" id="btn-playas" href="whatsapp://send?phone=5492235678263" onclick="recordWaSend('playas')">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" onclick="copyWaMessage('playas')">Copiar</button>
+          </div>
+          <p class="wa-link-plain" id="plain-playas"></p>
+          <p class="wa-feedback" id="fb-playas" aria-live="polite"></p>
+        </div>
+      </article>
+
+      <!-- 5B. TOUR DE COMPRAS — 3 SHOPPINGS -->
+      <article class="coupon-card is-turquoise" id="card-shop">
+        <div class="coupon-header">
+          <div class="coupon-meta-row">
+            <span class="coupon-code">CUPÓN FP-SHOP</span>
+            <span class="coupon-badge is-cyan">3 Shoppings Floripa</span>
+          </div>
+          <h3 class="coupon-title">Tour de Compras — Shoppings de Florianópolis</h3>
+          <p class="coupon-copy">Traslado cómodo ida y vuelta con espera para recorrer Floripa Shopping, Villa Romana Shopping y Continente Shopping.</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="shop-mode">Modalidad de compras</label>
+            <select class="field-control" id="shop-mode" onchange="updateShop(true)">
+              <option value="Tour 3 Shoppings Completo (Floripa, Villa Romana y Continente)">Tour 3 Shoppings (Floripa, Villa Romana y Continente)</option>
+              <option value="Floripa Shopping + Villa Romana (Isla)">Floripa Shopping + Villa Romana (Isla)</option>
+              <option value="Continente Shopping (San José)">Continente Shopping (San José)</option>
+            </select>
+          </div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="shop-date">Fecha</label>
+              <input class="field-control" type="date" id="shop-date" onchange="updateShop(true)">
             </div>
-            <div class="coupon-perforation" aria-hidden="true">
-              <span class="coupon-notch left"></span>
-              <span class="coupon-notch right"></span>
-            </div>
-            <div class="coupon-body">
-              <div class="fields-grid two-col">
-                <div class="field-group">
-                  <label class="field-label" for="norte-fecha">Fecha deseada</label>
-                  <input type="date" id="norte-fecha" class="control-input" value="2026-12-20" onchange="updateCouponMessage('norte')">
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="norte-pax">Pasajeros</label>
-                  <input type="number" id="norte-pax" class="control-input" min="1" max="15" value="4" oninput="updateCouponMessage('norte')">
-                </div>
-                <div class="field-group full-span">
-                  <label class="field-label" for="norte-mod">Modalidad de circuito</label>
-                  <select id="norte-mod" class="control-select" onchange="updateCouponMessage('norte')">
-                    <option value="Circuito Playas del Norte (Lagoinha, Ponta das Canas, Canasvieiras, Jurerê)">Circuito Playas del Norte (Lagoinha, Ponta, Canasvieiras, Jurerê)</option>
-                    <option value="Playas del Norte + Almuerzo frente al mar">Playas del Norte + Almuerzo frente al mar</option>
-                    <option value="Ruta de playas a medida según viento y marea">Ruta de playas a medida según viento y marea</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="field-group">
-                <div class="message-header-row">
-                  <label class="field-label" for="msg-norte">Mensaje editable para WhatsApp</label>
-                  <button type="button" class="btn-mini-reset" onclick="resetCouponMessage('norte')">Restablecer texto</button>
-                </div>
-                <textarea id="msg-norte" class="control-textarea" rows="5" oninput="markEdited('norte')"></textarea>
-              </div>
-
-              <div class="cta-row">
-                <a id="wa-btn-norte" class="btn-wa" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend(event, 'norte')">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.13c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.41-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.22.58.35.08.13.08.73-.16 1.41z"/></svg>
-                  <span>Enviar por WhatsApp</span>
-                </a>
-                <button type="button" class="btn-copy" onclick="copyCouponMessage('norte')">Copiar</button>
-              </div>
-              <div class="wa-route-meta">
-                <span class="advisor-target-text">Destino: wa.me/5492235678263</span>
-                <span>50/50 automático</span>
-              </div>
-              <div class="status-banner" id="status-norte" role="status" aria-live="polite"></div>
+            <div class="field-group">
+              <label class="field-label" for="shop-pax">Personas</label>
+              <select class="field-control" id="shop-pax" onchange="updateShop(true)">
+                <option value="1-2">1–2 personas</option>
+                <option value="3-4" selected>3–4 personas</option>
+                <option value="5+">5+ personas</option>
+              </select>
             </div>
           </div>
-        </article>
+        </div>
 
-        <!-- 6. DÍA DE SHOPPING EN FLORIPA -->
-        <article class="coupon-card-wrap" data-category="tours">
-          <div class="coupon-card">
-            <div class="coupon-header">
-              <div class="coupon-meta-row">
-                <span class="coupon-category">Tour de Compras</span>
-                <span class="coupon-price-badge">3 Shoppings Floripa</span>
-              </div>
-              <h2 class="coupon-title">Día de Shopping en Floripa</h2>
-              <p class="coupon-desc">Salida y regreso desde tu alojamiento hacia Floripa Shopping, Villa Romana y Continente Shopping, optimizando horarios de tránsito.</p>
+        <button type="button" class="btn-consult" onclick="toggleWaPanel('shop')">
+          <i data-lucide="message-circle" aria-hidden="true"></i>
+          <span>Consultar Tour de Shopping</span>
+        </button>
+
+        <div class="wa-panel" id="panel-shop">
+          <div class="wa-panel-head">
+            <span class="wa-assigned" id="assigned-shop">Línea 50/50: +54 9 342 615 7734</span>
+            <button type="button" class="btn-swap-line" onclick="swapCardLine('shop')">Cambiar línea</button>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="msg-shop">Vista previa del mensaje (editable)</label>
+            <textarea class="wa-textarea" id="msg-shop" oninput="syncWaHref('shop')"></textarea>
+          </div>
+          <div class="wa-actions">
+            <a class="btn-wa-send" id="btn-shop" href="whatsapp://send?phone=5493426157734" onclick="recordWaSend('shop')">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" onclick="copyWaMessage('shop')">Copiar</button>
+          </div>
+          <p class="wa-link-plain" id="plain-shop"></p>
+          <p class="wa-feedback" id="fb-shop" aria-live="polite"></p>
+        </div>
+      </article>
+
+      <!-- 5C. CITY TOUR & PARQUES REGIONALES -->
+      <article class="coupon-card" id="card-city">
+        <div class="coupon-header">
+          <div class="coupon-meta-row">
+            <span class="coupon-code">CUPÓN FP-CITY</span>
+            <span class="coupon-badge">Escapadas y Parques</span>
+          </div>
+          <h3 class="coupon-title">City Tours, Parques y Destinos Regionales</h3>
+          <p class="coupon-copy">City Tour Florianópolis o Balneário Camboriú, Beto Carrero World (1 o 2 días), Aqua Show Park, Oceanic Aquarium, Bombinhas y Praia do Rosa.</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="city-mode">Experiencia o destino</label>
+            <select class="field-control" id="city-mode" onchange="updateCity(true)">
+              <option value="City Tour Florianópolis">City Tour Florianópolis</option>
+              <option value="City Tour Balneário Camboriú">City Tour Balneário Camboriú</option>
+              <option value="Beto Carrero World (Penha — entrada 1 o 2 días + traslado)">Beto Carrero World (Penha — 1 o 2 días)</option>
+              <option value="Aqua Show Park (Ingleses)">Aqua Show Park (Ingleses)</option>
+              <option value="Oceanic Aquarium (Balneário Camboriú)">Oceanic Aquarium (Balneário Camboriú)</option>
+              <option value="Traslado / Escapada a Bombas y Bombinhas">Bombas y Bombinhas (ref. FLN R$ 380)</option>
+              <option value="Praia do Rosa / Garopaba">Praia do Rosa / Garopaba</option>
+              <option value="Blumenau / Pomerode">Blumenau / Pomerode</option>
+            </select>
+          </div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="city-date">Fecha</label>
+              <input class="field-control" type="date" id="city-date" onchange="updateCity(true)">
             </div>
-            <div class="coupon-perforation" aria-hidden="true">
-              <span class="coupon-notch left"></span>
-              <span class="coupon-notch right"></span>
-            </div>
-            <div class="coupon-body">
-              <div class="fields-grid two-col">
-                <div class="field-group">
-                  <label class="field-label" for="shop-fecha">Fecha</label>
-                  <input type="date" id="shop-fecha" class="control-input" value="2026-12-20" onchange="updateCouponMessage('shop')">
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="shop-pax">Personas</label>
-                  <input type="number" id="shop-pax" class="control-input" min="1" max="15" value="2" oninput="updateCouponMessage('shop')">
-                </div>
-                <div class="field-group full-span">
-                  <label class="field-label" for="shop-mod">Modalidad de compras</label>
-                  <select id="shop-mod" class="control-select" onchange="updateCouponMessage('shop')">
-                    <option value="Circuito 3 Shoppings (Floripa, Villa Romana y Continente)">Circuito 3 Shoppings (Floripa, Villa Romana y Continente)</option>
-                    <option value="Floripa Shopping + Villa Romana (Media jornada)">Floripa Shopping + Villa Romana (Media jornada)</option>
-                    <option value="Continente Shopping ida y vuelta con espera">Continente Shopping ida y vuelta con espera</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="field-group">
-                <div class="message-header-row">
-                  <label class="field-label" for="msg-shop">Mensaje editable para WhatsApp</label>
-                  <button type="button" class="btn-mini-reset" onclick="resetCouponMessage('shop')">Restablecer texto</button>
-                </div>
-                <textarea id="msg-shop" class="control-textarea" rows="5" oninput="markEdited('shop')"></textarea>
-              </div>
-
-              <div class="cta-row">
-                <a id="wa-btn-shop" class="btn-wa" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend(event, 'shop')">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.13c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.41-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.22.58.35.08.13.08.73-.16 1.41z"/></svg>
-                  <span>Enviar por WhatsApp</span>
-                </a>
-                <button type="button" class="btn-copy" onclick="copyCouponMessage('shop')">Copiar</button>
-              </div>
-              <div class="wa-route-meta">
-                <span class="advisor-target-text">Destino: wa.me/5492235678263</span>
-                <span>50/50 automático</span>
-              </div>
-              <div class="status-banner" id="status-shop" role="status" aria-live="polite"></div>
+            <div class="field-group">
+              <label class="field-label" for="city-pax">Personas</label>
+              <input class="field-control" type="number" id="city-pax" min="1" max="50" value="2" oninput="updateCity(true)">
             </div>
           </div>
-        </article>
+        </div>
 
-        <!-- 7. MERCADO PÚBLICO Y CENTRO HISTÓRICO -->
-        <article class="coupon-card-wrap" data-category="tours">
-          <div class="coupon-card">
-            <div class="coupon-header">
-              <div class="coupon-meta-row">
-                <span class="coupon-category">City Tour &amp; Cultura</span>
-                <span class="coupon-price-badge">Centro Histórico</span>
-              </div>
-              <h2 class="coupon-title">Mercado Público y Centro de Florianópolis</h2>
-              <p class="coupon-desc">Descubrí el Mercado Público, la Praça XV, el mirador del Puente Hercílio Luz y la gastronomía tradicional del centro isleño.</p>
+        <button type="button" class="btn-consult" onclick="toggleWaPanel('city')">
+          <i data-lucide="message-circle" aria-hidden="true"></i>
+          <span>Consultar City Tour / Parque</span>
+        </button>
+
+        <div class="wa-panel" id="panel-city">
+          <div class="wa-panel-head">
+            <span class="wa-assigned" id="assigned-city">Línea 50/50: +54 9 223 567 8263</span>
+            <button type="button" class="btn-swap-line" onclick="swapCardLine('city')">Cambiar línea</button>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="msg-city">Vista previa del mensaje (editable)</label>
+            <textarea class="wa-textarea" id="msg-city" oninput="syncWaHref('city')"></textarea>
+          </div>
+          <div class="wa-actions">
+            <a class="btn-wa-send" id="btn-city" href="whatsapp://send?phone=5492235678263" onclick="recordWaSend('city')">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" onclick="copyWaMessage('city')">Copiar</button>
+          </div>
+          <p class="wa-link-plain" id="plain-city"></p>
+          <p class="wa-feedback" id="fb-city" aria-live="polite"></p>
+        </div>
+      </article>
+
+      <!-- 5D. PASEOS NÁUTICOS -->
+      <article class="coupon-card is-turquoise" id="card-naut">
+        <div class="coupon-header">
+          <div class="coupon-meta-row">
+            <span class="coupon-code">CUPÓN FP-MAR</span>
+            <span class="coupon-badge is-cyan">Islas y Embarcaciones</span>
+          </div>
+          <h3 class="coupon-title">Paseos Náuticos y Actividades Acuáticas</h3>
+          <p class="coupon-copy">Ilha do Campeche, Barco Pirata hacia Anhatomirim, Ilha do Francês en lancha rápida (snorkel y kayak), buceo, lanchas privadas (4 u 8 hs) y motos de agua.</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="naut-mode">Paseo náutico</label>
+            <select class="field-control" id="naut-mode" onchange="updateNaut(true)">
+              <option value="Ilha do Campeche">Ilha do Campeche</option>
+              <option value="Barco Pirata (Canasvieiras / Centro hacia Ilha de Anhatomirim)">Barco Pirata hacia Ilha de Anhatomirim</option>
+              <option value="Ilha do Francês en lancha rápida con snorkel y kayak">Ilha do Francês en lancha rápida (snorkel/kayak)</option>
+              <option value="Buceo / Bautismo submarino">Buceo / Bautismo submarino</option>
+              <option value="Alquiler de lancha privada (4 u 8 hs desde Jurerê, Canasvieiras o Barra da Lagoa)">Alquiler de lancha privada (4 u 8 hs)</option>
+              <option value="Alquiler de motos de agua">Alquiler de motos de agua</option>
+              <option value="Tour de ostras">Tour de ostras</option>
+            </select>
+          </div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="naut-date">Fecha</label>
+              <input class="field-control" type="date" id="naut-date" onchange="updateNaut(true)">
             </div>
-            <div class="coupon-perforation" aria-hidden="true">
-              <span class="coupon-notch left"></span>
-              <span class="coupon-notch right"></span>
-            </div>
-            <div class="coupon-body">
-              <div class="fields-grid two-col">
-                <div class="field-group">
-                  <label class="field-label" for="merc-fecha">Fecha</label>
-                  <input type="date" id="merc-fecha" class="control-input" value="2026-12-20" onchange="updateCouponMessage('merc')">
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="merc-pax">Personas</label>
-                  <input type="number" id="merc-pax" class="control-input" min="1" max="15" value="2" oninput="updateCouponMessage('merc')">
-                </div>
-                <div class="field-group full-span">
-                  <label class="field-label" for="merc-mod">Modalidad</label>
-                  <select id="merc-mod" class="control-select" onchange="updateCouponMessage('merc')">
-                    <option value="City Tour Centro Histórico + Mercado Público">City Tour Centro Histórico + Mercado Público</option>
-                    <option value="Traslado ida y vuelta con espera para almuerzo en el Mercado">Traslado ida y vuelta con espera para almuerzo en el Mercado</option>
-                    <option value="Paseo Centro + Puente Hercílio Luz al atardecer">Paseo Centro + Puente Hercílio Luz al atardecer</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="field-group">
-                <div class="message-header-row">
-                  <label class="field-label" for="msg-merc">Mensaje editable para WhatsApp</label>
-                  <button type="button" class="btn-mini-reset" onclick="resetCouponMessage('merc')">Restablecer texto</button>
-                </div>
-                <textarea id="msg-merc" class="control-textarea" rows="5" oninput="markEdited('merc')"></textarea>
-              </div>
-
-              <div class="cta-row">
-                <a id="wa-btn-merc" class="btn-wa" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend(event, 'merc')">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.13c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.41-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.22.58.35.08.13.08.73-.16 1.41z"/></svg>
-                  <span>Enviar por WhatsApp</span>
-                </a>
-                <button type="button" class="btn-copy" onclick="copyCouponMessage('merc')">Copiar</button>
-              </div>
-              <div class="wa-route-meta">
-                <span class="advisor-target-text">Destino: wa.me/5492235678263</span>
-                <span>50/50 automático</span>
-              </div>
-              <div class="status-banner" id="status-merc" role="status" aria-live="polite"></div>
+            <div class="field-group">
+              <label class="field-label" for="naut-pax">Personas</label>
+              <input class="field-control" type="number" id="naut-pax" min="1" max="30" value="2" oninput="updateNaut(true)">
             </div>
           </div>
-        </article>
+        </div>
 
-        <!-- 8. TRASLADO EJECUTIVO SHOW SHAKIRA / RÉVEILLON 2027 (BALNEÁRIO CAMBORIÚ) -->
-        <article class="coupon-card-wrap" data-category="traslados">
-          <div class="coupon-card accent-gold">
-            <div class="coupon-header">
-              <div class="coupon-meta-row">
-                <span class="coupon-category">Traslado Ejecutivo · Eventos BC</span>
-                <span class="coupon-price-badge">Van 15 pax · Licencia SIE/SC</span>
-              </div>
-              <h2 class="coupon-title">Show Shakira &amp; Réveillon 2027 en Balneário Camboriú</h2>
-              <p class="coupon-desc">Van ejecutiva 15 pax (Micro/Bus disponibles) ida y vuelta con espera incluida desde Floripa. Operado con 048 Turismo &amp; Fretamento (requiere lista de pasajeros con DNI).</p>
+        <button type="button" class="btn-consult" onclick="toggleWaPanel('naut')">
+          <i data-lucide="message-circle" aria-hidden="true"></i>
+          <span>Consultar paseo náutico</span>
+        </button>
+
+        <div class="wa-panel" id="panel-naut">
+          <div class="wa-panel-head">
+            <span class="wa-assigned" id="assigned-naut">Línea 50/50: +54 9 342 615 7734</span>
+            <button type="button" class="btn-swap-line" onclick="swapCardLine('naut')">Cambiar línea</button>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="msg-naut">Vista previa del mensaje (editable)</label>
+            <textarea class="wa-textarea" id="msg-naut" oninput="syncWaHref('naut')"></textarea>
+          </div>
+          <div class="wa-actions">
+            <a class="btn-wa-send" id="btn-naut" href="whatsapp://send?phone=5493426157734" onclick="recordWaSend('naut')">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" onclick="copyWaMessage('naut')">Copiar</button>
+          </div>
+          <p class="wa-link-plain" id="plain-naut"></p>
+          <p class="wa-feedback" id="fb-naut" aria-live="polite"></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         6. CIRCUITO GASTRONÓMICO Y EVENTOS ESPECIALES
+         ============================================================ -->
+    <section class="section-block" data-cat="gastro" id="sec-gastro">
+      <div class="section-head">
+        <span class="section-kicker">06 · Beneficios y Eventos 2026/2027</span>
+        <h2 class="section-title">Circuito Gastronómico y Traslados Especiales</h2>
+        <p class="section-desc">Beneficios con cupón Floripa Point en gastronomía local y traslados especiales para eventos de temporada.</p>
+      </div>
+
+      <!-- 6A. CIRCUITO GASTRONÓMICO: RANCHO DO PESCADOR -->
+      <article class="coupon-card is-solar" id="card-gastro">
+        <div class="coupon-header">
+          <div class="coupon-meta-row">
+            <span class="coupon-code">CUPÓN FP-GASTRO</span>
+            <span class="coupon-badge">Caipirinha o 10% OFF</span>
+          </div>
+          <h3 class="coupon-title">Circuito Gastronómico — Rancho do Pescador (Lagoinha)</h3>
+          <p class="coupon-copy">Restaurante de playa especialista en frutos del mar en Lagoinha (Norte de la Isla). Sin reserva previa obligatoria; consultá tu cupón vigente antes de ir.</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="gastro-benefit">Beneficio a consultar</label>
+            <select class="field-control" id="gastro-benefit" onchange="updateGastro(true)">
+              <option value="Caipirinha de cortesía con cupón Floripa Point">Caipirinha de cortesía</option>
+              <option value="10% OFF con cupón Floripa Point">10% OFF en la cuenta con cupón</option>
+            </select>
+          </div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="gastro-date">Fecha estimada</label>
+              <input class="field-control" type="date" id="gastro-date" onchange="updateGastro(true)">
             </div>
-            <div class="coupon-perforation" aria-hidden="true">
-              <span class="coupon-notch left"></span>
-              <span class="coupon-notch right"></span>
-            </div>
-            <div class="coupon-body">
-              <div class="fields-grid two-col">
-                <div class="field-group full-span">
-                  <label class="field-label" for="bc-mod">Evento o modalidad</label>
-                  <select id="bc-mod" class="control-select" onchange="updateCouponMessage('bc')">
-                    <option value="Show Shakira en Balneário Camboriú (Ida y vuelta con espera)">Show Shakira en Balneário Camboriú (Ida y vuelta con espera)</option>
-                    <option value="Réveillon 2027 en Balneário Camboriú (Ida y vuelta con espera)">Réveillon 2027 en Balneário Camboriú (Ida y vuelta con espera)</option>
-                    <option value="Traslado grupal privado a Balneário Camboriú (Van / Micro / Bus)">Traslado grupal privado a Balneário Camboriú (Van / Micro / Bus)</option>
-                  </select>
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="bc-fecha">Fecha del evento</label>
-                  <input type="date" id="bc-fecha" class="control-input" value="2026-12-31" onchange="updateCouponMessage('bc')">
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="bc-pax">Lugares / Pasajeros</label>
-                  <input type="number" id="bc-pax" class="control-input" min="1" max="50" value="2" oninput="updateCouponMessage('bc')">
-                </div>
-              </div>
-
-              <div class="field-group">
-                <div class="message-header-row">
-                  <label class="field-label" for="msg-bc">Mensaje editable para WhatsApp</label>
-                  <button type="button" class="btn-mini-reset" onclick="resetCouponMessage('bc')">Restablecer texto</button>
-                </div>
-                <textarea id="msg-bc" class="control-textarea" rows="5" oninput="markEdited('bc')"></textarea>
-              </div>
-
-              <div class="cta-row">
-                <a id="wa-btn-bc" class="btn-wa" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend(event, 'bc')">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.13c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.41-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.22.58.35.08.13.08.73-.16 1.41z"/></svg>
-                  <span>Enviar por WhatsApp</span>
-                </a>
-                <button type="button" class="btn-copy" onclick="copyCouponMessage('bc')">Copiar</button>
-              </div>
-              <div class="wa-route-meta">
-                <span class="advisor-target-text">Destino: wa.me/5492235678263</span>
-                <span>50/50 automático</span>
-              </div>
-              <div class="status-banner" id="status-bc" role="status" aria-live="polite"></div>
+            <div class="field-group">
+              <label class="field-label" for="gastro-pax">Comensales</label>
+              <input class="field-control" type="number" id="gastro-pax" min="1" max="20" value="2" oninput="updateGastro(true)">
             </div>
           </div>
-        </article>
+        </div>
 
-        <!-- 9. HOSPEDAJE EN LAGOINHA DO NORTE / RESIDENCIAL CORUJÃO -->
-        <article class="coupon-card-wrap" data-category="estadia">
-          <div class="coupon-card accent-gold">
-            <div class="coupon-header">
-              <div class="coupon-meta-row">
-                <span class="coupon-category">Alojamiento · Lagoinha do Norte</span>
-                <span class="coupon-price-badge">Reserva Directa</span>
-              </div>
-              <h2 class="coupon-title">Hospedaje en Lagoinha do Norte / Residencial Corujão</h2>
-              <p class="coupon-desc">Apartamentos, residenciales y posadas en el Norte de la Isla. Base operativa de Floripa Point con reserva directa y orientación personalizada en español.</p>
+        <button type="button" class="btn-consult" onclick="toggleWaPanel('gastro')">
+          <i data-lucide="message-circle" aria-hidden="true"></i>
+          <span>Activar cupón gastronómico</span>
+        </button>
+
+        <div class="wa-panel" id="panel-gastro">
+          <div class="wa-panel-head">
+            <span class="wa-assigned" id="assigned-gastro">Línea 50/50: +54 9 223 567 8263</span>
+            <button type="button" class="btn-swap-line" onclick="swapCardLine('gastro')">Cambiar línea</button>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="msg-gastro">Vista previa del mensaje (editable)</label>
+            <textarea class="wa-textarea" id="msg-gastro" oninput="syncWaHref('gastro')"></textarea>
+          </div>
+          <div class="wa-actions">
+            <a class="btn-wa-send" id="btn-gastro" href="whatsapp://send?phone=5492235678263" onclick="recordWaSend('gastro')">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" onclick="copyWaMessage('gastro')">Copiar</button>
+          </div>
+          <p class="wa-link-plain" id="plain-gastro"></p>
+          <p class="wa-feedback" id="fb-gastro" aria-live="polite"></p>
+        </div>
+      </article>
+
+      <!-- 6B. EVENTO RÉVEILLON & SHOW DE SHAKIRA EN BALNEÁRIO CAMBORIÚ -->
+      <article class="coupon-card" id="card-shakira">
+        <div class="coupon-header">
+          <div class="coupon-meta-row">
+            <span class="coupon-code">CUPÓN FP-31DIC</span>
+            <span class="coupon-badge">R$ 400 / lugar (Ida y Vuelta)</span>
+          </div>
+          <h3 class="coupon-title">Réveillon &amp; Show de Shakira en Balneário Camboriú (31/12/2026)</h3>
+          <p class="coupon-copy">Van ejecutiva habilitada (048 Turismo) desde Norte da Ilha con espera en BC y regreso tras el show y fuegos artificiales. Seña 50% (saldo hasta 23/12/2026). Requiere DNI físico o pasaporte original.</p>
+        </div>
+
+        <div class="quote-readout">
+          <span class="quote-label">Total lugares (seña 50%)</span>
+          <span class="quote-value" id="shakira-price">R$ 800</span>
+          <p class="quote-note" id="shakira-note">2 lugares × R$ 400 (Seña R$ 400 · Saldo R$ 400 antes del 23/12).</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="shakira-stop">Punto de embarque (Norte)</label>
+              <select class="field-control" id="shakira-stop" onchange="updateShakira(true)">
+                <option value="Canasvieiras">Canasvieiras</option>
+                <option value="Cachoeira do Bom Jesus">Cachoeira do Bom Jesus</option>
+                <option value="Ponta das Canas">Ponta das Canas</option>
+              </select>
             </div>
-            <div class="coupon-perforation" aria-hidden="true">
-              <span class="coupon-notch left"></span>
-              <span class="coupon-notch right"></span>
-            </div>
-            <div class="coupon-body">
-              <div class="fields-grid two-col">
-                <div class="field-group">
-                  <label class="field-label" for="hosp-fecha">Fecha Check-in</label>
-                  <input type="date" id="hosp-fecha" class="control-input" value="2026-12-20" onchange="updateCouponMessage('hosp')">
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="hosp-noches">Noches</label>
-                  <input type="number" id="hosp-noches" class="control-input" min="1" max="45" value="7" oninput="updateCouponMessage('hosp')">
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="hosp-pax">Huéspedes</label>
-                  <input type="number" id="hosp-pax" class="control-input" min="1" max="15" value="2" oninput="updateCouponMessage('hosp')">
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="hosp-mod">Opción preferida</label>
-                  <select id="hosp-mod" class="control-select" onchange="updateCouponMessage('hosp')">
-                    <option value="Residencial Corujão (Lagoinha do Norte)">Residencial Corujão (Lagoinha do Norte)</option>
-                    <option value="Departamento en Lagoinha / Norte de la Isla">Departamento en Lagoinha / Norte</option>
-                    <option value="Posada familiar en Norte de la Isla">Posada familiar en Norte de la Isla</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="field-group">
-                <div class="message-header-row">
-                  <label class="field-label" for="msg-hosp">Mensaje editable para WhatsApp</label>
-                  <button type="button" class="btn-mini-reset" onclick="resetCouponMessage('hosp')">Restablecer texto</button>
-                </div>
-                <textarea id="msg-hosp" class="control-textarea" rows="5" oninput="markEdited('hosp')"></textarea>
-              </div>
-
-              <div class="cta-row">
-                <a id="wa-btn-hosp" class="btn-wa" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend(event, 'hosp')">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.13c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.41-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.22.58.35.08.13.08.73-.16 1.41z"/></svg>
-                  <span>Enviar por WhatsApp</span>
-                </a>
-                <button type="button" class="btn-copy" onclick="copyCouponMessage('hosp')">Copiar</button>
-              </div>
-              <div class="wa-route-meta">
-                <span class="advisor-target-text">Destino: wa.me/5492235678263</span>
-                <span>50/50 automático</span>
-              </div>
-              <div class="status-banner" id="status-hosp" role="status" aria-live="polite"></div>
+            <div class="field-group">
+              <label class="field-label" for="shakira-pax">Cantidad de lugares</label>
+              <input class="field-control" type="number" id="shakira-pax" min="1" max="15" value="2" oninput="updateShakira(true)">
             </div>
           </div>
-        </article>
+        </div>
 
-        <!-- 10. CIRCUITO GASTRONÓMICO / RANCHO DO PESCADOR -->
-        <article class="coupon-card-wrap" data-category="estadia">
-          <div class="coupon-card accent-gold">
-            <div class="coupon-header">
-              <div class="coupon-meta-row">
-                <span class="coupon-category">Gastronomía · Lagoinha</span>
-                <span class="coupon-price-badge">Caipirinha o 10% OFF</span>
-              </div>
-              <h2 class="coupon-title">Circuito Gastronómico — Rancho do Pescador</h2>
-              <p class="coupon-desc">Restaurante de playa especialista en frutos del mar en Lagoinha do Norte. Presentando tu cupón Floripa Point obtenés Caipirinha de cortesía o 10% OFF.</p>
-            </div>
-            <div class="coupon-perforation" aria-hidden="true">
-              <span class="coupon-notch left"></span>
-              <span class="coupon-notch right"></span>
-            </div>
-            <div class="coupon-body">
-              <div class="fields-grid two-col">
-                <div class="field-group">
-                  <label class="field-label" for="food-fecha">Fecha estimada</label>
-                  <input type="date" id="food-fecha" class="control-input" value="2026-12-20" onchange="updateCouponMessage('food')">
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="food-pax">Comensales</label>
-                  <input type="number" id="food-pax" class="control-input" min="1" max="20" value="2" oninput="updateCouponMessage('food')">
-                </div>
-                <div class="field-group full-span">
-                  <label class="field-label" for="food-mod">Beneficio o consulta</label>
-                  <select id="food-mod" class="control-select" onchange="updateCouponMessage('food')">
-                    <option value="Cupón Caipirinha de cortesía en Rancho do Pescador">Cupón Caipirinha de cortesía en Rancho do Pescador</option>
-                    <option value="Cupón 10% OFF en consumo en Rancho do Pescador">Cupón 10% OFF en consumo en Rancho do Pescador</option>
-                    <option value="Consultar disponibilidad del Circuito Gastronómico Lagoinha">Consultar disponibilidad del Circuito Gastronómico Lagoinha</option>
-                  </select>
-                </div>
-              </div>
+        <button type="button" class="btn-consult" onclick="toggleWaPanel('shakira')">
+          <i data-lucide="message-circle" aria-hidden="true"></i>
+          <span>Consultar lugares Réveillon BC</span>
+        </button>
 
-              <div class="field-group">
-                <div class="message-header-row">
-                  <label class="field-label" for="msg-food">Mensaje editable para WhatsApp</label>
-                  <button type="button" class="btn-mini-reset" onclick="resetCouponMessage('food')">Restablecer texto</button>
-                </div>
-                <textarea id="msg-food" class="control-textarea" rows="5" oninput="markEdited('food')"></textarea>
-              </div>
-
-              <div class="cta-row">
-                <a id="wa-btn-food" class="btn-wa" href="whatsapp://send?phone=5492235678263" onclick="handleWhatsAppSend(event, 'food')">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.13c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.41-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.22.58.35.08.13.08.73-.16 1.41z"/></svg>
-                  <span>Enviar por WhatsApp</span>
-                </a>
-                <button type="button" class="btn-copy" onclick="copyCouponMessage('food')">Copiar</button>
-              </div>
-              <div class="wa-route-meta">
-                <span class="advisor-target-text">Destino: wa.me/5492235678263</span>
-                <span>50/50 automático</span>
-              </div>
-              <div class="status-banner" id="status-food" role="status" aria-live="polite"></div>
-            </div>
+        <div class="wa-panel" id="panel-shakira">
+          <div class="wa-panel-head">
+            <span class="wa-assigned" id="assigned-shakira">Línea 50/50: +54 9 342 615 7734</span>
+            <button type="button" class="btn-swap-line" onclick="swapCardLine('shakira')">Cambiar línea</button>
           </div>
-        </article>
+          <div class="field-group">
+            <label class="field-label" for="msg-shakira">Vista previa del mensaje (editable)</label>
+            <textarea class="wa-textarea" id="msg-shakira" oninput="syncWaHref('shakira')"></textarea>
+          </div>
+          <div class="wa-actions">
+            <a class="btn-wa-send" id="btn-shakira" href="whatsapp://send?phone=5493426157734" onclick="recordWaSend('shakira')">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn-copy" onclick="copyWaMessage('shakira')">Copiar</button>
+          </div>
+          <p class="wa-link-plain" id="plain-shakira"></p>
+          <p class="wa-feedback" id="fb-shakira" aria-live="polite"></p>
+        </div>
+      </article>
+    </section>
 
-      </section>
-
-      <footer class="brand-footer">
-        <p class="footer-title">Floripa Point · @floripa_point</p>
-        <p class="footer-copy">Teté y Martín · Florianópolis, Santa Catarina, Brasil. Atención directa por WhatsApp: +54 9 223 567 8263 y +54 9 342 615 7734.</p>
-        <p class="footer-copy">Tarifas y condiciones basadas en el tarifario oficial 2026/2027 y convenios vigentes con Dani Traslados, O.V.N.I. Escola de Parapente, Lagoa Sandboard, 048 Turismo &amp; Fretamento, Residencial Corujão y Rancho do Pescador.</p>
-      </footer>
-    </main>
+    <!-- PIE DE CUPONERA -->
+    <footer class="coupon-footer">
+      <p class="footer-brand">FLORIPA POINT · @floripa_point</p>
+      <p class="footer-meta">Teté y Martín · Florianópolis, Santa Catarina, Brasil · Atención directa por WhatsApp: +54 9 223 567 8263 / +54 9 342 615 7734</p>
+      <p class="footer-meta">Tarifas y disponibilidad sujetas a confirmación de fecha, clima y capacidad operativa de cada prestador (Temporada 2026/2027).</p>
+      <button type="button" class="btn-reset-all" id="btn-reset" onclick="resetCouponState(this)">Restablecer selecciones</button>
+    </footer>
   </div>
 
   <api-shim></api-shim>
   <script>
-    const ADVISORS = [
-      { phone: `5492235678263`, display: `+54 9 223 567 8263`, label: `Asesor 1` },
-      { phone: `5493426157734`, display: `+54 9 342 615 7734`, label: `Asesor 2` }
+    const WA_LINES = [
+      { id: 0, phone: `5492235678263`, label: `+54 9 223 567 8263`, short: `+54 9 223` },
+      { id: 1, phone: `5493426157734`, label: `+54 9 342 615 7734`, short: `+54 9 342` }
     ];
 
-    const COUPON_IDS = [`aero`, `term`, `para`, `sand`, `norte`, `shop`, `merc`, `bc`, `hosp`, `food`];
+    const CARD_KEYS = [`aero`, `term`, `para`, `sand`, `playas`, `shop`, `city`, `naut`, `gastro`, `shakira`];
 
     const appState = {
-      advisorIndex: Math.random() < 0.5 ? 0 : 1,
-      sentCounts: [0, 0],
-      activeFilter: `todos`,
-      editedManually: {},
-      globalDate: `2026-12-20`,
-      globalPax: 2
+      waTurn: 0,
+      counts: [0, 0],
+      cardLine: {
+        aero: 0,
+        term: 1,
+        para: 0,
+        sand: 1,
+        playas: 0,
+        shop: 1,
+        city: 0,
+        naut: 1,
+        gastro: 0,
+        shakira: 1
+      },
+      customEdited: {}
     };
 
-    function formatDateEs(dateStr) {
-      if (!dateStr || dateStr.indexOf(`-`) === -1) return `A confirmar`;
-      const parts = dateStr.split(`-`);
-      if (parts.length !== 3) return dateStr;
+    function formatDateEs(isoDate) {
+      if (!isoDate) return `a confirmar`;
+      const parts = isoDate.split(`-`);
+      if (parts.length !== 3) return isoDate;
       return `${parts[2]}/${parts[1]}/${parts[0]}`;
     }
 
-    function getEl(id) {
-      return document.getElementById(id);
+    function getDefaultDates() {
+      const base = `2026-12-20`;
+      const ids = [`aero-date`, `term-date`, `para-date`, `sand-date`, `playas-date`, `shop-date`, `city-date`, `naut-date`, `gastro-date`];
+      ids.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el && !el.value) el.value = base;
+      });
     }
 
-    function getVal(id, fallback) {
-      const el = getEl(id);
-      if (!el) return fallback || ``;
-      return el.value;
+    function buildWhatsAppUri(phone, text) {
+      return `whatsapp://send?phone=${phone}&text=${encodeURIComponent(text)}`;
     }
 
-    function getActiveAdvisor() {
-      return ADVISORS[appState.advisorIndex % 2];
+    function updateRoutingStrip() {
+      const nextLine = WA_LINES[appState.waTurn % 2];
+      const badge = document.getElementById(`routing-next-badge`);
+      if (badge) badge.textContent = `Próximo turno: Línea ${nextLine.short}`;
+
+      const c0 = document.getElementById(`count-line-0`);
+      const c1 = document.getElementById(`count-line-1`);
+      if (c0) c0.textContent = `Consultas: ${appState.counts[0]}`;
+      if (c1) c1.textContent = `Consultas: ${appState.counts[1]}`;
+
+      const b0 = document.getElementById(`box-line-0`);
+      const b1 = document.getElementById(`box-line-1`);
+      if (b0) b0.classList.toggle(`is-next`, appState.waTurn % 2 === 0);
+      if (b1) b1.classList.toggle(`is-next`, appState.waTurn % 2 === 1);
     }
 
-    function buildWhatsAppUri(phone, message) {
-      return `whatsapp://send?phone=${phone}&text=${encodeURIComponent(message)}`;
+    function syncWaHref(cardKey) {
+      const msgEl = document.getElementById(`msg-${cardKey}`);
+      const btnEl = document.getElementById(`btn-${cardKey}`);
+      const assignedEl = document.getElementById(`assigned-${cardKey}`);
+      const plainEl = document.getElementById(`plain-${cardKey}`);
+      if (!msgEl || !btnEl) return;
+
+      const lineIdx = appState.cardLine[cardKey] !== undefined ? appState.cardLine[cardKey] : 0;
+      const line = WA_LINES[lineIdx % 2];
+
+      if (assignedEl) assignedEl.textContent = `Línea 50/50: ${line.label}`;
+      btnEl.setAttribute(`href`, buildWhatsAppUri(line.phone, msgEl.value));
+      if (plainEl) plainEl.textContent = `Destino directo: wa.me/${line.phone}`;
     }
 
-    function onAeroRouteChange() {
-      const ruta = getVal(`aero-ruta`, ``);
-      const wrap = getEl(`aero-otra-wrap`);
-      if (wrap) {
-        if (ruta === `Otras zonas`) {
-          wrap.classList.remove(`hidden-field`);
-        } else {
-          wrap.classList.add(`hidden-field`);
-        }
-      }
-      const quoteEl = getEl(`aero-quote`);
-      if (quoteEl) {
-        if (ruta.indexOf(`Canasvieiras`) !== -1) {
-          quoteEl.textContent = `FLN ↔ Canasvieiras: ref. R$ 150`;
-        } else if (ruta.indexOf(`Ingleses`) !== -1) {
-          quoteEl.textContent = `FLN ↔ Ingleses: consultar tarifa`;
-        } else {
-          quoteEl.textContent = `Tarifa según zona y horario`;
-        }
-      }
-    }
-
-    function syncParapenteFromTier() {
-      const tier = getVal(`para-tier`, `1-2`);
-      const paxEl = getEl(`para-pax`);
-      if (!paxEl) return;
-      const currentPax = parseInt(paxEl.value, 10) || 1;
-      if (tier === `1-2` && currentPax > 2) {
-        paxEl.value = 2;
-      } else if (tier === `3-4` && (currentPax < 3 || currentPax > 4)) {
-        paxEl.value = 3;
-      } else if (tier === `5+` && currentPax < 5) {
-        paxEl.value = 5;
-      }
-    }
-
-    function syncParapenteFromPax() {
-      const paxEl = getEl(`para-pax`);
-      const tierEl = getEl(`para-tier`);
-      if (!paxEl || !tierEl) return;
-      const pax = Math.max(1, parseInt(paxEl.value, 10) || 1);
-      if (pax <= 2) {
-        tierEl.value = `1-2`;
-      } else if (pax <= 4) {
-        tierEl.value = `3-4`;
-      } else {
-        tierEl.value = `5+`;
-      }
-    }
-
-    function generateMessage(id) {
-      if (id === `aero`) {
-        const ruta = getVal(`aero-ruta`, `Aeropuerto Floripa - Canasvieiras`);
-        const otra = getVal(`aero-otra`, ``).trim();
-        const fecha = formatDateEs(getVal(`aero-fecha`, ``));
-        const pax = getVal(`aero-pax`, `2`);
-        const vuelo = getVal(`aero-vuelo`, ``).trim();
-        const rutaFinal = ruta === `Otras zonas` && otra ? `Otras zonas (${otra})` : ruta;
-        const vueloLine = vuelo ? `\n• Vuelo / Equipaje: ${vuelo}` : ``;
-        return `¡Hola Floripa Point! Quiero consultar disponibilidad para un traslado Aeropuerto Floripa (Hercílio Luz):\n• Ruta: ${rutaFinal}\n• Fecha: ${fecha}\n• Pasajeros: ${pax}${vueloLine}\n¿Me confirman tarifa y disponibilidad? ¡Gracias!`;
-      }
-
-      if (id === `term`) {
-        const ruta = getVal(`term-ruta`, `Terminal Rodoviária - Canasvieiras`);
-        const fecha = formatDateEs(getVal(`term-fecha`, ``));
-        const pax = getVal(`term-pax`, `2`);
-        return `¡Hola Floripa Point! Quiero consultar por un traslado Terminal Rodoviária (Rita Maria):\n• Ruta: ${ruta}\n• Fecha: ${fecha}\n• Pasajeros: ${pax}\n¿Me pasan tarifa y disponibilidad? ¡Gracias!`;
-      }
-
-      if (id === `para`) {
-        const tier = getVal(`para-tier`, `1-2`);
-        const pax = Math.max(1, parseInt(getVal(`para-pax`, `2`), 10) || 1);
-        const fecha = formatDateEs(getVal(`para-fecha`, ``));
-        const goproEl = getEl(`para-gopro`);
-        const hasGopro = !!(goproEl && goproEl.checked);
-        let tierText = `1–2 personas (R$ 450 por persona)`;
-        let unitBase = 450;
-        if (tier === `3-4`) {
-          tierText = `3–4 personas (R$ 430 por persona)`;
-          unitBase = 430;
-        } else if (tier === `5+`) {
-          tierText = `5+ personas (consultar promoción)`;
-          unitBase = 0;
-        }
-
-        const quoteEl = getEl(`para-quote`);
-        let totalLine = `Promoción grupal a consultar`;
-        if (unitBase > 0) {
-          const unitFinal = unitBase + (hasGopro ? 100 : 0);
-          const total = pax * unitFinal;
-          totalLine = `R$ ${total} (${pax} × R$ ${unitFinal})`;
-        } else if (hasGopro) {
-          totalLine = `Promo 5+ pax + GoPro R$ 100/pax`;
-        }
-        if (quoteEl) quoteEl.textContent = totalLine;
-
-        const goproText = hasGopro ? `Sí (+ R$ 100 por persona)` : `No por ahora`;
-        return `¡Hola Floripa Point! Quiero reservar / consultar por Vuelos en Parapente (O.V.N.I. Escola de Parapente):\n• Tarifa grupo: ${tierText}\n• Personas: ${pax}\n• Fecha estimada: ${fecha}\n• Filmación GoPro: ${goproText}\n• Total estimado: ${totalLine}\n¿Me confirman disponibilidad y punto de despegue?`;
-      }
-
-      if (id === `sand`) {
-        const fecha = formatDateEs(getVal(`sand-fecha`, ``));
-        const tablas = Math.max(1, parseInt(getVal(`sand-tablas`, `1`), 10) || 1);
-        const horas = Math.max(1, parseInt(getVal(`sand-horas`, `1`), 10) || 1);
-        const pax = Math.max(1, parseInt(getVal(`sand-pax`, `2`), 10) || 1);
-        const nombres = getVal(`sand-nombres`, ``).trim();
-        const total = tablas * horas * 40;
-        const quoteEl = getEl(`sand-quote`);
-        if (quoteEl) {
-          quoteEl.textContent = `R$ ${total} (${tablas} tabla${tablas > 1 ? `s` : ``} × ${horas} h)`;
-        }
-        const nombresLine = nombres ? `\n• Nombres / Nota: ${nombres}` : ``;
-        return `¡Hola Floripa Point! Quiero consultar disponibilidad para Lagoa Sandboard (Dunas da Lagoa da Conceição - R$ 40 por tabla / 1 hora):\n• Fecha: ${fecha}\n• Tablas: ${tablas} (${horas} hora${horas > 1 ? `s` : ``})\n• Personas: ${pax}\n• Total estimado: R$ ${total}${nombresLine}\n¿Cómo coordinamos la reserva?`;
-      }
-
-      if (id === `norte`) {
-        const fecha = formatDateEs(getVal(`norte-fecha`, ``));
-        const pax = getVal(`norte-pax`, `4`);
-        const mod = getVal(`norte-mod`, `Circuito Playas del Norte`);
-        return `¡Hola Floripa Point! Quiero consultar por el Tour Privado Playas del Norte (8 hs, con sillas y conservadora):\n• Modalidad: ${mod}\n• Fecha: ${fecha}\n• Pasajeros: ${pax}\n¿Me confirman tarifa vigente y disponibilidad?`;
-      }
-
-      if (id === `shop`) {
-        const fecha = formatDateEs(getVal(`shop-fecha`, ``));
-        const pax = getVal(`shop-pax`, `2`);
-        const mod = getVal(`shop-mod`, `Circuito 3 Shoppings`);
-        return `¡Hola Floripa Point! Quiero consultar por el Día de Shopping en Floripa:\n• Modalidad: ${mod}\n• Fecha: ${fecha}\n• Pasajeros: ${pax}\n¿Me pasan horarios y valor del traslado?`;
-      }
-
-      if (id === `merc`) {
-        const fecha = formatDateEs(getVal(`merc-fecha`, ``));
-        const pax = getVal(`merc-pax`, `2`);
-        const mod = getVal(`merc-mod`, `City Tour Centro Histórico + Mercado Público`);
-        return `¡Hola Floripa Point! Quiero consultar por el paseo Mercado Público y Centro Histórico:\n• Modalidad: ${mod}\n• Fecha: ${fecha}\n• Personas: ${pax}\n¿Me confirman disponibilidad y tarifa?`;
-      }
-
-      if (id === `bc`) {
-        const mod = getVal(`bc-mod`, `Show Shakira en Balneário Camboriú`);
-        const fecha = formatDateEs(getVal(`bc-fecha`, ``));
-        const pax = getVal(`bc-pax`, `2`);
-        return `¡Hola Floripa Point! Quiero consultar lugares en el Traslado Ejecutivo a Balneário Camboriú:\n• Evento / Servicio: ${mod}\n• Fecha: ${fecha}\n• Pasajeros: ${pax}\n¿Me pasan tarifa por asiento/van y puntos de salida?`;
-      }
-
-      if (id === `hosp`) {
-        const fecha = formatDateEs(getVal(`hosp-fecha`, ``));
-        const noches = getVal(`hosp-noches`, `7`);
-        const pax = getVal(`hosp-pax`, `2`);
-        const mod = getVal(`hosp-mod`, `Residencial Corujão (Lagoinha do Norte)`);
-        return `¡Hola Floripa Point! Quiero consultar disponibilidad de Hospedaje en Lagoinha do Norte:\n• Opción: ${mod}\n• Check-in: ${fecha}\n• Noches: ${noches}\n• Huéspedes: ${pax}\n¿Me envían opciones disponibles y tarifas directas?`;
-      }
-
-      if (id === `food`) {
-        const fecha = formatDateEs(getVal(`food-fecha`, ``));
-        const pax = getVal(`food-pax`, `2`);
-        const mod = getVal(`food-mod`, `Cupón Caipirinha de cortesía en Rancho do Pescador`);
-        return `¡Hola Floripa Point! Quiero activar mi cupón del Circuito Gastronómico / Rancho do Pescador:\n• Beneficio / Consulta: ${mod}\n• Fecha estimada: ${fecha}\n• Comensales: ${pax}\n¿Me confirman cómo validarlo al llegar?`;
-      }
-
-      return `¡Hola Floripa Point! Quiero hacer una consulta sobre sus servicios.`;
-    }
-
-    function updateAdvisorBanner() {
-      const adv = getActiveAdvisor();
-      const labelEl = getEl(`active-advisor-label`);
-      if (labelEl) {
-        labelEl.textContent = `${adv.label} asignado: ${adv.display}`;
-      }
-      const statsEl = getEl(`advisor-balance-stats`);
-      if (statsEl) {
-        statsEl.textContent = `Balance 50/50: ${appState.sentCounts[0]} / ${appState.sentCounts[1]}`;
-      }
-
-      const targets = document.querySelectorAll(`.advisor-target-text`);
-      for (let i = 0; i < targets.length; i++) {
-        targets[i].textContent = `Destino: wa.me/${adv.phone}`;
-      }
-    }
-
-    function syncWhatsAppLink(id) {
-      const textarea = getEl(`msg-${id}`);
-      const btn = getEl(`wa-btn-${id}`);
-      if (!textarea || !btn) return;
-      const adv = getActiveAdvisor();
-      btn.setAttribute(`href`, buildWhatsAppUri(adv.phone, textarea.value));
-    }
-
-    function updateCouponMessage(id) {
-      const textarea = getEl(`msg-${id}`);
-      if (!textarea) return;
-      if (!appState.editedManually[id]) {
-        textarea.value = generateMessage(id);
-      } else {
-        generateMessage(id);
-      }
-      syncWhatsAppLink(id);
-      persistState();
-    }
-
-    function markEdited(id) {
-      appState.editedManually[id] = true;
-      syncWhatsAppLink(id);
-      persistState();
-    }
-
-    function resetCouponMessage(id) {
-      appState.editedManually[id] = false;
-      const textarea = getEl(`msg-${id}`);
-      if (textarea) {
-        textarea.value = generateMessage(id);
-      }
-      syncWhatsAppLink(id);
-      persistState();
-    }
-
-    function updateAllMessages() {
-      onAeroRouteChange();
-      for (let i = 0; i < COUPON_IDS.length; i++) {
-        const id = COUPON_IDS[i];
-        const textarea = getEl(`msg-${id}`);
-        if (textarea && !appState.editedManually[id]) {
-          textarea.value = generateMessage(id);
-        } else {
-          generateMessage(id);
-        }
-        syncWhatsAppLink(id);
-      }
-      updateAdvisorBanner();
-    }
-
-    function handleWhatsAppSend(event, id) {
-      const textarea = getEl(`msg-${id}`);
-      const btn = getEl(`wa-btn-${id}`);
-      const statusEl = getEl(`status-${id}`);
-      if (!textarea || !btn) return;
-
-      const currentIdx = appState.advisorIndex % 2;
-      const adv = ADVISORS[currentIdx];
-      const finalUri = buildWhatsAppUri(adv.phone, textarea.value);
-      btn.setAttribute(`href`, finalUri);
-
-      appState.sentCounts[currentIdx] += 1;
-
-      if (statusEl) {
-        statusEl.textContent = `Enviando consulta a ${adv.label} (${adv.display}). Si en tu PC no se abre WhatsApp automáticamente, usá "Copiar" y enviá a wa.me/${adv.phone}.`;
-        statusEl.classList.add(`is-visible`);
-      }
-
-      setTimeout(function () {
-        appState.advisorIndex = (currentIdx + 1) % 2;
-        updateAdvisorBanner();
-        for (let i = 0; i < COUPON_IDS.length; i++) {
-          syncWhatsAppLink(COUPON_IDS[i]);
+    function setCardMessage(cardKey, text, openOnUserEdit) {
+      const msgEl = document.getElementById(`msg-${cardKey}`);
+      if (msgEl) msgEl.value = text;
+      syncWaHref(cardKey);
+      if (openOnUserEdit) {
+        const panel = document.getElementById(`panel-${cardKey}`);
+        if (panel && !panel.classList.contains(`is-open`)) {
+          panel.classList.add(`is-open`);
         }
         persistState();
-      }, 250);
+      }
     }
 
-    function copyCouponMessage(id) {
-      const textarea = getEl(`msg-${id}`);
-      const statusEl = getEl(`status-${id}`);
-      if (!textarea) return;
-      const adv = getActiveAdvisor();
+    function toggleWaPanel(cardKey) {
+      const panel = document.getElementById(`panel-${cardKey}`);
+      if (!panel) return;
+      const willOpen = !panel.classList.contains(`is-open`);
+      panel.classList.toggle(`is-open`, willOpen);
+      if (willOpen) {
+        // Assign current 50/50 turn when opening if not yet sent
+        appState.cardLine[cardKey] = appState.waTurn % 2;
+        syncWaHref(cardKey);
+        persistState();
+      }
+    }
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(textarea.value).then(function () {
-          if (statusEl) {
-            statusEl.textContent = `Mensaje copiado. Pegalo en WhatsApp para ${adv.display} (wa.me/${adv.phone}).`;
-            statusEl.classList.add(`is-visible`);
+    function swapCardLine(cardKey) {
+      const current = appState.cardLine[cardKey] || 0;
+      appState.cardLine[cardKey] = (current + 1) % 2;
+      syncWaHref(cardKey);
+      const fb = document.getElementById(`fb-${cardKey}`);
+      if (fb) fb.textContent = `Línea cambiada a ${WA_LINES[appState.cardLine[cardKey]].label}.`;
+      persistState();
+    }
+
+    function recordWaSend(cardKey) {
+      syncWaHref(cardKey);
+      const usedIdx = (appState.cardLine[cardKey] !== undefined ? appState.cardLine[cardKey] : 0) % 2;
+      appState.counts[usedIdx] = (appState.counts[usedIdx] || 0) + 1;
+      // Advance 50/50 round-robin turn for next consultation
+      appState.waTurn = (usedIdx + 1) % 2;
+      updateRoutingStrip();
+
+      const fb = document.getElementById(`fb-${cardKey}`);
+      if (fb) {
+        fb.textContent = `Abriendo WhatsApp hacia ${WA_LINES[usedIdx].label}… Si tu navegador bloquea el salto automático, usá "Copiar".`;
+      }
+
+      // After click navigation triggers, update remaining unopened cards to next 50/50 turn
+      setTimeout(function () {
+        CARD_KEYS.forEach(function (k) {
+          if (k !== cardKey) {
+            const p = document.getElementById(`panel-${k}`);
+            if (p && !p.classList.contains(`is-open`)) {
+              appState.cardLine[k] = appState.waTurn % 2;
+              syncWaHref(k);
+            }
           }
+        });
+        persistState();
+      }, 180);
+    }
+
+    function copyWaMessage(cardKey) {
+      const msgEl = document.getElementById(`msg-${cardKey}`);
+      const fb = document.getElementById(`fb-${cardKey}`);
+      if (!msgEl) return;
+      const lineIdx = appState.cardLine[cardKey] !== undefined ? appState.cardLine[cardKey] : 0;
+      const line = WA_LINES[lineIdx % 2];
+      const fullText = `${msgEl.value}\n\n(Enviar a WhatsApp Floripa Point: ${line.label})`;
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(fullText).then(function () {
+          if (fb) fb.textContent = `Mensaje y número ${line.label} copiados al portapapeles.`;
         }).catch(function () {
-          fallbackCopy(textarea, statusEl, adv);
+          msgEl.select();
+          if (fb) fb.textContent = `Texto seleccionado para copiar manualmente.`;
         });
       } else {
-        fallbackCopy(textarea, statusEl, adv);
+        msgEl.select();
+        if (fb) fb.textContent = `Texto seleccionado para copiar manualmente.`;
       }
     }
 
-    function fallbackCopy(textarea, statusEl, adv) {
-      textarea.select();
+    function filterCategory(cat, btnEl) {
+      const btns = document.querySelectorAll(`.filter-btn`);
+      btns.forEach(function (b) { b.classList.remove(`is-active`); });
+      if (btnEl) btnEl.classList.add(`is-active`);
+
+      const sections = document.querySelectorAll(`.section-block`);
+      sections.forEach(function (sec) {
+        const secCat = sec.getAttribute(`data-cat`);
+        const show = cat === `all` || secCat === cat;
+        sec.classList.toggle(`is-hidden`, !show);
+      });
+    }
+
+    // 1. Aeropuerto Floripa
+    function updateAero(fromUser) {
+      const routeEl = document.getElementById(`aero-route`);
+      const dateEl = document.getElementById(`aero-date`);
+      const paxEl = document.getElementById(`aero-pax`);
+      const priceEl = document.getElementById(`aero-price`);
+      const noteEl = document.getElementById(`aero-note`);
+      if (!routeEl || !dateEl || !paxEl) return;
+
+      const route = routeEl.value;
+      const dateTxt = formatDateEs(dateEl.value);
+      const pax = paxEl.value;
+      const isCanas = route.indexOf(`Canasvieiras`) !== -1;
+
+      if (priceEl && noteEl) {
+        if (pax === `5+`) {
+          priceEl.textContent = `Consultar Van`;
+          noteEl.textContent = `Para 5 o más pasajeros cotizamos van ejecutiva según equipaje.`;
+        } else if (isCanas) {
+          priceEl.textContent = `R$ 150`;
+          noteEl.textContent = `Tarifa Única Floripa Point para ${route} (auto Comfort/Sedán hasta 4 pax).`;
+        } else {
+          priceEl.textContent = `A confirmar`;
+          noteEl.textContent = `Tramo ${route}: confirmamos tarifa según fecha y cantidad de valijas grandes.`;
+        }
+      }
+
+      const tarifaTxt = pax === `5+`
+        ? `a cotizar van para 5+ pasajeros`
+        : (isCanas ? `referencia Tarifa Única R$ 150 (hasta 4 pax)` : `tarifa a confirmar según fecha y equipaje`);
+
+      const msg = `¡Hola Floripa Point! Quiero consultar por el cupón de Traslado Aeropuerto Floripa (FP-FLN).\n• Ruta: ${route}\n• Fecha: ${dateTxt}\n• Pasajeros: ${pax}\n• Tarifa vista: ${tarifaTxt}\n¿Tienen disponibilidad para coordinar horario y valijas?`;
+      setCardMessage(`aero`, msg, fromUser);
+    }
+
+    // 2. Terminal Rodoviária Rita Maria
+    function updateTerm(fromUser) {
+      const routeEl = document.getElementById(`term-route`);
+      const dateEl = document.getElementById(`term-date`);
+      const paxEl = document.getElementById(`term-pax`);
+      const priceEl = document.getElementById(`term-price`);
+      const noteEl = document.getElementById(`term-note`);
+      if (!routeEl || !dateEl || !paxEl) return;
+
+      const route = routeEl.value;
+      const dateTxt = formatDateEs(dateEl.value);
+      const pax = paxEl.value;
+
+      if (priceEl && noteEl) {
+        priceEl.textContent = pax === `5+` ? `Consultar Van` : `A confirmar`;
+        noteEl.textContent = `Tramo ${route} para ${pax} pasajero(s). Coordinamos según horario del micro internacional.`;
+      }
+
+      const msg = `¡Hola Floripa Point! Quiero consultar por el cupón de Traslado Terminal Rodoviária Rita Maria (FP-TERM).\n• Ruta: ${route}\n• Fecha: ${dateTxt}\n• Pasajeros: ${pax}\n¿Me confirman tarifa y disponibilidad según horario de mi micro?`;
+      setCardMessage(`term`, msg, fromUser);
+    }
+
+    // 3. Parapente
+    function syncParaTier() {
+      const tierEl = document.getElementById(`para-tier`);
+      const paxEl = document.getElementById(`para-pax`);
+      if (!tierEl || !paxEl) return;
+      if (tierEl.value === `1-2` && Number(paxEl.value) > 2) paxEl.value = `2`;
+      if (tierEl.value === `3-4` && (Number(paxEl.value) < 3 || Number(paxEl.value) > 4)) paxEl.value = `3`;
+      if (tierEl.value === `5+` && Number(paxEl.value) < 5) paxEl.value = `5`;
+      updatePara(true);
+    }
+
+    function syncParaPax() {
+      const tierEl = document.getElementById(`para-tier`);
+      const paxEl = document.getElementById(`para-pax`);
+      if (!tierEl || !paxEl) return;
+      const n = Number(paxEl.value);
+      if (n <= 2) tierEl.value = `1-2`;
+      else if (n <= 4) tierEl.value = `3-4`;
+      else tierEl.value = `5+`;
+      updatePara(true);
+    }
+
+    function updatePara(fromUser) {
+      const tierEl = document.getElementById(`para-tier`);
+      const paxEl = document.getElementById(`para-pax`);
+      const dateEl = document.getElementById(`para-date`);
+      const goproEl = document.getElementById(`para-gopro`);
+      const priceEl = document.getElementById(`para-price`);
+      const noteEl = document.getElementById(`para-note`);
+      if (!tierEl || !paxEl || !dateEl || !goproEl) return;
+
+      const paxNum = Number(paxEl.value);
+      const hasGopro = goproEl.checked;
+      const dateTxt = formatDateEs(dateEl.value);
+      let unitFlight = 450;
+      let tierLabel = `1–2 personas (R$ 450/pax)`;
+      let totalStr = ``;
+      let detailStr = ``;
+
+      if (paxNum >= 5) {
+        tierLabel = `5+ personas (promoción grupal a consultar)`;
+        totalStr = `A consultar`;
+        detailStr = hasGopro
+          ? `Promoción grupal 5+ pax a consultar + filmación GoPro (+ R$ 100/pax).`
+          : `Promoción grupal 5+ pax a consultar (sin filmación GoPro).`;
+      } else {
+        unitFlight = paxNum >= 3 ? 430 : 450;
+        if (paxNum >= 3) tierLabel = `3–4 personas (R$ 430/pax)`;
+        const goproCost = hasGopro ? 100 : 0;
+        const total = paxNum * (unitFlight + goproCost);
+        totalStr = `R$ ${total.toLocaleString(`es-AR`)}`;
+        detailStr = `${paxNum} persona(s) × R$ ${unitFlight}` + (hasGopro ? ` + GoPro R$ 100 c/u = ${totalStr}` : ` (sin filmación GoPro)`);
+      }
+
+      if (priceEl) priceEl.textContent = totalStr;
+      if (noteEl) noteEl.textContent = detailStr;
+
+      const goproTxt = hasGopro ? `Sí (+ R$ 100 por persona)` : `No`;
+      const msg = `¡Hola Floripa Point! Quiero consultar disponibilidad para Vuelo en Parapente (FP-PARA).\n• Personas: ${paxNum} (${tierLabel})\n• Filmación GoPro: ${goproTxt}\n• Fecha preferida: ${dateTxt}\n• Estimado: ${detailStr}\n¿Me confirman horarios y previsión de viento?`;
+      setCardMessage(`para`, msg, fromUser);
+    }
+
+    // 4. Lagoa Sandboard
+    function updateSand(fromUser) {
+      const dateEl = document.getElementById(`sand-date`);
+      const paxEl = document.getElementById(`sand-pax`);
+      const boardsEl = document.getElementById(`sand-boards`);
+      const hoursEl = document.getElementById(`sand-hours`);
+      const namesEl = document.getElementById(`sand-names`);
+      const priceEl = document.getElementById(`sand-price`);
+      const noteEl = document.getElementById(`sand-note`);
+      if (!dateEl || !paxEl || !boardsEl || !hoursEl || !namesEl) return;
+
+      const dateTxt = formatDateEs(dateEl.value);
+      const pax = Math.max(1, Number(paxEl.value) || 1);
+      const boards = Math.max(1, Number(boardsEl.value) || 1);
+      const hours = Math.max(1, Number(hoursEl.value) || 1);
+      const total = boards * hours * 40;
+      const names = namesEl.value.trim();
+
+      if (priceEl) priceEl.textContent = `R$ ${total.toLocaleString(`es-AR`)}`;
+      if (noteEl) noteEl.textContent = `${boards} tabla(s) × ${hours} hora(s) × R$ 40 en Av. das Rendeiras 732 (${pax} persona(s)).`;
+
+      const namesLine = names ? `\n• Nombres para reserva: ${names}` : ``;
+      const msg = `¡Hola Floripa Point! Quiero consultar/reservar en Lagoa Sandboard (FP-SAND · Av. das Rendeiras 732).\n• Fecha: ${dateTxt}\n• Tablas: ${boards} · Horas: ${hours} (R$ 40/h c/u)\n• Personas: ${pax}\n• Total estimado: R$ ${total}${namesLine}\n¿Tienen disponibilidad para esa fecha?`;
+      setCardMessage(`sand`, msg, fromUser);
+    }
+
+    // 5A. Playas Tour
+    function updatePlayas(fromUser) {
+      const modeEl = document.getElementById(`playas-mode`);
+      const dateEl = document.getElementById(`playas-date`);
+      const paxEl = document.getElementById(`playas-pax`);
+      if (!modeEl || !dateEl || !paxEl) return;
+
+      const msg = `¡Hola Floripa Point! Quiero consultar por el cupón de Playas Tour Privado 8 hs (FP-PLAYAS).\n• Circuito: ${modeEl.value}\n• Fecha: ${formatDateEs(dateEl.value)}\n• Personas: ${paxEl.value}\n¿Me confirman tarifa vigente para esa fecha y disponibilidad?`;
+      setCardMessage(`playas`, msg, fromUser);
+    }
+
+    // 5B. Shopping Tour
+    function updateShop(fromUser) {
+      const modeEl = document.getElementById(`shop-mode`);
+      const dateEl = document.getElementById(`shop-date`);
+      const paxEl = document.getElementById(`shop-pax`);
+      if (!modeEl || !dateEl || !paxEl) return;
+
+      const msg = `¡Hola Floripa Point! Quiero consultar por el Tour de Compras en Shoppings (FP-SHOP).\n• Modalidad: ${modeEl.value}\n• Fecha: ${formatDateEs(dateEl.value)}\n• Personas: ${paxEl.value}\n¿Me pasan horarios y valor del traslado con espera?`;
+      setCardMessage(`shop`, msg, fromUser);
+    }
+
+    // 5C. City Tours & Parques
+    function updateCity(fromUser) {
+      const modeEl = document.getElementById(`city-mode`);
+      const dateEl = document.getElementById(`city-date`);
+      const paxEl = document.getElementById(`city-pax`);
+      if (!modeEl || !dateEl || !paxEl) return;
+
+      const pax = Math.max(1, Number(paxEl.value) || 1);
+      const msg = `¡Hola Floripa Point! Quiero consultar por ${modeEl.value} (FP-CITY).\n• Fecha: ${formatDateEs(dateEl.value)}\n• Personas: ${pax}\n¿Me confirman valores, puntos de salida y disponibilidad?`;
+      setCardMessage(`city`, msg, fromUser);
+    }
+
+    // 5D. Paseos Náuticos
+    function updateNaut(fromUser) {
+      const modeEl = document.getElementById(`naut-mode`);
+      const dateEl = document.getElementById(`naut-date`);
+      const paxEl = document.getElementById(`naut-pax`);
+      if (!modeEl || !dateEl || !paxEl) return;
+
+      const pax = Math.max(1, Number(paxEl.value) || 1);
+      const msg = `¡Hola Floripa Point! Quiero consultar por el paseo náutico: ${modeEl.value} (FP-MAR).\n• Fecha: ${formatDateEs(dateEl.value)}\n• Personas: ${pax}\n¿Tienen cupos disponibles y tarifa por persona/embarcación?`;
+      setCardMessage(`naut`, msg, fromUser);
+    }
+
+    // 6A. Gastronomía Rancho do Pescador
+    function updateGastro(fromUser) {
+      const benEl = document.getElementById(`gastro-benefit`);
+      const dateEl = document.getElementById(`gastro-date`);
+      const paxEl = document.getElementById(`gastro-pax`);
+      if (!benEl || !dateEl || !paxEl) return;
+
+      const pax = Math.max(1, Number(paxEl.value) || 1);
+      const msg = `¡Hola Floripa Point! Quiero usar el cupón del Circuito Gastronómico en Rancho do Pescador — Lagoinha (FP-GASTRO).\n• Beneficio elegido: ${benEl.value}\n• Fecha estimada: ${formatDateEs(dateEl.value)}\n• Comensales: ${pax}\n¿Me confirman cómo presentarlo en el salón?`;
+      setCardMessage(`gastro`, msg, fromUser);
+    }
+
+    // 6B. Shakira / Réveillon BC 31/12/2026
+    function updateShakira(fromUser) {
+      const stopEl = document.getElementById(`shakira-stop`);
+      const paxEl = document.getElementById(`shakira-pax`);
+      const priceEl = document.getElementById(`shakira-price`);
+      const noteEl = document.getElementById(`shakira-note`);
+      if (!stopEl || !paxEl) return;
+
+      const pax = Math.max(1, Number(paxEl.value) || 1);
+      const total = pax * 400;
+      const deposit = total * 0.5;
+
+      if (priceEl) priceEl.textContent = `R$ ${total.toLocaleString(`es-AR`)}`;
+      if (noteEl) noteEl.textContent = `${pax} lugar(es) × R$ 400 (Seña 50%: R$ ${deposit.toLocaleString(`es-AR`)} · Saldo antes del 23/12).`;
+
+      const msg = `¡Hola Floripa Point! Quiero consultar lugares para el traslado de Réveillon y Show de Shakira en Balneário Camboriú (31/12/2026 · FP-31DIC).\n• Embarque Norte da Ilha: ${stopEl.value}\n• Cantidad de lugares: ${pax}\n• Total referencial: R$ ${total} (seña 50%: R$ ${deposit})\n¿Quedan lugares disponibles en la van?`;
+      setCardMessage(`shakira`, msg, fromUser);
+    }
+
+    function collectInputsSnapshot() {
+      const ids = [
+        `aero-route`, `aero-date`, `aero-pax`,
+        `term-route`, `term-date`, `term-pax`,
+        `para-tier`, `para-pax`, `para-date`,
+        `sand-date`, `sand-pax`, `sand-boards`, `sand-hours`, `sand-names`,
+        `playas-mode`, `playas-date`, `playas-pax`,
+        `shop-mode`, `shop-date`, `shop-pax`,
+        `city-mode`, `city-date`, `city-pax`,
+        `naut-mode`, `naut-date`, `naut-pax`,
+        `gastro-benefit`, `gastro-date`, `gastro-pax`,
+        `shakira-stop`, `shakira-pax`
+      ];
+      const values = {};
+      ids.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) values[id] = el.value;
+      });
+      const gopro = document.getElementById(`para-gopro`);
+      values[`para-gopro`] = gopro ? gopro.checked : false;
+      return values;
+    }
+
+    function applyInputsSnapshot(values) {
+      if (!values) return;
+      Object.keys(values).forEach(function (id) {
+        if (id === `para-gopro`) {
+          const gopro = document.getElementById(`para-gopro`);
+          if (gopro) gopro.checked = Boolean(values[id]);
+        } else {
+          const el = document.getElementById(id);
+          if (el && values[id] !== undefined) el.value = values[id];
+        }
+      });
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
       try {
-        document.execCommand(`copy`);
-        if (statusEl) {
-          statusEl.textContent = `Mensaje seleccionado y copiado para ${adv.display} (wa.me/${adv.phone}).`;
-          statusEl.classList.add(`is-visible`);
-        }
-      } catch (e) {
-        if (statusEl) {
-          statusEl.textContent = `Seleccioná el texto de arriba y envialo por WhatsApp a ${adv.display}.`;
-          statusEl.classList.add(`is-visible`);
-        }
+        await window.notebookAppApi.setAppState({
+          waTurn: appState.waTurn,
+          counts: appState.counts,
+          cardLine: appState.cardLine,
+          inputs: collectInputsSnapshot()
+        });
+      } catch (err) {
+        // Ignore persistence errors silently in standalone mode
       }
     }
 
-    function switchAdvisorManual() {
-      appState.advisorIndex = (appState.advisorIndex + 1) % 2;
-      updateAdvisorBanner();
-      for (let i = 0; i < COUPON_IDS.length; i++) {
-        syncWhatsAppLink(COUPON_IDS[i]);
-      }
-      persistState();
-    }
-
-    function applyGlobalTripDefaults() {
-      const gDate = getVal(`global-date`, `2026-12-20`);
-      const gPax = Math.max(1, parseInt(getVal(`global-pax`, `2`), 10) || 2);
-      appState.globalDate = gDate;
-      appState.globalPax = gPax;
-
-      const dateFields = [`aero-fecha`, `term-fecha`, `para-fecha`, `sand-fecha`, `norte-fecha`, `shop-fecha`, `merc-fecha`, `hosp-fecha`, `food-fecha`];
-      for (let i = 0; i < dateFields.length; i++) {
-        const el = getEl(dateFields[i]);
-        if (el && gDate) el.value = gDate;
-      }
-
-      const paxFields = [`aero-pax`, `term-pax`, `para-pax`, `sand-pax`, `norte-pax`, `shop-pax`, `merc-pax`, `bc-pax`, `hosp-pax`, `food-pax`];
-      for (let j = 0; j < paxFields.length; j++) {
-        const el = getEl(paxFields[j]);
-        if (el) el.value = gPax;
-      }
-
-      syncParapenteFromPax();
-      for (let k = 0; k < COUPON_IDS.length; k++) {
-        appState.editedManually[COUPON_IDS[k]] = false;
-      }
-      updateAllMessages();
-      persistState();
-    }
-
-    function setCategoryFilter(category) {
-      appState.activeFilter = category;
-      const chips = document.querySelectorAll(`.filter-chip`);
-      for (let i = 0; i < chips.length; i++) {
-        if (chips[i].getAttribute(`data-filter`) === category) {
-          chips[i].classList.add(`is-active`);
-        } else {
-          chips[i].classList.remove(`is-active`);
-        }
-      }
-
-      const cards = document.querySelectorAll(`.coupon-card-wrap`);
-      for (let j = 0; j < cards.length; j++) {
-        const cat = cards[j].getAttribute(`data-category`);
-        if (category === `todos` || cat === category) {
-          cards[j].classList.remove(`is-hidden`);
-        } else {
-          cards[j].classList.add(`is-hidden`);
-        }
-      }
-      persistState();
-    }
-
-    function resetAllCoupons(btn) {
+    function resetCouponState(btn) {
+      if (!btn) return;
       if (btn.dataset.armed !== `true`) {
         btn.dataset.armed = `true`;
-        btn.textContent = `Confirmar reinicio`;
+        btn.textContent = `Tocá de nuevo para confirmar`;
         setTimeout(function () {
           if (btn.dataset.armed === `true`) {
             btn.dataset.armed = `false`;
-            btn.textContent = `Reiniciar`;
+            btn.textContent = `Restablecer selecciones`;
           }
         }, 3500);
         return;
       }
-
       btn.dataset.armed = `false`;
-      btn.textContent = `Reiniciar`;
-      appState.editedManually = {};
-      appState.globalDate = `2026-12-20`;
-      appState.globalPax = 2;
+      btn.textContent = `Restablecer selecciones`;
 
-      const gDateEl = getEl(`global-date`);
-      const gPaxEl = getEl(`global-pax`);
-      if (gDateEl) gDateEl.value = `2026-12-20`;
-      if (gPaxEl) gPaxEl.value = 2;
+      appState.waTurn = 0;
+      appState.counts = [0, 0];
+      CARD_KEYS.forEach(function (k, idx) {
+        appState.cardLine[k] = idx % 2;
+      });
 
-      const goproEl = getEl(`para-gopro`);
+      const namesEl = document.getElementById(`sand-names`);
+      if (namesEl) namesEl.value = ``;
+      const goproEl = document.getElementById(`para-gopro`);
       if (goproEl) goproEl.checked = false;
-      const tablasEl = getEl(`sand-tablas`);
-      if (tablasEl) tablasEl.value = 1;
-      const horasEl = getEl(`sand-horas`);
-      if (horasEl) horasEl.value = `1`;
-      const nombresEl = getEl(`sand-nombres`);
-      if (nombresEl) nombresEl.value = ``;
-      const vueloEl = getEl(`aero-vuelo`);
-      if (vueloEl) vueloEl.value = ``;
-      const otraEl = getEl(`aero-otra`);
-      if (otraEl) otraEl.value = ``;
-      const aeroRutaEl = getEl(`aero-ruta`);
-      if (aeroRutaEl) aeroRutaEl.value = `Aeropuerto Floripa - Canasvieiras`;
 
-      applyGlobalTripDefaults();
-      setCategoryFilter(`todos`);
-
-      const banners = document.querySelectorAll(`.status-banner`);
-      for (let i = 0; i < banners.length; i++) {
-        banners[i].classList.remove(`is-visible`);
-        banners[i].textContent = ``;
-      }
+      getDefaultDates();
+      refreshAllCards(false);
+      updateRoutingStrip();
+      persistState();
     }
 
-    function collectFormSnapshot() {
-      const ids = [
-        `global-date`, `global-pax`,
-        `aero-ruta`, `aero-otra`, `aero-fecha`, `aero-pax`, `aero-vuelo`,
-        `term-ruta`, `term-fecha`, `term-pax`,
-        `para-tier`, `para-fecha`, `para-pax`,
-        `sand-fecha`, `sand-pax`, `sand-tablas`, `sand-horas`, `sand-nombres`,
-        `norte-fecha`, `norte-pax`, `norte-mod`,
-        `shop-fecha`, `shop-pax`, `shop-mod`,
-        `merc-fecha`, `merc-pax`, `merc-mod`,
-        `bc-mod`, `bc-fecha`, `bc-pax`,
-        `hosp-fecha`, `hosp-noches`, `hosp-pax`, `hosp-mod`,
-        `food-fecha`, `food-pax`, `food-mod`
-      ];
-      const values = {};
-      for (let i = 0; i < ids.length; i++) {
-        const el = getEl(ids[i]);
-        if (el) values[ids[i]] = el.value;
-      }
-      const goproEl = getEl(`para-gopro`);
-      values[`para-gopro`] = !!(goproEl && goproEl.checked);
-
-      const customMessages = {};
-      for (let j = 0; j < COUPON_IDS.length; j++) {
-        const cid = COUPON_IDS[j];
-        if (appState.editedManually[cid]) {
-          const msgEl = getEl(`msg-${cid}`);
-          if (msgEl) customMessages[cid] = msgEl.value;
-        }
-      }
-      return { values: values, customMessages: customMessages };
-    }
-
-    async function persistState() {
-      if (!window.notebookAppApi || !window.notebookAppApi.setAppState) return;
-      const snapshot = collectFormSnapshot();
-      try {
-        await window.notebookAppApi.setAppState({
-          advisorIndex: appState.advisorIndex,
-          sentCounts: appState.sentCounts,
-          activeFilter: appState.activeFilter,
-          editedManually: appState.editedManually,
-          values: snapshot.values,
-          customMessages: snapshot.customMessages
-        });
-      } catch (err) {
-        // Silent fallback in restricted environments
-      }
-    }
-
-    function restoreSavedState(saved) {
-      if (!saved || typeof saved !== `object`) return;
-      if (typeof saved.advisorIndex === `number`) {
-        appState.advisorIndex = saved.advisorIndex % 2;
-      }
-      if (Array.isArray(saved.sentCounts) && saved.sentCounts.length === 2) {
-        appState.sentCounts = [
-          parseInt(saved.sentCounts[0], 10) || 0,
-          parseInt(saved.sentCounts[1], 10) || 0
-        ];
-      }
-      if (saved.editedManually && typeof saved.editedManually === `object`) {
-        appState.editedManually = saved.editedManually;
-      }
-      if (saved.values && typeof saved.values === `object`) {
-        const keys = Object.keys(saved.values);
-        for (let i = 0; i < keys.length; i++) {
-          const k = keys[i];
-          const el = getEl(k);
-          if (!el) continue;
-          if (k === `para-gopro`) {
-            el.checked = !!saved.values[k];
-          } else {
-            el.value = saved.values[k];
-          }
-        }
-      }
-      if (saved.customMessages && typeof saved.customMessages === `object`) {
-        for (let j = 0; j < COUPON_IDS.length; j++) {
-          const cid = COUPON_IDS[j];
-          if (appState.editedManually[cid] && typeof saved.customMessages[cid] === `string`) {
-            const msgEl = getEl(`msg-${cid}`);
-            if (msgEl) msgEl.value = saved.customMessages[cid];
-          }
-        }
-      }
-      if (typeof saved.activeFilter === `string`) {
-        setCategoryFilter(saved.activeFilter);
-      }
+    function refreshAllCards(fromUser) {
+      updateAero(fromUser);
+      updateTerm(fromUser);
+      updatePara(fromUser);
+      updateSand(fromUser);
+      updatePlayas(fromUser);
+      updateShop(fromUser);
+      updateCity(fromUser);
+      updateNaut(fromUser);
+      updateGastro(fromUser);
+      updateShakira(fromUser);
     }
 
     async function initApp() {
-      if (window.notebookAppApi && window.notebookAppApi.getAppState) {
+      getDefaultDates();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
         try {
           const saved = await window.notebookAppApi.getAppState();
           if (saved) {
-            restoreSavedState(saved);
+            if (typeof saved.waTurn === `number`) appState.waTurn = saved.waTurn;
+            if (Array.isArray(saved.counts) && saved.counts.length === 2) appState.counts = saved.counts;
+            if (saved.cardLine) Object.assign(appState.cardLine, saved.cardLine);
+            if (saved.inputs) applyInputsSnapshot(saved.inputs);
           }
         } catch (err) {
           // Proceed with defaults
         }
       }
 
-      updateAllMessages();
+      refreshAllCards(false);
+      updateRoutingStrip();
 
-      if (window.notebookAppApi && window.notebookAppApi.notifyAppReady) {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
       }
     }
 
-    document.addEventListener(`DOMContentLoaded`, initApp);
+    initApp();
   </script>
 </body>
 </html>
